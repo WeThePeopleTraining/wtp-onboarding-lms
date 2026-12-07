@@ -404,8 +404,113 @@ const ROLE = { learner: 'Learner', manager: 'Team lead', admin: 'Admin' };
 const TYPE = { content: 'Reading', document: 'Document', video: 'Video', link: 'Link', quiz: 'Quiz', ack: 'Acknowledgment' };
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+/* ---------- learning paths (learner picks one after creating an account) ---------- */
+const DEFAULT_PATHS = [
+  { id: 'agent', title: 'Life Insurance Agent', desc: 'Get licensed in Georgia and start work as a life insurance agent.', steps: [
+    { id: 'course', kind: 'course', title: 'Complete the course and pass the test', cids: ['sb90', 'sb180'] },
+    { id: 'exam', kind: 'task', title: 'Pass the state exam and get licensed', hint: 'Add your license number and the date it was issued.' },
+    { id: 'week', kind: 'task', title: 'Complete an independent sales week', hint: 'Summarize your week: appointments held and what you learned.' },
+    { id: 'apps', kind: 'task', title: 'Submit 3 to 5 applications', hint: 'List the dates and carriers. Do not include client names or health details.' },
+    { id: 'work', kind: 'task', title: 'Commence work', hint: 'Add your start date. Your admin confirms it.' }] },
+  { id: 'sblife', title: 'SkillBridge: Life insurance', desc: 'Use your SkillBridge internship to become a licensed life insurance agent.', steps: [
+    { id: 'course', kind: 'course', title: 'Complete the SkillBridge course', cids: ['sb180', 'sb90'] },
+    { id: 'week', kind: 'task', title: 'Complete a sales week', hint: 'Summarize your week: appointments held and what you learned.' },
+    { id: 'apps', kind: 'task', title: 'Submit 3 to 5 applications', hint: 'List the dates and carriers. Do not include client names or health details.' },
+    { id: 'pres', kind: 'task', title: 'Record a client presentation for review', hint: 'Paste a link to your recording (role-play only while on active duty).' },
+    { id: 'work', kind: 'task', title: 'Commence work', hint: 'Add your start date. Your admin confirms it.' }] },
+  { id: 'sbgen', title: 'SkillBridge: General', desc: 'Find a SkillBridge employer in any field and move into a full-time job.', steps: [
+    { id: 'employer', kind: 'task', title: 'Identify an employer and complete onboarding', hint: 'Name the employer and your SkillBridge start date.' },
+    { id: 'course', kind: 'course', title: 'Complete the course', cids: [] },
+    { id: 'employ', kind: 'task', title: 'Conduct your SkillBridge employment', hint: 'Summarize your role and progress.' },
+    { id: 'ft', kind: 'task', title: 'Gain a full-time position', hint: 'Add the employer, job title and start date.' },
+    { id: 'pres', kind: 'task', title: 'Record a presentation for review', hint: 'Paste a link to your recording.' }] },
+  { id: 'vb', title: 'Veterans Benefits', desc: 'Learn the benefits you have earned and build a plan with a consultant.', steps: [
+    { id: 'course', kind: 'course', title: 'Complete the Veteran Benefits course', cids: ['vb'] },
+    { id: 'apply', kind: 'task', title: 'Apply what you learned: write your benefits action plan', hint: 'Paste or summarize your action plan.' },
+    { id: 'consult', kind: 'task', title: 'Work with a consultant', hint: 'Add the date of your consultant meeting.' }] },
+];
+const pathsDef = () => (S.cat?.settings?.paths?.length ? S.cat.settings.paths : DEFAULT_PATHS);
+const pathById = (id) => pathsDef().find((p) => p.id === id);
+const PR = (uid) => (S.paths || {})[uid] || null;
+const savePath = (p) => { S.paths = S.paths || {}; S.paths[p.uid] = p; put('paths/' + p.uid, p); };
+const stepCourses = (st) => (st.cids || []).map(Cc).filter((c) => c && c.status === 'published');
+function stepState(uid, st) {
+  const pr = PR(uid); const ms = pr?.ms?.[st.id];
+  if (st.kind === 'course' && stepCourses(st).length) {
+    const es = enrOf(uid).filter((e) => (st.cids || []).includes(e.cid));
+    if (es.some((e) => e.completedAt)) return 'done';
+    return es.length ? 'active' : '';
+  }
+  return ms?.state || '';
+}
+const STEP_LABEL = { done: 'Done', submitted: 'Waiting for review', active: 'In progress', '': 'To do' };
+const stepChip = (s) => '<span class="chip ' + ({ done: 'st-Completed', submitted: 'st-Inprogress', active: 'st-Inprogress', '': 'st-Notstarted' }[s]) + '">' + STEP_LABEL[s] + '</span>';
+function pathProgress(uid) {
+  const pr = PR(uid); const p = pr && pathById(pr.path); if (!p) return null;
+  const states = p.steps.map((st) => stepState(uid, st));
+  const cur = states.findIndex((s) => s !== 'done');
+  return { p, states, done: states.filter((s) => s === 'done').length, cur, waiting: states.filter((s) => s === 'submitted').length };
+}
+function vPathChooser(u) {
+  return '<h1>Welcome, ' + h(first(u)) + '. Choose your path</h1><p class="meta">Pick the route that fits your goal. Your courses and milestones follow from it, and your admin can change it later.</p><div class="grid" style="margin-top:16px">' + pathsDef().map((p) =>
+    '<article class="panel"><h3 style="margin-top:0">' + h(p.title) + '</h3><p>' + h(p.desc || '') + '</p><ol class="meta" style="padding-left:1.2em">' + p.steps.map((s) => '<li>' + h(s.title) + '</li>').join('') + '</ol><button data-a="pickPath" data-p="' + h(p.id) + '">Choose this path<span class="sr"> ' + h(p.title) + '</span></button></article>').join('') + '</div>';
+}
+function pathTracker(u) {
+  const g = pathProgress(u.id); if (!g) return '';
+  let o = '<section class="panel" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Your path: ' + h(g.p.title) + '</h2><span class="meta">' + g.done + ' of ' + g.p.steps.length + ' milestones done</span></div><ol class="lessons" style="list-style:none;padding:0;margin:12px 0 0">';
+  g.p.steps.forEach((st, i) => {
+    const s = g.states[i], ms = PR(u.id).ms?.[st.id], isCur = i === g.cur;
+    o += '<li style="padding:10px 0;border-top:1px solid var(--line)"><div class="spread"><span><b>' + (i + 1) + '. ' + h(st.title) + '</b></span>' + stepChip(s) + '</div>';
+    if (st.kind === 'course' && stepCourses(st).length && s !== 'done') {
+      const has = enrOf(u.id).filter((e) => (st.cids || []).includes(e.cid));
+      if (has.length) o += '<div class="row" style="margin-top:6px">' + has.map((e) => '<button class="sm" data-a="openC" data-e="' + h(e.id) + '">Open ' + h(Cc(e.cid).title) + '</button>').join('') + '</div>';
+      else o += '<p class="meta" style="margin:6px 0">' + (stepCourses(st).length > 1 ? 'Choose your course:' : '') + '</p><div class="row">' + stepCourses(st).map((c) => '<button class="sm" data-a="pathCourse" data-c="' + h(c.id) + '">Start ' + h(c.title) + '</button>').join('') + '</div>';
+    } else if (st.kind === 'course' && !stepCourses(st).length && s !== 'done') {
+      o += '<p class="meta" style="margin:6px 0">Your admin will assign this course and confirm it when you finish.</p>';
+    } else if (st.kind === 'task' && s === '' && isCur) {
+      o += '<form class="ms" data-s="' + h(st.id) + '" style="margin-top:8px"><label for="ms-' + h(st.id) + '" class="meta">' + h(st.hint || 'Add a short note for your admin.') + '</label><textarea id="ms-' + h(st.id) + '" rows="2" maxlength="1000"></textarea><button type="submit" class="sm" style="margin-top:6px">Mark as done</button></form>';
+    } else if (ms?.note) o += '<p class="meta" style="margin:6px 0">Your note: ' + h(ms.note) + '</p>';
+    o += '</li>';
+  });
+  return o + '</ol></section>';
+}
+function pathAdminPanel(p) {
+  const pr = PR(p.id), g = pathProgress(p.id);
+  let o = '<section class="panel soft" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Learning path</h2><div class="field" style="margin:0"><label for="lp-path" class="sr">Path</label><select id="lp-path" data-u="' + h(p.id) + '"><option value="">Not chosen yet</option>' + pathsDef().map((x) => '<option value="' + h(x.id) + '"' + (pr?.path === x.id ? ' selected' : '') + '>' + h(x.title) + '</option>').join('') + '</select></div></div>';
+  if (!g) return o + '<p class="meta">' + h(first(p)) + ' has not chosen a path yet.</p></section>';
+  o += '<p class="meta">Chosen ' + fmtT(pr.at) + ' · ' + g.done + ' of ' + g.p.steps.length + ' milestones done</p><div class="scroll"><table class="stk"><thead><tr><th>Milestone</th><th>Status</th><th>Note</th><th>Action</th></tr></thead><tbody>';
+  g.p.steps.forEach((st, i) => {
+    const s = g.states[i], ms = pr.ms?.[st.id] || {}, auto = st.kind === 'course' && stepCourses(st).length;
+    o += '<tr><td>' + (i + 1) + '. ' + h(st.title) + '</td><td>' + stepChip(s) + (ms.at ? '<br><span class="meta">' + fmtT(ms.at) + '</span>' : '') + '</td><td>' + h(ms.note || (auto ? 'Tracked from course completion' : '')) + '</td><td>' + (auto ? '' : s === 'done' ? '<button class="sm plain" data-a="msUndo" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Reopen</button>' : '<button class="sm" data-a="msOk" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Confirm done</button>') + '</td></tr>';
+  });
+  return o + '</tbody></table></div></section>';
+}
+function pathsDash() {
+  const rows = users().filter((u) => u.active && u.role === 'learner').map((u) => [u, pathProgress(u.id)]);
+  if (!rows.length) return '';
+  const waiting = rows.filter((r) => r[1]?.waiting).length;
+  return '<h2>Learning paths</h2><p class="meta">' + rows.filter((r) => r[1]).length + ' of ' + rows.length + ' learners have chosen a path' + (waiting ? ' · <b>' + plural(waiting, 'learner has', 'learners have') + ' milestones waiting for your review</b>' : '') + '</p><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Path</th><th class="num">Milestones</th><th>Current milestone</th><th>Review</th></tr></thead><tbody>' + rows.map(([u, g]) => '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(u.id) + '"><td><b>' + h(u.name) + '</b></td><td>' + (g ? h(g.p.title) : '<span class="meta">Not chosen</span>') + '</td><td class="num">' + (g ? g.done + ' / ' + g.p.steps.length : '') + '</td><td>' + (g ? (g.cur < 0 ? 'All done' : h(g.p.steps[g.cur].title)) : '') + '</td><td>' + (g?.waiting ? '<span class="chip st-Overdue">Waiting</span>' : '') + '</td></tr>').join('') + '</tbody></table></div>';
+}
+function pathsEditor() {
+  const ps = pathsDef();
+  return '<h2>Learning paths</h2><p class="meta">New learners pick one of these after creating an account. Course milestones complete when the learner finishes any listed course; other milestones are marked done by the learner and confirmed by an admin.</p>' + ps.map((p, pi) =>
+    '<details class="panel" style="margin-top:10px"><summary><b>' + h(p.title) + '</b> <span class="meta">' + p.steps.length + ' milestones</span></summary><div class="fields" style="margin-top:10px"><div class="field"><label for="pp-' + pi + '-t">Path name</label><input id="pp-' + pi + '-t" data-pp="' + pi + '.title" value="' + h(p.title) + '"></div><div class="field"><label for="pp-' + pi + '-d">Description</label><input id="pp-' + pi + '-d" data-pp="' + pi + '.desc" value="' + h(p.desc || '') + '"></div></div><ol>' + p.steps.map((s, si) =>
+      '<li style="margin:8px 0"><div class="row"><label class="sr" for="pp-' + pi + '-' + si + '">Milestone</label><input id="pp-' + pi + '-' + si + '" data-pp="' + pi + '.' + si + '.title" value="' + h(s.title) + '" style="flex:1"><button type="button" class="sm plain" data-a="ppDel" data-p="' + pi + '" data-s="' + si + '">Remove</button></div>' + (s.kind === 'course' ? '<div class="meta" style="margin-top:4px">Courses that complete this milestone: ' + S.cat.courses.filter((c) => c.status !== 'archived').map((c) => '<label class="check" style="display:inline-flex;margin-right:12px"><input type="checkbox" data-ppc="' + pi + '.' + si + '" value="' + h(c.id) + '"' + ((s.cids || []).includes(c.id) ? ' checked' : '') + '> ' + h(c.title) + '</label>').join('') + '</div>' : '') + '</li>').join('') + '</ol><div class="row"><button type="button" class="sm plain" data-a="ppAdd" data-p="' + pi + '">Add a milestone</button><button type="button" class="sm plain" data-a="ppAddC" data-p="' + pi + '">Add a course milestone</button></div></details>').join('') + '<p style="margin-top:10px"><button type="button" class="sm plain" data-a="ppNew">Add a path</button></p>';
+}
+const editPaths = () => { if (!S.cat.settings.paths?.length) S.cat.settings.paths = clone(DEFAULT_PATHS); return S.cat.settings.paths; };
+function choosePath(uid, pid, byAdmin) {
+  const x = U(uid), p = pathById(pid); if (!x || !p) return;
+  const old = PR(uid);
+  const pr = { uid, path: pid, at: nowTs(), by: actor(), ms: old?.path === pid ? old.ms || {} : {} };
+  savePath(pr);
+  if (!byAdmin) for (const a of notifyList()) mail('Path chosen', a.email, x.name + ' chose the ' + p.title + ' path', x.name + ' chose the "' + p.title + '" learning path on ' + fmtT(pr.at) + '.');
+  adminLog((byAdmin ? 'Set the learning path of ' + x.name : x.name + ' chose the learning path') + ' "' + p.title + '"');
+  const st = p.steps.find((s) => s.kind === 'course'); const cs = st ? stepCourses(st) : [];
+  if (cs.length === 1 && !enrOf(uid).some((e) => e.cid === cs[0].id)) assign(cs[0].id, [uid], addDays(today(), +cs[0].autoDueDays || +S.cat.settings.selfDueDays || 30));
+}
+
 /* ---------- state ---------- */
-let S = { cat: null, docs: {}, enr: {}, outbox: [], log: [] };
+let S = { cat: null, docs: {}, enr: {}, outbox: [], log: [], paths: {} };
 let mode = 'loading'; // loading | live | practice | empty | offline
 const SB_URL = 'https://psmdruubwnnurgtqomry.supabase.co', SB_KEY = 'sb_publishable_iz0UN-aVszkXVT6HvvRdXw_PneFD1Ke';
 let db = null, dl = null, ai = null, assets = null, canWrite = true, acct = null, owner = false, myEmail = null, sb = null, status0 = null;
@@ -714,9 +819,9 @@ function reportPdf(rows) {
 /* ---------- rendering ---------- */
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 4200); }
 function navFor(role) {
-  const L = [['learn', 'My learning'], ['certs', 'Certificates']];
-  if (role === 'manager') return [['learn', 'My learning'], ['team', 'My team'], ['certs', 'Certificates']];
-  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning']];
+  const L = [['learn', 'My learning'], ['catalog', 'Browse courses'], ['certs', 'Certificates']];
+  if (role === 'manager') return [['learn', 'My learning'], ['catalog', 'Browse courses'], ['team', 'My team'], ['certs', 'Certificates']];
+  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses']];
   return L;
 }
 function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
@@ -740,7 +845,7 @@ function render() {
   if (!ui.view || !allowed(ui.view, u.role)) ui.view = navFor(u.role)[0][0];
   const top = { course: 'learn', lesson: 'learn', learner: u.role === 'admin' ? 'dash' : 'team', editor: 'courses' }[ui.view] || ui.view;
   $('#nav').innerHTML = navFor(u.role).map(([k, t]) => '<button data-a="go" data-v="' + k + '"' + (top === k ? ' aria-current="page"' : '') + '>' + t + '</button>').join('');
-  const V = { learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
+  const V = { catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
   const banner = (mode === 'practice' ? '<div class="note"><b>Practice copy.</b> Changes here are not saved and reset when the page reloads. Use "Viewing as" to try the admin, team lead and learner views. The training site could not be reached, so this is a local practice copy.</div>'
     : (!canWrite ? '<div class="note"><b>View-only access.</b> Your progress can\'t be saved. Ask your onboarding admin for Contributor access to this page.</div>' : '')
     + (ui.preview && u.id !== real.id ? '<div class="note"><b>Previewing as ' + h(u.name) + ' (' + ROLE[u.role] + ').</b> Anything you do here is recorded on their record. <button class="sm plain" data-a="endPreview">Back to my view</button></div>' : '')
@@ -758,15 +863,31 @@ document.addEventListener('focusout', () => setTimeout(() => { if (deferred && u
 const ribbon = (e) => '<div class="ribbon' + (status(e) === 'Overdue' ? ' over' : '') + '" role="progressbar" aria-label="Progress" aria-valuenow="' + pct(e) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct(e) + '%"></i></div>';
 const sampleChip = (c) => c.sample ? ' <span class="chip">Sample content</span>' : '';
 
+const selfOk = () => (S.cat?.settings?.selfEnroll || 'yes') !== 'no';
+function vCatalog(u) {
+  const pub = S.cat.courses.filter((c) => c.status === 'published' && !live(c).every((m) => !m.lessons.length));
+  const groups = {}; for (const c of pub) (groups[c.track || 'Courses'] = groups[c.track || 'Courses'] || []).push(c);
+  let o = '<h1>Browse courses</h1><p class="meta">' + (selfOk() ? 'Start any course below. Courses your admin assigned also appear under My learning.' : 'These are the published courses. Ask your onboarding admin to assign the ones you need.') + '</p>';
+  for (const [g, list] of Object.entries(groups)) {
+    o += (Object.keys(groups).length > 1 ? '<h2>' + h(g) + '</h2>' : '') + '<div class="grid" style="margin-top:12px">' + list.map((c) => {
+      const e = enrs().find((x) => x.uid === u.id && x.cid === c.id), nL = allLessons(c).length, nQ = allLessons(c).filter((l) => l.type === 'quiz').length;
+      const btn = e ? '<button class="sm' + (e.completedAt ? ' ghost' : '') + '" data-a="openC" data-e="' + h(e.id) + '">' + (e.completedAt ? 'Review' : Object.keys(e.lp).length ? 'Continue' : 'Open') + '<span class="sr"> ' + h(c.title) + '</span></button>' : selfOk() ? '<button class="sm" data-a="enroll" data-c="' + h(c.id) + '">Start course<span class="sr"> ' + h(c.title) + '</span></button>' : '';
+      return '<article class="panel"><div class="spread"><h3 style="margin:0">' + h(c.title) + '</h3>' + (e ? chip(status(e)) : '') + '</div><p style="margin:.5em 0">' + h(c.desc || '') + '</p><div class="spread"><span class="meta">' + live(c).length + ' modules · ' + nL + ' lessons' + (nQ ? ' · ' + nQ + ' quizzes' : '') + ' · about ' + c.mins + ' min' + (c.hours ? ' · ' + c.hours + ' program hours' : '') + '</span>' + btn + '</div></article>';
+    }).join('') + '</div>';
+  }
+  if (!pub.length) o += '<div class="empty">No published courses yet.</div>';
+  return o;
+}
 function vLearn(u) {
+  if (u.role === 'learner' && !PR(u.id) && pathsDef().length) return vPathChooser(u);
   const list = enrOf(u.id).filter((e) => Cc(e.cid).status !== 'archived').sort((a, b) => (!!a.completedAt - !!b.completedAt) || String(a.due).localeCompare(String(b.due)));
   const open = list.filter((e) => !e.completedAt);
   const cont = open.find((e) => Object.keys(e.lp).length) || open[0];
   const s = stats(list);
   let o = '<div class="spread"><div><h1>Welcome, ' + h(first(u)) + '</h1><p class="meta">' + s.by.Completed + ' of ' + s.n + ' courses complete' + (s.by.Overdue ? ' · <span class="bad">' + s.by.Overdue + ' overdue</span>' : '') + '</p></div>';
   if (cont) { const l = nextLesson(cont); o += '<button data-a="openL" data-e="' + h(cont.id) + '" data-l="' + h(l.id) + '">Continue where you left off: ' + h(Cc(cont.cid).title) + '</button>'; }
-  o += '</div>';
-  if (!list.length) return o + '<div class="empty">No courses assigned yet. Your onboarding admin will assign them.</div>';
+  o += '</div>' + (u.role === 'learner' ? pathTracker(u) : '');
+  if (!list.length) return o + '<div class="empty">No courses assigned yet. ' + (selfOk() ? '<button class="sm" data-a="go" data-v="catalog">Browse courses</button>' : 'Your onboarding admin will assign them.') + '</div>';
   o += '<div class="grid" style="margin-top:16px">' + list.map((e) => {
     const c = Cc(e.cid), st = status(e);
     return '<article class="panel"><div class="spread"><h3 style="margin:0">' + h(c.title) + '</h3>' + chip(st) + '</div>' + ribbon(e) +
@@ -1000,7 +1121,7 @@ function autoAssignNew(x) {
   for (const c of S.cat.courses.filter((c) => c.status === 'published' && c.autoAssign)) if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], due(c));
 }
 function selfAssign() {
-  const x = signed(); if (!x || !x.selfSignup || x.autoDone || ui.selfAssigned) return;
+  const x = signed(); if (!x || !x.selfSignup || x.autoDone || ui.selfAssigned || !ui.enrLoaded) return;
   ui.selfAssigned = true;
   if (!enrOf(x.id).length) autoAssignNew(x);
 }
@@ -1081,18 +1202,19 @@ function vDash() {
   let o = '<div class="spread"><div><h1>' + s.rate + '% of assignments complete</h1><p class="meta">' + finding + ' · ' + all.length + ' assignments across ' + people.length + ' people</p></div><div class="row"><button class="ghost" data-a="go" data-v="reports">Reports and exports</button><button data-a="assignOpen">Assign a course</button></div></div>';
   if (ui.assignOpen) o += assignPanel('');
   o += kpis(s) + '<div class="two"><section><h2>Completion by course</h2>' + legend + bars(byC) + '</section><section><h2>Completion by cohort</h2>' + legend + bars(byG) + '</section></div>';
+  o += pathsDash();
   o += '<h2>By learner</h2><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Role</th><th>Cohort</th><th class="num">Assigned</th><th class="num">Completed</th><th class="num">Overdue</th><th class="num">Overall</th></tr></thead><tbody>' + people.map((p) => { const l = all.filter((e) => e.uid === p.id); const ps = stats(l); const ov = l.length ? Math.round(l.reduce((a, e) => a + pct(e), 0) / l.length) : 0; return '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(p.id) + '"><td><b>' + h(p.name) + '</b></td><td>' + ROLE[p.role] + '</td><td>' + h(cohortName(p.cohort)) + '</td><td class="num">' + ps.n + '</td><td class="num">' + ps.by.Completed + '</td><td class="num' + (ps.by.Overdue ? ' bad' : '') + '">' + ps.by.Overdue + '</td><td class="num">' + ov + '%</td></tr>'; }).join('') + '</tbody></table></div><p class="meta">Select a row to see every lesson, quiz attempt and signature with timestamps.</p>';
   return o;
 }
-function assignPanel(cid) {
+function assignPanel(cid, uid0) {
   const pub = S.cat.courses.filter((c) => c.status === 'published');
-  return '<form id="assign" class="panel soft" style="margin:16px 0"><h3>Assign a course</h3><div class="fields"><div class="field"><label for="as-c">Course</label><select id="as-c">' + pub.map((c) => '<option value="' + h(c.id) + '"' + (c.id === cid ? ' selected' : '') + '>' + h(c.title) + '</option>').join('') + '</select></div><div class="field"><label for="as-t">Assign to</label><select id="as-t"><optgroup label="Cohorts">' + S.cat.cohorts.map((g) => '<option value="g:' + h(g.id) + '">' + h(g.name) + ' (' + users().filter((u) => u.cohort === g.id && u.active).length + ')</option>').join('') + '</optgroup><optgroup label="People">' + users().filter((u) => u.active).map((u) => '<option value="u:' + h(u.id) + '">' + h(u.name) + '</option>').join('') + '</optgroup></select></div><div class="field"><label for="as-d">Due date</label><input type="date" id="as-d" value="' + addDays(today(), 14) + '"></div></div><div class="row"><button type="submit">Assign and email</button><button type="button" class="plain" data-a="assignClose">Cancel</button></div><p class="meta" style="margin:8px 0 0">Assigning someone who already has the course updates the due date instead. Only published courses can be assigned.</p></form>';
+  return '<form id="assign" class="panel soft" style="margin:16px 0"><h3>Assign a course</h3><div class="fields"><div class="field"><label for="as-c">Course</label><select id="as-c">' + pub.map((c) => '<option value="' + h(c.id) + '"' + (c.id === cid ? ' selected' : '') + '>' + h(c.title) + '</option>').join('') + '</select></div><div class="field"><label for="as-t">Assign to</label><select id="as-t"><optgroup label="Cohorts">' + S.cat.cohorts.map((g) => '<option value="g:' + h(g.id) + '">' + h(g.name) + ' (' + users().filter((u) => u.cohort === g.id && u.active).length + ')</option>').join('') + '</optgroup><optgroup label="People">' + users().filter((u) => u.active).map((u) => '<option value="u:' + h(u.id) + '"' + (u.id === uid0 ? ' selected' : '') + '>' + h(u.name) + '</option>').join('') + '</optgroup></select></div><div class="field"><label for="as-d">Due date</label><input type="date" id="as-d" value="' + addDays(today(), 14) + '"></div></div><div class="row"><button type="submit">Assign and email</button><button type="button" class="plain" data-a="assignClose">Cancel</button></div><p class="meta" style="margin:8px 0 0">Assigning someone who already has the course updates the due date instead. Only published courses can be assigned.</p></form>';
 }
 function vLearner(v) {
   const p = U(ui.learner);
   if (!p || !canSee(v, p.id)) return denied();
   const list = enrOf(p.id);
-  let o = '<p><button class="plain sm" data-a="go" data-v="' + (v.role === 'admin' ? 'dash' : 'team') + '">Back</button></p><h1>' + h(p.name) + '</h1><p class="meta">' + ROLE[p.role] + ' · ' + h(cohortName(p.cohort)) + (v.role === 'admin' ? ' · ' + h(p.email) : '') + '</p>' + kpis(stats(list));
+  let o = '<p><button class="plain sm" data-a="go" data-v="' + (v.role === 'admin' ? 'dash' : 'team') + '">Back</button></p><h1>' + h(p.name) + '</h1><p class="meta">' + ROLE[p.role] + ' · ' + h(cohortName(p.cohort)) + (v.role === 'admin' ? ' · ' + h(p.email) : '') + '</p>' + (v.role === 'admin' ? (ui.assignOpen ? assignPanel('', p.id) : '<p><button data-a="assignOpen">Assign a course to ' + h(first(p)) + '</button></p>') : '') + (v.role === 'admin' && p.role === 'learner' ? pathAdminPanel(p) : '') + kpis(stats(list));
   for (const e of list) {
     const c = Cc(e.cid);
     o += '<section class="panel" style="margin-top:16px"><div class="spread"><h2 style="margin:0">' + h(c.title) + '</h2>' + chip(status(e)) + '</div>' + ribbon(e) + '<p class="meta">' + pct(e) + '% · assigned ' + fmtD(e.at) + (e.due ? ' · due ' + fmtD(e.due) : '') + (e.completedAt ? ' · completed ' + fmtT(e.completedAt) + ' (version ' + e.completedVer + ') · certificate ' + h(e.cert.code) : '') + '</p>';
@@ -1179,8 +1301,8 @@ function expPanel(c) {
 }
 function vPeople() {
   const cs = S.cat.cohorts;
-  let o = '<h1>People</h1><p class="meta">People create an account (name, email, password) and then sign in. Anyone you add here gets an invite code so their account joins the record you set up. Approve self sign-ups here when Settings requires it. Only names, work email, role and cohort are stored. Never record SSNs, DoD ID numbers, medical or VA disability information here.</p><div class="scroll"><table class="stk ppl"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Cohort</th><th>Team (team leads)</th><th>Status</th><th>Sign-in</th><th></th></tr></thead><tbody>';
-  o += users().map((u) => { const k = 'data-u="' + h(u.id) + '"'; return '<tr><td><input aria-label="Name" ' + k + ' data-uk="name" value="' + h(u.name) + '"></td><td><input aria-label="Email" type="email" ' + k + ' data-uk="email" value="' + h(u.email) + '"></td><td><select aria-label="Role" ' + k + ' data-uk="role">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '"' + (v === u.role ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td><td><select aria-label="Cohort" ' + k + ' data-uk="cohort"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '"' + (g.id === u.cohort ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></td><td>' + (u.role === 'manager' ? cs.map((g) => '<label class="check"><input type="checkbox" ' + k + ' data-team="' + h(g.id) + '"' + ((u.team || []).includes(g.id) ? ' checked' : '') + '> ' + h(g.name) + '</label>').join('') : '<span class="meta">n/a</span>') + '</td><td><label class="check"><input type="checkbox" ' + k + ' data-uk="active"' + (u.active ? ' checked' : '') + '> Active</label></td><td>' + (u.pending ? '<b>Waiting for approval</b><br><button class="sm" data-a="approveU" ' + k + '>Approve</button>' : u.acct ? '<span class="ok">Account set up</span>' + (u.pwSet ? '' : '<br><span class="meta">no password yet</span>') + (u.resetCode ? '<br><span class="meta">reset code ' + h(u.resetCode) + '</span>' : '') + '<br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="resetPw" ' + k + '>Reset password</button><button class="sm plain" data-a="unlink" ' + k + (u.id === actor() ? ' disabled' : '') + '>Disconnect</button></span>' : 'Invite code <b style="letter-spacing:.08em">' + h(u.invite || 'none') + '</b><br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="invite" ' + k + '>Email invite</button><button class="sm plain" data-a="newCode" ' + k + '>New code</button></span>') + '</td><td>' + (ui.confirm === u.id ? '<button class="sm danger" data-a="delU" ' + k + '>Confirm delete</button>' : '<button class="sm plain" data-a="askDel" ' + k + (u.id === actor() ? ' disabled' : '') + '>Delete</button>') + '</td></tr>'; }).join('');
+  let o = '<div class="spread"><h1>People</h1><button data-a="assignOpen">Assign a course</button></div>' + (ui.assignOpen ? assignPanel('') : '') + '<p class="meta">People create an account (name, email, password) and then sign in. Anyone you add here gets an invite code so their account joins the record you set up. Approve self sign-ups here when Settings requires it. Only names, work email, role and cohort are stored. Never record SSNs, DoD ID numbers, medical or VA disability information here.</p><div class="scroll"><table class="stk ppl"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Cohort</th><th>Team (team leads)</th><th>Status</th><th>Sign-in</th><th></th></tr></thead><tbody>';
+  o += users().map((u) => { const k = 'data-u="' + h(u.id) + '"'; return '<tr><td><input aria-label="Name" ' + k + ' data-uk="name" value="' + h(u.name) + '"></td><td><input aria-label="Email" type="email" ' + k + ' data-uk="email" value="' + h(u.email) + '"></td><td><select aria-label="Role" ' + k + ' data-uk="role">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '"' + (v === u.role ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td><td><select aria-label="Cohort" ' + k + ' data-uk="cohort"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '"' + (g.id === u.cohort ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></td><td>' + (u.role === 'manager' ? cs.map((g) => '<label class="check"><input type="checkbox" ' + k + ' data-team="' + h(g.id) + '"' + ((u.team || []).includes(g.id) ? ' checked' : '') + '> ' + h(g.name) + '</label>').join('') : '<span class="meta">n/a</span>') + '</td><td><label class="check"><input type="checkbox" ' + k + ' data-uk="active"' + (u.active ? ' checked' : '') + '> Active</label></td><td>' + (u.pending ? '<b>Waiting for approval</b><br><button class="sm" data-a="approveU" ' + k + '>Approve</button>' : u.acct ? '<span class="ok">Account set up</span>' + (u.pwSet ? '' : '<br><span class="meta">no password yet</span>') + (u.resetCode ? '<br><span class="meta">reset code ' + h(u.resetCode) + '</span>' : '') + '<br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="resetPw" ' + k + '>Reset password</button><button class="sm plain" data-a="unlink" ' + k + (u.id === actor() ? ' disabled' : '') + '>Disconnect</button></span>' : 'Invite code <b style="letter-spacing:.08em">' + h(u.invite || 'none') + '</b><br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="invite" ' + k + '>Email invite</button><button class="sm plain" data-a="newCode" ' + k + '>New code</button></span>') + '</td><td>' + (ui.confirm === u.id ? '<button class="sm danger" data-a="delU" ' + k + '>Confirm delete</button>' : '<span class="row" style="gap:6px"><button class="sm" data-a="assignTo" ' + k + (u.active && !u.pending ? '' : ' disabled') + '>Assign courses</button><button class="sm plain" data-a="learner" ' + k + '>Progress</button><button class="sm plain" data-a="askDel" ' + k + (u.id === actor() ? ' disabled' : '') + '>Delete</button></span>') + '</td></tr>'; }).join('');
   o += '</tbody></table></div><form id="addU" class="panel soft" style="margin-top:16px"><h3>Add a person</h3><div class="fields"><div class="field"><label for="nu-n">Full name</label><input id="nu-n" required></div><div class="field"><label for="nu-e">Work email</label><input id="nu-e" type="email" required></div><div class="field"><label for="nu-r">Role</label><select id="nu-r">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select></div><div class="field"><label for="nu-c">Cohort</label><select id="nu-c"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '">' + h(g.name) + '</option>').join('') + '</select></div></div><button type="submit">Add person</button></form>';
   o += '<h2>Cohorts and groups</h2><ul class="lessons">' + cs.map((g) => '<li style="padding:6px 0"><b>' + h(g.name) + '</b> <span class="meta">' + h(g.desc) + ' · ' + users().filter((u) => u.cohort === g.id).length + ' people</span></li>').join('') + '</ul><form id="addG" class="row" style="margin-top:8px"><input id="ng-n" placeholder="New cohort name" aria-label="New cohort name" style="flex:1;max-width:360px"><button type="submit">Add cohort</button></form>';
   return o;
@@ -1205,7 +1327,8 @@ function vGuide() {
 function vSettings() {
   const st = S.cat.settings;
   const tzs = ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'Pacific/Honolulu'];
-  let o = '<h1>Settings</h1><form id="settings" class="panel"><div class="fields"><div class="field"><label for="s-org">Organization name</label><input id="s-org" data-s="org" value="' + h(st.org) + '"></div><div class="field"><label for="s-su">New account sign-up</label><select id="s-su" data-s="signup">' + [['open', 'Anyone with access can create an account'], ['approval', 'Anyone can sign up; an admin approves'], ['invite', 'Invite code required']].map(([v, t]) => '<option value="' + v + '"' + ((st.signup || 'open') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-sc">Cohort for new sign-ups</label><select id="s-sc" data-s="signupCohort"><option value="">None</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (st.signupCohort === g.id ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div><div class="field"><label for="s-url">Site link used in invite emails</label><input id="s-url" type="url" data-s="siteUrl" value="' + h(st.siteUrl || '') + '" placeholder="https://..."></div><div class="field"><label for="s-pass">Default passing score % for new quizzes</label><input id="s-pass" type="number" min="0" max="100" data-s="pass" value="' + st.pass + '"></div><div class="field"><label for="s-max">Default attempts for new quizzes (0 = unlimited)</label><input id="s-max" type="number" min="0" data-s="maxAttempts" value="' + st.maxAttempts + '"></div></div><h3>Weekly summary email</h3><div class="fields"><div class="field"><label for="s-day">Day</label><select id="s-day" data-s="digestDay">' + DAYS.map((d, i) => '<option value="' + i + '"' + (i === st.digestDay ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></div><div class="field"><label for="s-time">Time</label><input id="s-time" type="time" data-s="digestTime" value="' + h(st.digestTime) + '"></div><div class="field"><label for="s-tz">Time zone</label><select id="s-tz" data-s="tz">' + tzs.map((t) => '<option' + (t === st.tz ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div></div><h3>Who gets completion notices and the weekly summary</h3>' + admins().map((a) => '<label class="check"><input type="checkbox" data-notify="' + h(a.id) + '"' + ((st.notify || []).includes(a.id) ? ' checked' : '') + '> ' + h(a.name) + ' <span class="meta">' + h(a.email) + '</span></label>').join('') + '</form>';
+  let o = '<h1>Settings</h1><form id="settings" class="panel"><div class="fields"><div class="field"><label for="s-org">Organization name</label><input id="s-org" data-s="org" value="' + h(st.org) + '"></div><div class="field"><label for="s-su">New account sign-up</label><select id="s-su" data-s="signup">' + [['open', 'Anyone with access can create an account'], ['approval', 'Anyone can sign up; an admin approves'], ['invite', 'Invite code required']].map(([v, t]) => '<option value="' + v + '"' + ((st.signup || 'open') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-se">Learners can start courses themselves</label><select id="s-se" data-s="selfEnroll">' + [['yes', 'Yes, from Browse courses'], ['no', 'No, admins assign every course']].map(([v, t]) => '<option value="' + v + '"' + ((st.selfEnroll || 'yes') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-sc">Cohort for new sign-ups</label><select id="s-sc" data-s="signupCohort"><option value="">None</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (st.signupCohort === g.id ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div><div class="field"><label for="s-url">Site link used in invite emails</label><input id="s-url" type="url" data-s="siteUrl" value="' + h(st.siteUrl || '') + '" placeholder="https://..."></div><div class="field"><label for="s-pass">Default passing score % for new quizzes</label><input id="s-pass" type="number" min="0" max="100" data-s="pass" value="' + st.pass + '"></div><div class="field"><label for="s-max">Default attempts for new quizzes (0 = unlimited)</label><input id="s-max" type="number" min="0" data-s="maxAttempts" value="' + st.maxAttempts + '"></div></div><h3>Weekly summary email</h3><div class="fields"><div class="field"><label for="s-day">Day</label><select id="s-day" data-s="digestDay">' + DAYS.map((d, i) => '<option value="' + i + '"' + (i === st.digestDay ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></div><div class="field"><label for="s-time">Time</label><input id="s-time" type="time" data-s="digestTime" value="' + h(st.digestTime) + '"></div><div class="field"><label for="s-tz">Time zone</label><select id="s-tz" data-s="tz">' + tzs.map((t) => '<option' + (t === st.tz ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div></div><h3>Who gets completion notices and the weekly summary</h3>' + admins().map((a) => '<label class="check"><input type="checkbox" data-notify="' + h(a.id) + '"' + ((st.notify || []).includes(a.id) ? ' checked' : '') + '> ' + h(a.name) + ' <span class="meta">' + h(a.email) + '</span></label>').join('') + '</form>';
+  o += pathsEditor();
   o += '<h2>Assumptions to confirm with the team</h2><div class="scroll"><table class="stk"><thead><tr><th>Item</th><th>Current setting</th></tr></thead><tbody>' + [['Course catalog', 'Seven sample courses stand in for the real onboarding documents'], ['Quiz pass mark', st.pass + '% by default, set per quiz'], ['Quiz retakes', st.maxAttempts ? st.maxAttempts + ' attempts' : 'Unlimited by default, set per quiz'], ['Team lead role', 'Read-only view of the cohorts they lead'], ['Weekly summary', DAYS[st.digestDay] + ' ' + st.digestTime + ', ' + st.tz], ['Sign-in', 'Create account, then sign in with email and password. No other login is needed. Sign-up mode: ' + ({ open: 'open', approval: 'admin approval', invite: 'invite code only' }[st.signup || 'open'])]].map((r) => '<tr><td><b>' + r[0] + '</b></td><td>' + h(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
   o += '<h2>Admin activity log</h2><ul class="timeline">' + S.log.slice(0, 40).map((x) => '<li><span class="meta">' + fmtT(x.t) + '</span><span>' + h(U(x.by)?.name || 'Admin') + ': ' + h(x.what) + '</span></li>').join('') + '</ul>';
   o += '<h2>Sample data</h2><p>Put the starter courses and sample people back the way they started. This replaces everything saved here.</p>' + (ui.confirm === 'reset' ? '<div class="row"><button class="danger" data-a="seed">Yes, reset everything</button><button class="plain" data-a="noConfirm">Cancel</button></div>' : '<button class="plain" data-a="askReset">Reset to sample data</button>');
@@ -1240,6 +1363,12 @@ document.addEventListener('click', async (ev) => {
     case 'seed': return seedNow();
     case 'askReset': ui.confirm = 'reset'; return render();
     case 'noConfirm': ui.confirm = ''; return render();
+    case 'pickPath': { const x = signed(); if (!x) return; choosePath(x.id, t.dataset.p, false); toast('Path saved.'); return render(); }
+    case 'pathCourse': { const c = Cc(t.dataset.c), x = signed(); if (!c || !x) return; if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
+    case 'msOk': case 'msUndo': { const pr = PR(t.dataset.u); if (!pr) return; pr.ms = pr.ms || {}; const old = pr.ms[t.dataset.s] || {}; pr.ms[t.dataset.s] = a === 'msOk' ? { ...old, state: 'done', ok: nowTs(), okBy: actor(), at: old.at || nowTs() } : { ...old, state: '' }; savePath(pr); const st = pathById(pr.path)?.steps.find((x) => x.id === t.dataset.s); adminLog((a === 'msOk' ? 'Confirmed' : 'Reopened') + ' milestone "' + (st?.title || t.dataset.s) + '" for ' + U(pr.uid)?.name); if (a === 'msOk') { const x = U(pr.uid); mail('Milestone confirmed', x.email, 'Milestone confirmed: ' + (st?.title || ''), 'Hi ' + first(x) + ',\n\nYour admin confirmed the milestone "' + (st?.title || '') + '".'); } return render(); }
+    case 'ppDel': { const ps = editPaths(); ps[+t.dataset.p].steps.splice(+t.dataset.s, 1); saveCat(); return render(); }
+    case 'ppAdd': case 'ppAddC': { const ps = editPaths(); ps[+t.dataset.p].steps.push(a === 'ppAdd' ? { id: uid('m'), kind: 'task', title: 'New milestone', hint: '' } : { id: uid('m'), kind: 'course', title: 'Complete the course', cids: [] }); saveCat(); return render(); }
+    case 'ppNew': { const ps = editPaths(); ps.push({ id: uid('p'), title: 'New path', desc: '', steps: [{ id: 'course', kind: 'course', title: 'Complete the course', cids: [] }] }); saveCat(); return render(); }
     case 'openC': { const e = S.enr[t.dataset.e]; ui.eid = e.id; ui.lid = (e.completedAt ? allLessons(Cc(e.cid))[0] : nextLesson(e))?.id || ''; ui.justDone = ''; return go('lesson'); }
     case 'openL': ui.eid = t.dataset.e; ui.lid = t.dataset.l; ui.justDone = ''; return go('lesson');
     case 'done': {
@@ -1266,6 +1395,8 @@ document.addEventListener('click', async (ev) => {
     case 'certView': ui.certView = ui.certView === t.dataset.e ? '' : t.dataset.e; return render();
     case 'learner': ui.learner = t.dataset.u; return go('learner');
     case 'assignOpen': ui.assignOpen = true; render(); $('#as-c')?.focus(); return;
+    case 'assignTo': { ui.learner = t.dataset.u; go('learner'); ui.assignOpen = true; render(); $('#as-c')?.focus(); return; }
+    case 'enroll': { const c = Cc(t.dataset.c), x = signed(); if (!c || !x || !selfOk()) return; if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
     case 'assignClose': ui.assignOpen = false; return render();
     case 'clearF': ui.f = { course: '', cohort: '', role: '', status: '', dateOn: 'assigned', from: '', to: '' }; return render();
     case 'csv': case 'copyCsv': { const rows = reportRows(); const txt = csvOf([RCOLS, ...rows.map(rowVals)]); if (a === 'copyCsv') { try { await navigator.clipboard.writeText(txt); toast('Copied ' + rows.length + ' rows.'); } catch (e) { toast('Copy was blocked by the browser.'); } return; } await save('onboarding-report-' + today() + '.csv', txt, txt); return; }
@@ -1346,6 +1477,7 @@ document.addEventListener('submit', (ev) => {
   ev.preventDefault();
   const f = ev.target; const u = me();
   if (['signin', 'create', 'reset'].includes(f.id)) { authSubmit(f); return; }
+  if (f.classList.contains('ms')) { const x = signed(); const pr = x && PR(x.id); if (!pr) return; const sid = f.dataset.s; const note = (f.querySelector('textarea')?.value || '').trim().slice(0, 1000); pr.ms = pr.ms || {}; pr.ms[sid] = { state: 'submitted', at: nowTs(), note }; savePath(pr); const st = pathById(pr.path)?.steps.find((y) => y.id === sid); for (const a of notifyList()) mail('Milestone submitted', a.email, x.name + ' marked a milestone done', x.name + ' marked "' + (st?.title || sid) + '" as done and is waiting for your review.' + (note ? '\n\nNote: ' + note : '')); toast('Sent to your admin for review.'); render(); return; }
   if (f.id === 'quiz') {
     const e = getE(); const l = findLesson(Cc(e.cid), ui.lid); const qz = l.quiz;
     const dq = ui.qd && ui.qd.lid === l.id ? ui.qd : drawQuiz(l); const qs = dq.qs.map((id) => qz.qs.find((q) => q.id === id)).filter(Boolean);
@@ -1397,6 +1529,9 @@ document.addEventListener('change', async (ev) => {
   const t = ev.target; const d = t.dataset;
   if (t.id === 'persona') { if (mode === 'practice') { ui.me = t.value; try { localStorage.setItem('wtp-me', t.value); } catch (e) {} } else ui.preview = t.value; ui.view = ''; ui.quiz = null; ui.edit = null; ui.jobsRan = false; autoJobs(); render(); return; }
   if (d.f !== undefined) { ui.f[d.f] = t.value; ui.focus = t.id; render(); return; }
+  if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
+  if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
+  if (d.ppc !== undefined) { const ps = editPaths(); const [pi, si] = d.ppc.split('.').map(Number); const st = ps[pi].steps[si]; st.cids = st.cids || []; if (t.checked) { if (!st.cids.includes(t.value)) st.cids.push(t.value); } else st.cids = st.cids.filter((c) => c !== t.value); saveCat(); return; }
   if (t.id === 'doc-file' && t.files[0]) {
     const file = t.files[0]; toast('Reading ' + file.name + '…');
     let text = ''; try { text = (await extractText(file) || '').replace(/[ \t]+\n/g, '\n').trim(); } catch (e) {}
@@ -1448,7 +1583,7 @@ document.addEventListener('change', async (ev) => {
 
 /* ---------- boot ---------- */
 let remoteEnr = {};
-function practice() { const s = buildSeed(today()); S = { cat: s.cat, docs: {}, enr: s.enr, outbox: s.outbox, log: s.log }; mode = 'practice'; autoJobs(); render(); }
+function practice() { const s = buildSeed(today()); S = { cat: s.cat, docs: {}, enr: s.enr, outbox: s.outbox, log: s.log, paths: {} }; mode = 'practice'; autoJobs(); render(); }
 function makeDb(sb) {
   const listeners = []; let tmr = null;
   const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => listeners.forEach((f) => f()), 250); };
@@ -1512,7 +1647,8 @@ async function boot() {
     S.cat = clone(snap.data()); if (mode !== 'live') { mode = 'live'; autoJobs(); render(); } else { if (signed() && !ui.jobsRan) autoJobs(); softRender(); }
     selfAssign();
   }, () => { clearTimeout(timer); mode = 'offline'; render(); });
-  db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { softRender(); selfAssign(); } }, () => {});
+  db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; ui.enrLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { softRender(); selfAssign(); } }, () => {});
+  db.collection('paths').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { const v = clone(x.data()); if (v && v.path) m[x.id] = v; }); for (const k of Object.keys(pend)) if (k.startsWith('paths/')) m[k.slice(6)] = pend[k]; S.paths = m; if (mode === 'live') softRender(); }, () => {});
   db.collection('docs').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); S.docs = m; if (mode === 'live') softRender(); }, () => {});
   db.doc('lms/outbox').onSnapshot((snap) => { if (snap.exists) { S.outbox = clone(snap.data()).items || []; markFeedSeen('lms/outbox', S.outbox); if (mode === 'live') softRender(); } }, () => {});
   db.doc('lms/adminlog').onSnapshot((snap) => { if (snap.exists) { S.log = clone(snap.data()).items || []; markFeedSeen('lms/adminlog', S.log); if (mode === 'live') softRender(); } }, () => {});
