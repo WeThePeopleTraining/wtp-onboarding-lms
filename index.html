@@ -1308,8 +1308,11 @@ function vReports() {
 }
 function vCourses() {
   let o = '<div class="spread"><h1>Courses</h1><div class="row"><button data-a="newCourse">New course</button></div></div><div class="scroll"><table class="stk"><thead><tr><th>Course</th><th>Status</th><th class="num">Version</th><th class="num">Lessons</th><th class="num">Assigned</th><th class="num">Completed</th><th></th></tr></thead><tbody>';
-  o += S.cat.courses.map((c) => { const l = enrs().filter((e) => e.cid === c.id); return '<tr><td><b>' + h(c.title) + '</b>' + sampleChip(c) + (c.modules.some((m) => m.aiDraft) ? ' <span class="chip ai">AI draft to review</span>' : '') + '</td><td>' + chip(c.status[0].toUpperCase() + c.status.slice(1)) + '</td><td class="num">' + c.version + '</td><td class="num">' + allLessons(c).length + '</td><td class="num">' + l.length + '</td><td class="num">' + l.filter((e) => e.completedAt).length + '</td><td><button class="sm plain" data-a="edit" data-c="' + h(c.id) + '">Edit<span class="sr"> ' + h(c.title) + '</span></button></td></tr>'; }).join('');
-  return o + '</tbody></table></div>';
+  const row = (c) => { const l = enrs().filter((e) => e.cid === c.id); return '<tr><td><b>' + h(c.title) + '</b>' + sampleChip(c) + (c.modules.some((m) => m.aiDraft) ? ' <span class="chip ai">AI draft to review</span>' : '') + '</td><td>' + chip(c.status[0].toUpperCase() + c.status.slice(1)) + '</td><td class="num">' + c.version + '</td><td class="num">' + allLessons(c).length + '</td><td class="num">' + l.length + '</td><td class="num">' + l.filter((e) => e.completedAt).length + '</td><td><button class="sm plain" data-a="edit" data-c="' + h(c.id) + '">Edit<span class="sr"> ' + h(c.title) + '</span></button></td></tr>'; };
+  const arch = S.cat.courses.filter((c) => c.status === 'archived');
+  o += S.cat.courses.filter((c) => c.status !== 'archived').map(row).join('') + '</tbody></table></div>';
+  if (arch.length) o += '<details style="margin-top:16px"><summary>Archived courses (' + arch.length + ')</summary><p class="meta">Hidden from learners. Open one and change its status to bring it back.</p><div class="scroll"><table class="stk"><tbody>' + arch.map(row).join('') + '</tbody></table></div></details>';
+  return o;
 }
 function vEditor() {
   const c = ui.edit; if (!c) { ui.view = 'courses'; return vCourses(); }
