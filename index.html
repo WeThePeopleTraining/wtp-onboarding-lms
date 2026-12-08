@@ -143,6 +143,7 @@ tr.click{cursor:pointer}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;pointer-events:none}
 .vmsg:empty{display:none}
 .kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 0 0 1px var(--line)}.kc .kq{font-size:20px;font-weight:700;margin:6px 0 16px;color:var(--ink)}.kc .kopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.kc .kopt{display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;background:var(--soft);color:var(--ink);border:2px solid var(--line);font-weight:500}.kc .kopt:hover:not(:disabled){border-color:var(--blue)}.kc .kopt b{color:var(--red)}.kc .kopt.right{border-color:#1f7a4d;background:light-dark(#e7f5ee,#12301f)}.kc .kopt.wrong{border-color:var(--red);background:var(--redbg)}.kc .kopt:disabled{cursor:default;opacity:1}.kc .kfb{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft)}.kc .kfb.good{border-left:4px solid #1f7a4d}.kc .kfb.bad2{border-left:4px solid var(--red)}
+.lb{list-style:none;margin:0;padding:0}.lb li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lb li:last-child{border-bottom:0}.lb li.me{font-weight:700}.lb .rk{width:28px;text-align:center}.lb .num{margin-left:auto}.lbbox{margin-top:16px}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 video{display:block;width:100%;max-height:72vh;border-radius:10px;background:#000}
 .gate{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:24px 0 8px;padding:14px 16px;background:var(--soft);border-radius:10px}
@@ -897,6 +898,7 @@ function vLearn(u) {
       '<div class="spread"><span class="meta">' + pct(e) + '% · about ' + c.mins + ' min' + (e.completedAt ? ' · completed ' + fmtD(e.completedAt) : e.due ? ' · due ' + fmtD(e.due) : '') + '</span>' +
       '<button class="sm' + (e.completedAt ? ' ghost' : '') + '" data-a="openC" data-e="' + h(e.id) + '">' + (e.completedAt ? 'Review' : Object.keys(e.lp).length ? 'Continue' : 'Start') + '<span class="sr"> ' + h(c.title) + '</span></button></div></article>';
   }).join('') + '</div>';
+  if (lbOn()) { const bs = list.filter((e) => allLessons(Cc(e.cid)).some((l) => kcList(l).length || l.type === 'quiz')); if (bs.length) o += '<h2>Leaderboards</h2><div class="two">' + bs.map((e) => lbBox(e.cid, u.cohort || '', 'Top scorers: ' + Cc(e.cid).title + (u.cohort ? ' · ' + cohortName(u.cohort) : ''))).join('') + '</div>'; }
   return o;
 }
 function outline(e, c) {
@@ -1073,6 +1075,43 @@ function kcPick(kid, i) {
   logEv(e, 'check_answered', l.id, (ok ? 'Correct' : 'Incorrect (' + ABC[i] + ')') + ': ' + String(ck.q).slice(0, 80));
   saveEnr(e); drawPage();
 }
+/* ----- leaderboards: points = 10 per knowledge check right first time + best score on each quiz ----- */
+const lbOn = () => String(S.cat?.settings?.leaderboard ?? 'true') !== 'false';
+const lbCache = {};
+function lbLocal(cid, cohort) {
+  const me0 = me();
+  return enrs().filter((e) => e.cid === cid && U(e.uid) && U(e.uid).active && U(e.uid).role === 'learner' && (!cohort || U(e.uid).cohort === cohort)).map((e) => {
+    let cr = 0; for (const lp of Object.values(e.lp || {})) for (const k of Object.values(lp.kc || {})) if (k.ok) cr++;
+    const best = {}; for (const a of e.attempts || []) best[a.lid] = Math.max(best[a.lid] || 0, +a.score || 0);
+    const qp = Math.round(Object.values(best).reduce((x, y) => x + y, 0)); const nm = U(e.uid).name.split(' ');
+    return { uid: e.uid, name: nm[0] + (nm[1] ? ' ' + nm[1][0] + '.' : ''), points: cr * 10 + qp, checks_right: cr, quiz_points: qp, is_me: me0 && e.uid === me0.id };
+  }).filter((r) => r.points > 0).sort((a, b) => b.points - a.points || (a.name < b.name ? -1 : 1));
+}
+function lbTable(rows, n) {
+  if (!rows || !rows.length) return '<p class="meta" style="margin:0">No scores yet. Answer knowledge checks and pass quizzes to get on the board.</p>';
+  const medal = ['🥇', '🥈', '🥉'];
+  return '<ol class="lb">' + rows.slice(0, n || 5).map((r, i) => '<li' + (r.is_me ? ' class="me"' : '') + '><span class="rk">' + (medal[i] || i + 1) + '</span><b>' + h(r.name) + (r.is_me ? ' (you)' : '') + '</b><span class="num">' + r.points + ' pts</span></li>').join('') + '</ol>';
+}
+function lbBox(cid, cohort, title) {
+  const key = cid + '|' + (cohort || ''), id = 'lb-' + key.replace(/[^\w-]/g, '_');
+  const c = lbCache[key];
+  if (mode !== 'live' || !sb) lbCache[key] = { rows: lbLocal(cid, cohort), at: Date.now() };
+  else if (!c || Date.now() - c.at > 60000) { lbCache[key] = { rows: c ? c.rows : null, at: Date.now() }; sb.rpc('lms_leaderboard', { p_cid: cid, p_cohort: cohort || null, p_limit: 5 }).then(({ data, error }) => { if (error) return; lbCache[key] = { rows: data || [], at: Date.now() }; const el = document.getElementById(id); if (el) el.innerHTML = lbTable(data || []); }); }
+  const rows = lbCache[key].rows;
+  return '<section class="panel soft lbbox"><h3 style="margin:0 0 8px">' + h(title) + '</h3><div id="' + id + '">' + (rows ? lbTable(rows) : '<p class="meta" style="margin:0">Loading…</p>') + '</div><p class="meta" style="margin:8px 0 0">10 points for each knowledge check right the first time, plus your best score on each quiz.</p></section>';
+}
+/* ----- deep links: #/course/<cid> and #/lesson/<cid>/<lid> (for QR codes in live sessions) ----- */
+function deepLink() {
+  const m = /^#\/(course|lesson)\/([\w.-]+)(?:\/([\w.-]+))?/.exec(location.hash || ''); if (!m) return false;
+  const x = me(); if (!x || (mode === 'live' && !ui.enrLoaded)) return false;
+  const c = Cc(m[2]); history.replaceState(null, '', location.pathname + location.search);
+  if (!c || c.status === 'archived') { toast('That course is not available.'); return true; }
+  let e = enrs().find((y) => y.uid === x.id && y.cid === c.id);
+  if (!e && c.status === 'published') { assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); e = enrs().find((y) => y.uid === x.id && y.cid === c.id); }
+  if (!e) { toast(c.status === 'draft' ? 'That course is not published yet.' : 'You do not have that course.'); return true; }
+  ui.eid = e.id; ui.lid = m[3] && findLesson(c, m[3]) ? m[3] : (nextLesson(e)?.id || ''); ui.justDone = ''; go('lesson'); return true;
+}
+window.addEventListener('hashchange', () => deepLink());
 function kcRows(cid) {
   const c = Cc(cid), out = [];
   if (!c) return out;
@@ -1102,6 +1141,8 @@ function vChecks() {
     const objs = [...new Set(qs.map((x) => x.ck.obj).filter(Boolean))];
     o += '<h2>By objective</h2><div class="scroll"><table class="stk"><thead><tr><th>Objective</th><th class="num">Questions</th><th class="num">Answered</th><th class="num">Correct</th></tr></thead><tbody>' + objs.map((ob) => { const rs = rows.filter((x) => x.ck.obj === ob), ok = rs.filter((x) => x.r.ok).length, p = pc(ok, rs.length); return '<tr><td><b>' + h(ob) + '</b></td><td class="num">' + qs.filter((x) => x.ck.obj === ob).length + '</td><td class="num">' + rs.length + '</td><td class="num' + (rs.length && p < 60 ? ' bad' : '') + '">' + (rs.length ? p + '%' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }
+  o += '<div class="spread" style="margin-top:20px"><h2 style="margin:0">Leaderboard</h2><div class="field" style="margin:0"><label for="kc-g" class="sr">Cohort</label><select id="kc-g"><option value="">Whole course</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (g.id === ui.kcG ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div></div>';
+  o += '<div class="panel soft" style="margin-top:8px">' + lbTable(lbLocal(c.id, ui.kcG || ''), 10) + '<p class="meta" style="margin:8px 0 0">10 points for each knowledge check right the first time, plus the best score on each quiz. ' + (lbOn() ? 'Learners see the top 5 for their cohort on My learning.' : 'Hidden from learners (Settings).') + '</p></div>';
   const ppl = [...learners].map((id) => { const mine = rows.filter((x) => x.e.uid === id); return { u: U(id), n: mine.length, ok: mine.filter((x) => x.r.ok).length, last: mine.map((x) => x.r.at).sort().pop() }; }).sort((a, b) => (a.u.name < b.u.name ? -1 : 1));
   o += '<h2>By learner</h2><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Cohort</th><th class="num">Answered</th><th class="num">Correct</th><th class="num">Score</th><th>Last answer</th></tr></thead><tbody>' + ppl.map((x) => '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(x.u.id) + '"><td><b>' + h(x.u.name) + '</b></td><td>' + h(cohortName(x.u.cohort)) + '</td><td class="num">' + x.n + ' of ' + qs.length + '</td><td class="num">' + x.ok + '</td><td class="num">' + pc(x.ok, x.n) + '%</td><td>' + fmtT(x.last) + '</td></tr>').join('') + '</tbody></table></div>' + (ppl.length ? '' : '<div class="empty">No answers yet for this course.</div>');
   return o;
@@ -1401,7 +1442,7 @@ function vGuide() {
 function vSettings() {
   const st = S.cat.settings;
   const tzs = ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'Pacific/Honolulu'];
-  let o = '<h1>Settings</h1><form id="settings" class="panel"><div class="fields"><div class="field"><label for="s-org">Organization name</label><input id="s-org" data-s="org" value="' + h(st.org) + '"></div><div class="field"><label for="s-su">New account sign-up</label><select id="s-su" data-s="signup">' + [['open', 'Anyone with access can create an account'], ['approval', 'Anyone can sign up; an admin approves'], ['invite', 'Invite code required']].map(([v, t]) => '<option value="' + v + '"' + ((st.signup || 'open') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-se">Learners can start courses themselves</label><select id="s-se" data-s="selfEnroll">' + [['yes', 'Yes, from Browse courses'], ['no', 'No, admins assign every course']].map(([v, t]) => '<option value="' + v + '"' + ((st.selfEnroll || 'yes') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-sc">Cohort for new sign-ups</label><select id="s-sc" data-s="signupCohort"><option value="">None</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (st.signupCohort === g.id ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div><div class="field"><label for="s-url">Site link used in invite emails</label><input id="s-url" type="url" data-s="siteUrl" value="' + h(st.siteUrl || '') + '" placeholder="https://..."></div><div class="field"><label for="s-pass">Default passing score % for new quizzes</label><input id="s-pass" type="number" min="0" max="100" data-s="pass" value="' + st.pass + '"></div><div class="field"><label for="s-max">Default attempts for new quizzes (0 = unlimited)</label><input id="s-max" type="number" min="0" data-s="maxAttempts" value="' + st.maxAttempts + '"></div></div><h3>Weekly summary email</h3><div class="fields"><div class="field"><label for="s-day">Day</label><select id="s-day" data-s="digestDay">' + DAYS.map((d, i) => '<option value="' + i + '"' + (i === st.digestDay ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></div><div class="field"><label for="s-time">Time</label><input id="s-time" type="time" data-s="digestTime" value="' + h(st.digestTime) + '"></div><div class="field"><label for="s-tz">Time zone</label><select id="s-tz" data-s="tz">' + tzs.map((t) => '<option' + (t === st.tz ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div></div><h3>Who gets completion notices and the weekly summary</h3>' + admins().map((a) => '<label class="check"><input type="checkbox" data-notify="' + h(a.id) + '"' + ((st.notify || []).includes(a.id) ? ' checked' : '') + '> ' + h(a.name) + ' <span class="meta">' + h(a.email) + '</span></label>').join('') + '</form>';
+  let o = '<h1>Settings</h1><form id="settings" class="panel"><div class="fields"><div class="field"><label for="s-org">Organization name</label><input id="s-org" data-s="org" value="' + h(st.org) + '"></div><div class="field"><label for="s-su">New account sign-up</label><select id="s-su" data-s="signup">' + [['open', 'Anyone with access can create an account'], ['approval', 'Anyone can sign up; an admin approves'], ['invite', 'Invite code required']].map(([v, t]) => '<option value="' + v + '"' + ((st.signup || 'open') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-se">Learners can start courses themselves</label><select id="s-se" data-s="selfEnroll">' + [['yes', 'Yes, from Browse courses'], ['no', 'No, admins assign every course']].map(([v, t]) => '<option value="' + v + '"' + ((st.selfEnroll || 'yes') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-lb">Leaderboards for learners</label><select id="s-lb" data-s="leaderboard">' + [['true', 'Show top scorers (first name and last initial)'], ['false', 'Hide from learners']].map(([v, t]) => '<option value="' + v + '"' + (String(st.leaderboard ?? 'true') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-sc">Cohort for new sign-ups</label><select id="s-sc" data-s="signupCohort"><option value="">None</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (st.signupCohort === g.id ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div><div class="field"><label for="s-url">Site link used in invite emails</label><input id="s-url" type="url" data-s="siteUrl" value="' + h(st.siteUrl || '') + '" placeholder="https://..."></div><div class="field"><label for="s-pass">Default passing score % for new quizzes</label><input id="s-pass" type="number" min="0" max="100" data-s="pass" value="' + st.pass + '"></div><div class="field"><label for="s-max">Default attempts for new quizzes (0 = unlimited)</label><input id="s-max" type="number" min="0" data-s="maxAttempts" value="' + st.maxAttempts + '"></div></div><h3>Weekly summary email</h3><div class="fields"><div class="field"><label for="s-day">Day</label><select id="s-day" data-s="digestDay">' + DAYS.map((d, i) => '<option value="' + i + '"' + (i === st.digestDay ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></div><div class="field"><label for="s-time">Time</label><input id="s-time" type="time" data-s="digestTime" value="' + h(st.digestTime) + '"></div><div class="field"><label for="s-tz">Time zone</label><select id="s-tz" data-s="tz">' + tzs.map((t) => '<option' + (t === st.tz ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div></div><h3>Who gets completion notices and the weekly summary</h3>' + admins().map((a) => '<label class="check"><input type="checkbox" data-notify="' + h(a.id) + '"' + ((st.notify || []).includes(a.id) ? ' checked' : '') + '> ' + h(a.name) + ' <span class="meta">' + h(a.email) + '</span></label>').join('') + '</form>';
   o += pathsEditor();
   o += '<h2>Assumptions to confirm with the team</h2><div class="scroll"><table class="stk"><thead><tr><th>Item</th><th>Current setting</th></tr></thead><tbody>' + [['Course catalog', 'Seven sample courses stand in for the real onboarding documents'], ['Quiz pass mark', st.pass + '% by default, set per quiz'], ['Quiz retakes', st.maxAttempts ? st.maxAttempts + ' attempts' : 'Unlimited by default, set per quiz'], ['Team lead role', 'Read-only view of the cohorts they lead'], ['Weekly summary', DAYS[st.digestDay] + ' ' + st.digestTime + ', ' + st.tz], ['Sign-in', 'Create account, then sign in with email and password. No other login is needed. Sign-up mode: ' + ({ open: 'open', approval: 'admin approval', invite: 'invite code only' }[st.signup || 'open'])]].map((r) => '<tr><td><b>' + r[0] + '</b></td><td>' + h(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
   o += '<h2>Admin activity log</h2><ul class="timeline">' + S.log.slice(0, 40).map((x) => '<li><span class="meta">' + fmtT(x.t) + '</span><span>' + h(U(x.by)?.name || 'Admin') + ': ' + h(x.what) + '</span></li>').join('') + '</ul>';
@@ -1605,6 +1646,7 @@ document.addEventListener('change', async (ev) => {
   const t = ev.target; const d = t.dataset;
   if (t.id === 'persona') { if (mode === 'practice') { ui.me = t.value; try { localStorage.setItem('wtp-me', t.value); } catch (e) {} } else ui.preview = t.value; ui.view = ''; ui.quiz = null; ui.edit = null; ui.jobsRan = false; autoJobs(); render(); return; }
   if (d.f !== undefined) { ui.f[d.f] = t.value; ui.focus = t.id; render(); return; }
+  if (t.id === 'kc-g') { ui.kcG = t.value; return render(); }
   if (t.id === 'kc-c') { ui.kcC = t.value; return render(); }
   if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
   if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
@@ -1660,7 +1702,7 @@ document.addEventListener('change', async (ev) => {
 
 /* ---------- boot ---------- */
 let remoteEnr = {};
-function practice() { const s = buildSeed(today()); S = { cat: s.cat, docs: {}, enr: s.enr, outbox: s.outbox, log: s.log, paths: {} }; mode = 'practice'; autoJobs(); render(); }
+function practice() { const s = buildSeed(today()); S = { cat: s.cat, docs: {}, enr: s.enr, outbox: s.outbox, log: s.log, paths: {} }; mode = 'practice'; autoJobs(); if (!deepLink()) render(); }
 function makeDb(sb) {
   const listeners = []; let tmr = null;
   const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => listeners.forEach((f) => f()), 250); };
@@ -1724,7 +1766,7 @@ async function boot() {
     S.cat = clone(snap.data()); if (mode !== 'live') { mode = 'live'; autoJobs(); render(); } else { if (signed() && !ui.jobsRan) autoJobs(); softRender(); }
     selfAssign();
   }, () => { clearTimeout(timer); mode = 'offline'; render(); });
-  db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; ui.enrLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { softRender(); selfAssign(); } }, () => {});
+  db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; ui.enrLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { if (!deepLink()) softRender(); selfAssign(); } }, () => {});
   db.collection('paths').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { const v = clone(x.data()); if (v && v.path) m[x.id] = v; }); for (const k of Object.keys(pend)) if (k.startsWith('paths/')) m[k.slice(6)] = pend[k]; S.paths = m; if (mode === 'live') softRender(); }, () => {});
   db.collection('docs').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); S.docs = m; if (mode === 'live') softRender(); }, () => {});
   db.doc('lms/outbox').onSnapshot((snap) => { if (snap.exists) { S.outbox = clone(snap.data()).items || []; markFeedSeen('lms/outbox', S.outbox); if (mode === 'live') softRender(); } }, () => {});
