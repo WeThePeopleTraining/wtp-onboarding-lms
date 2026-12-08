@@ -407,12 +407,26 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 
 /* ---------- learning paths (learner picks one after creating an account) ---------- */
 const DEFAULT_PATHS = [
-  { id: 'sbgen', title: 'SkillBridge: General', desc: 'Find a SkillBridge employer in any field and move into a full-time job.', steps: [
-    { id: 'employer', kind: 'task', title: 'Identify an employer and complete onboarding', hint: 'Name the employer and your SkillBridge start date.' },
+  { id: 'sbgen', title: 'SkillBridge', desc: 'Use your SkillBridge period to transition from service with a clear plan and a real career that supports your family.', steps: [
+    { id: 'host', kind: 'task', title: 'Onboarded with host and training plan uploaded', hint: 'Name your host employer and start date, and attach or link your training plan.' },
+    { id: 'timeline', kind: 'task', title: 'Transition timeline set', hint: 'Add your separation date, terminal leave and key deadlines.' },
+    { id: 'family', kind: 'task', title: 'Family number set', hint: 'The monthly income your household needs. Add the figure or a short note.' },
+    { id: 'roles', kind: 'task', title: 'Two target roles chosen', hint: 'Name the two job titles you are aiming for.' },
+    { id: 'cred', kind: 'task', title: 'Credential plan', hint: 'List the certifications or licenses you will earn and by when.' },
+    { id: 'resume', kind: 'task', title: 'Resume approved by coach', hint: 'Link your latest resume.' },
+    { id: 'claim', kind: 'task', title: 'VA claim filed with an accredited VSO (or decided not to)', hint: 'Add the filing date and VSO, or note your decision.' },
+    { id: 'targets', kind: 'task', title: '20-employer target list done', hint: 'Link or paste your list.' },
+    { id: 'health', kind: 'task', title: 'Health coverage plan recorded', hint: 'Note the coverage you will have after separation.' },
+    { id: 'life', kind: 'task', title: 'Life insurance in place and beneficiaries updated', hint: 'Note the coverage type and date. Do not include policy numbers.' },
+    { id: 'capstone', kind: 'task', title: 'Capstone complete', hint: 'Link or summarize your capstone.' },
+    { id: 'mock', kind: 'task', title: 'Recorded mock interview reviewed', hint: 'Paste a link to your recording.' },
+    { id: 'budget', kind: 'task', title: '12-month transition budget uploaded', hint: 'Link your budget.' },
+    { id: 'offer', kind: 'task', title: 'Full-time offer accepted', hint: 'Add the employer, job title and start date.' },
+    { id: 'dd214', kind: 'task', title: 'DD214 worksheet reviewed', hint: 'Note when your coach reviewed it. Do not upload the DD214 itself.' },
+    { id: 'pres', kind: 'task', title: 'Recorded transition presentation reviewed', hint: 'Paste a link to your recording.' },
+    { id: 'plan', kind: 'task', title: 'Action plan uploaded', hint: 'Link or paste your action plan.' },
     { id: 'course', kind: 'course', title: 'Complete the SkillBridge course', cids: ['tr180', 'tr90'] },
-    { id: 'employ', kind: 'task', title: 'Conduct your SkillBridge employment', hint: 'Summarize your role and progress.' },
-    { id: 'ft', kind: 'task', title: 'Gain a full-time position', hint: 'Add the employer, job title and start date.' },
-    { id: 'pres', kind: 'task', title: 'Record a presentation for review', hint: 'Paste a link to your recording.' }] },
+    { id: 'career', kind: 'task', title: 'Career started', hint: 'Add your first day in the new role. Your coach confirms it.' }] },
   { id: 'vb', title: 'Veterans Benefits', desc: 'Learn the benefits you have earned and build a plan with a consultant.', steps: [
     { id: 'course', kind: 'course', title: 'Complete the Veteran Benefits course', cids: ['vb'] },
     { id: 'apply', kind: 'task', title: 'Apply what you learned: write your benefits action plan', hint: 'Paste or summarize your action plan.' },
