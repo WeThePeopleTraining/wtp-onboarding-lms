@@ -571,24 +571,35 @@ function sbLimit(svc, gr) {
 }
 const limitText = (d) => d === null ? '' : d === 0 ? 'Exception to policy only' : 'Up to ' + d + ' days';
 const PF = (uid) => PR(uid)?.profile || null;
+function pfMissing(pf) {
+  if (!pf) return ['everything'];
+  const m = [];
+  for (const [k, t] of [['email', 'preferred email'], ['phone', 'phone'], ['service', 'service'], ['grade', 'pay grade'], ['sepType', 'separation type'], ['sep', 'separation date'], ['leave', 'terminal leave days'], ['base', 'installation'], ['state', 'state'], ['deps', 'dependents'], ['edu', 'education'], ['tap', 'TAP counseling'], ['claim', 'VA claim status'], ['heard', 'how you heard about us']]) if (pf[k] === undefined || String(pf[k]).trim() === '') m.push(t);
+  if (!pf.start && !pf.startUnsure) m.push('SkillBridge start date (or tick "Not sure yet")');
+  if (pf.deps === 'yes' && !String(pf.depCount || '').trim()) m.push('number of dependents');
+  if (pf.tap === 'yes' && !pf.tapDate) m.push('TAP counseling date');
+  if (!(pf.careers || []).length && !String(pf.careerOther || '').trim()) m.push('at least one career interest');
+  return m;
+}
+const pfDone = (pf) => !pfMissing(pf).length;
 function onbForm(u, pf, editing) {
   pf = pf || {};
-  const sel = (id, label, opts, val, req) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><select id="ob-' + id + '" name="' + id + '"' + (req ? ' required' : '') + '><option value="">Choose</option>' + opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return '<option value="' + h(v) + '"' + (String(val || '') === v ? ' selected' : '') + '>' + h(t) + '</option>'; }).join('') + '</select></div>';
-  const inp = (id, label, type, val, extra) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><input id="ob-' + id + '" name="' + id + '" type="' + type + '" value="' + h(val ?? '') + '"' + (extra || '') + '></div>';
+  const sel = (id, label, opts, val) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><select id="ob-' + id + '" name="' + id + '" required><option value="">Choose</option>' + opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return '<option value="' + h(v) + '"' + (String(val || '') === v ? ' selected' : '') + '>' + h(t) + '</option>'; }).join('') + '</select></div>';
+  const inp = (id, label, type, val, extra) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><input id="ob-' + id + '" name="' + id + '" type="' + type + '" value="' + h(val ?? '') + '"' + (extra || '') + (/disabled|optional/.test(extra || '') ? '' : ' required') + '></div>';
   const lim = sbLimit(pf.service, pf.grade);
   let o = '<form id="onb" class="panel" style="margin-top:16px">';
   o += '<h2 style="margin-top:0">About you</h2><p class="meta">We never ask for your Social Security number, DoD ID or date of birth. Don’t enter them anywhere on this site.</p><div class="fields">' + inp('name', 'Name', 'text', u.name, ' disabled') + inp('email', 'Preferred email', 'email', pf.email || u.email, ' maxlength="120"') + inp('phone', 'Phone', 'tel', pf.phone, ' maxlength="30"') + '</div>';
   o += '<h2>Your service</h2><div class="fields">' + sel('service', 'Service', SERVICES, pf.service, true) + sel('grade', 'Pay grade', GRADES, pf.grade, true) + sel('sepType', 'Separation type', SEPTYPES, pf.sepType, true) + '</div>';
   o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + '</div>';
-  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep, ' required') + inp('start', 'Planned SkillBridge start date', 'date', pf.start) + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
-  o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20"') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
-  o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest', 'text', pf.careerOther, ' maxlength="120"') + '</div>';
-  o += '<h2>Transition status</h2><div class="fields">' + sel('tap', 'TAP initial counseling done?', [['yes', 'Yes'], ['no', 'Not yet']], pf.tap) + inp('tapDate', 'TAP counseling date', 'date', pf.tapDate) + sel('claim', 'VA disability claim', [['filed', 'Filed'], ['not', 'Not filed yet'], ['declined', 'Decided not to file']], pf.claim) + inp('heard', 'How did you hear about We The People?', 'text', pf.heard, ' maxlength="120"') + '</div>';
+  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep, ' required') + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
+  o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20" data-optional') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
+  o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest (if not listed)', 'text', pf.careerOther, ' maxlength="120" data-optional') + '</div>';
+  o += '<h2>Transition status</h2><div class="fields">' + sel('tap', 'TAP initial counseling done?', [['yes', 'Yes'], ['no', 'Not yet']], pf.tap) + inp('tapDate', 'TAP counseling date (if done)', 'date', pf.tapDate, ' data-optional') + sel('claim', 'VA disability claim', [['filed', 'Filed'], ['not', 'Not filed yet'], ['declined', 'Decided not to file']], pf.claim) + inp('heard', 'How did you hear about We The People?', 'text', pf.heard, ' maxlength="120"') + '</div>';
   o += '<div class="row" style="margin-top:16px"><button type="submit">' + (editing ? 'Save my profile' : 'Save and build my plan') + '</button>' + (editing ? '<button type="button" class="plain" data-a="go" data-v="learn">Cancel</button>' : '') + '</div></form>';
   return o;
 }
 function vOnboard(u) {
-  return '<h1>Welcome, ' + h(first(u)) + '. Let’s set up your transition plan</h1><p class="meta">This takes about 5 minutes. Your answers set your SkillBridge course, your task due dates and what your WTP representative sees. You can change them later.</p>' + onbForm(u, PF(u.id), false) + '<p class="meta" style="margin-top:12px">Not doing SkillBridge? <button class="linkbtn" data-a="onbSkip">Choose a different path</button></p>';
+  return '<h1>Welcome, ' + h(first(u)) + '. Let’s set up your transition plan</h1><p class="meta">This takes about 5 minutes. Your answers set your SkillBridge course, your task due dates and what your WTP representative sees. You can change them later.</p>' + (PF(u.id) && !pfDone(PF(u.id)) ? '<div class="note"><b>Please finish every question.</b> Some answers are missing. The site opens once the form is complete.</div>' : '<div class="note">Everyone with an account completes this form once. The site opens when every question is answered.</div>') + onbForm(u, PF(u.id), false);
 }
 function vProfile(u) { return '<h1>My profile</h1><p class="meta">Updating your dates moves your task due dates.</p>' + onbForm(u, PF(u.id), true); }
 function profilePanel(p) {
@@ -600,14 +611,15 @@ function profilePanel(p) {
 function saveOnboarding(f, u) {
   const fd = new FormData(f), g = (k) => String(fd.get(k) || '').trim();
   const pf = { service: g('service'), grade: g('grade'), sepType: g('sepType'), sep: g('sep'), start: fd.get('startUnsure') ? '' : g('start'), startUnsure: !!fd.get('startUnsure'), leave: g('leave'), base: g('base').slice(0, 80), state: g('state').slice(0, 40), deps: g('deps'), depCount: g('deps') === 'yes' ? g('depCount') : '', edu: g('edu'), careers: fd.getAll('careers').map(String).filter((c) => CAREERS.includes(c)), careerOther: g('careerOther').slice(0, 120), tap: g('tap'), tapDate: g('tap') === 'yes' ? g('tapDate') : '', claim: g('claim'), heard: g('heard').slice(0, 120), email: g('email').slice(0, 120), phone: g('phone').slice(0, 30), at: nowTs() };
-  if (!pf.service || !pf.grade || !pf.sepType || !pf.sep) { toast('Please fill in service, pay grade, separation type and separation date.'); return; }
-  const first0 = !PF(u.id) || PF(u.id).skipped;
+  const miss = pfMissing(pf); if (miss.length) { toast('Please complete: ' + miss.join(', ') + '.'); return; }
+  const first0 = !pfDone(PF(u.id));
   let pr = PR(u.id);
-  if (!pr || !pr.path) { choosePath(u.id, pathById('sbgen') ? 'sbgen' : pathsDef()[0].id, false); pr = PR(u.id); }
+  if (u.role === 'learner' && (!pr || !pr.path) && pathById('sbgen')) { choosePath(u.id, 'sbgen', false); pr = PR(u.id); }
+  if (!pr) pr = { uid: u.id, path: '', at: nowTs(), by: actor(), ms: {} };
   pr.profile = pf; pr.dates = { ...(pr.dates || {}), sep: pf.sep, start: pf.start || pr.dates?.start || '' };
   if (pf.tap === 'yes' && pathItems(u.id).some((s) => s.id === 'sb-orders')) { pr.ms = pr.ms || {}; if (pr.ms['sb-orders']?.state !== 'done') pr.ms['sb-orders'] = { ...(pr.ms['sb-orders'] || {}), state: 'done', at: nowTs(), by: actor(), note: 'TAP initial counseling done' + (pf.tapDate ? ' ' + pf.tapDate : '') + ' (from onboarding)' }; }
   savePath(pr);
-  if (first0) {
+  if (first0 && u.role === 'learner') {
     const lim = sbLimit(pf.service, pf.grade), cid = lim > 90 ? 'tr180' : 'tr90', c = Cc(cid);
     if (c && c.status === 'published' && !enrOf(u.id).some((e) => e.cid === 'tr180' || e.cid === 'tr90')) assign(cid, [u.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 90 ? 180 : 90));
     for (const a of notifyList()) mail('Onboarding', a.email, u.name + ' finished onboarding', u.name + ' (' + pf.service + ', ' + pf.grade + ') finished the onboarding form. Separation date ' + fmtD(pf.sep) + '. SkillBridge limit: ' + limitText(lim) + '.');
@@ -931,7 +943,7 @@ function navFor(role) {
   if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['checks', 'Knowledge checks'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses']];
   return L;
 }
-function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor', 'profile'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
+function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor', 'profile', 'onboard'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
 let deferred = false;
 function render() {
   const m = $('#main');
@@ -950,9 +962,10 @@ function render() {
   $('#who').innerHTML = mode === 'practice' ? '<label for="persona">Viewing as</label><select id="persona">' + opts(u.id) + '</select>'
     : '<div class="me"><b>' + h(real.name) + '</b>' + ROLE[real.role] + ' · <button class="linkbtn light" data-a="signout">Sign out</button></div>' + (real.role === 'admin' ? '<label for="persona">Preview as</label><select id="persona"><option value="">Myself</option>' + opts(ui.preview) + '</select>' : '');
   if (!ui.view || !allowed(ui.view, u.role)) ui.view = navFor(u.role)[0][0];
+  if ((mode === 'practice' || ui.pathsLoaded) && !pfDone(PF(u.id)) && ui.view !== 'onboard') ui.view = 'onboard';
   const top = { course: 'learn', lesson: 'learn', learner: u.role === 'admin' ? 'dash' : 'team', editor: 'courses' }[ui.view] || ui.view;
   $('#nav').innerHTML = navFor(u.role).map(([k, t]) => '<button data-a="go" data-v="' + k + '"' + (top === k ? ' aria-current="page"' : '') + '>' + t + '</button>').join('');
-  const V = { profile: vProfile, catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, checks: vChecks, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
+  const V = { onboard: vOnboard, profile: vProfile, catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, checks: vChecks, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
   const banner = (mode === 'practice' ? '<div class="note"><b>Practice copy.</b> Changes here are not saved and reset when the page reloads. Use "Viewing as" to try the admin, team lead and learner views. The training site could not be reached, so this is a local practice copy.</div>'
     : (!canWrite ? '<div class="note"><b>View-only access.</b> Your progress can\'t be saved. Ask your onboarding admin for Contributor access to this page.</div>' : '')
     + (ui.preview && u.id !== real.id ? '<div class="note"><b>Previewing as ' + h(u.name) + ' (' + ROLE[u.role] + ').</b> Anything you do here is recorded on their record. <button class="sm plain" data-a="endPreview">Back to my view</button></div>' : '')
@@ -986,8 +999,7 @@ function vCatalog(u) {
   return o;
 }
 function vLearn(u) {
-  if (u.role === 'learner' && pathById('sbgen') && ((!PR(u.id) && !ui.onbSkip) || (PR(u.id)?.path === 'sbgen' && !PF(u.id)))) return vOnboard(u);
-  if (u.role === 'learner' && !PR(u.id) && pathsDef().length) return vPathChooser(u);
+  if (u.role === 'learner' && !PR(u.id)?.path && pathsDef().length) return vPathChooser(u);
   const list = enrOf(u.id).filter((e) => Cc(e.cid).status !== 'archived').sort((a, b) => (!!a.completedAt - !!b.completedAt) || String(a.due).localeCompare(String(b.due)));
   const open = list.filter((e) => !e.completedAt);
   const cont = open.find((e) => Object.keys(e.lp).length) || open[0];
@@ -1885,7 +1897,7 @@ async function boot() {
     selfAssign();
   }, () => { clearTimeout(timer); mode = 'offline'; render(); });
   db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; ui.enrLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { if (!deepLink()) softRender(); selfAssign(); } }, () => {});
-  db.collection('paths').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { const v = clone(x.data()); if (v && v.path) m[x.id] = v; }); for (const k of Object.keys(pend)) if (k.startsWith('paths/')) m[k.slice(6)] = pend[k]; S.paths = m; if (mode === 'live') softRender(); }, () => {});
+  db.collection('paths').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { const v = clone(x.data()); if (v && (v.path || v.profile)) m[x.id] = v; }); ui.pathsLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('paths/')) m[k.slice(6)] = pend[k]; S.paths = m; if (mode === 'live') softRender(); }, () => {});
   db.collection('docs').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); S.docs = m; if (mode === 'live') softRender(); }, () => {});
   db.doc('lms/outbox').onSnapshot((snap) => { if (snap.exists) { S.outbox = clone(snap.data()).items || []; markFeedSeen('lms/outbox', S.outbox); if (mode === 'live') softRender(); } }, () => {});
   db.doc('lms/adminlog').onSnapshot((snap) => { if (snap.exists) { S.log = clone(snap.data()).items || []; markFeedSeen('lms/adminlog', S.log); if (mode === 'live') softRender(); } }, () => {});
