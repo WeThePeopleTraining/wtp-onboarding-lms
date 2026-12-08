@@ -146,6 +146,7 @@ tr.click{cursor:pointer}
 .kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 0 0 1px var(--line)}.kc .kq{font-size:20px;font-weight:700;margin:6px 0 16px;color:var(--ink)}.kc .kopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.kc .kopt{display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;background:var(--soft);color:var(--ink);border:2px solid var(--line);font-weight:500}.kc .kopt:hover:not(:disabled){border-color:var(--blue)}.kc .kopt b{color:var(--red)}.kc .kopt.right{border-color:#1f7a4d;background:light-dark(#e7f5ee,#12301f)}.kc .kopt.wrong{border-color:var(--red);background:var(--redbg)}.kc .kopt:disabled{cursor:default;opacity:1}.kc .kfb{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft)}.kc .kfb.good{border-left:4px solid #1f7a4d}.kc .kfb.bad2{border-left:4px solid var(--red)}
 .lb{list-style:none;margin:0;padding:0}.lb li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lb li:last-child{border-bottom:0}.lb li.me{font-weight:700}.lb .rk{width:28px;text-align:center}.lb .num{margin-left:auto}.lbbox{margin-top:16px}
 .tasks{list-style:none;margin:0;padding:0}.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.task .tbox{width:24px;height:24px;flex:none;margin-top:2px}.task .tbox.auto{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:6px;font-size:14px;color:var(--blue)}.task.done .tbox.auto{background:var(--blue);border-color:var(--blue);color:#fff}.task .tbody{flex:1}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 video{display:block;width:100%;max-height:72vh;border-radius:10px;background:#000}
 .gate{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:24px 0 8px;padding:14px 16px;background:var(--soft);border-radius:10px}
@@ -410,29 +411,7 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 
 /* ---------- learning paths (learner picks one after creating an account) ---------- */
 const DEFAULT_PATHS = [
-  { id: 'sbgen', title: 'SkillBridge', desc: 'Use your SkillBridge period to transition from service with a clear plan and a real career that supports your family.', steps: [
-    { id: 'host', kind: 'task', title: 'Onboarded with host and training plan uploaded', hint: 'Name your host employer and start date, and attach or link your training plan.' },
-    { id: 'timeline', kind: 'task', title: 'Transition timeline set', hint: 'Add your separation date, terminal leave and key deadlines.' },
-    { id: 'family', kind: 'task', title: 'Family number set', hint: 'The monthly income your household needs. Add the figure or a short note.' },
-    { id: 'roles', kind: 'task', title: 'Two target roles chosen', hint: 'Name the two job titles you are aiming for.' },
-    { id: 'cred', kind: 'task', title: 'Credential plan', hint: 'List the certifications or licenses you will earn and by when.' },
-    { id: 'resume', kind: 'task', title: 'Resume approved by coach', hint: 'Link your latest resume.' },
-    { id: 'claim', kind: 'task', title: 'VA claim filed with an accredited VSO (or decided not to)', hint: 'Add the filing date and VSO, or note your decision.' },
-    { id: 'targets', kind: 'task', title: '20-employer target list done', hint: 'Link or paste your list.' },
-    { id: 'health', kind: 'task', title: 'Health coverage plan recorded', hint: 'Note the coverage you will have after separation.' },
-    { id: 'life', kind: 'task', title: 'Life insurance in place and beneficiaries updated', hint: 'Note the coverage type and date. Do not include policy numbers.' },
-    { id: 'capstone', kind: 'task', title: 'Capstone complete', hint: 'Link or summarize your capstone.' },
-    { id: 'mock', kind: 'task', title: 'Recorded mock interview reviewed', hint: 'Paste a link to your recording.' },
-    { id: 'budget', kind: 'task', title: '12-month transition budget uploaded', hint: 'Link your budget.' },
-    { id: 'offer', kind: 'task', title: 'Full-time offer accepted', hint: 'Add the employer, job title and start date.' },
-    { id: 'dd214', kind: 'task', title: 'DD214 worksheet reviewed', hint: 'Note when your coach reviewed it. Do not upload the DD214 itself.' },
-    { id: 'pres', kind: 'task', title: 'Recorded transition presentation reviewed', hint: 'Paste a link to your recording.' },
-    { id: 'plan', kind: 'task', title: 'Action plan uploaded', hint: 'Link or paste your action plan.' },
-    { id: 'ci-a', kind: 'checkin', phase: 'Check-ins', title: 'Phase A check-in with your WTP representative', hint: 'Before your SkillBridge packet goes to your command.', due: { from: 'chosen', days: 30 } },
-    { id: 'ci-b', kind: 'checkin', phase: 'Check-ins', title: 'Phase B check-in with your WTP representative', hint: 'About halfway through your SkillBridge.', due: { from: 'mid', days: 0 } },
-    { id: 'ci-c', kind: 'checkin', phase: 'Check-ins', title: 'Phase C check-in with your WTP representative', hint: 'About 30 days before you separate.', due: { from: 'sep', days: -30 } },
-    { id: 'course', kind: 'course', title: 'Complete the SkillBridge course', cids: ['tr180', 'tr90'] },
-    { id: 'career', kind: 'task', title: 'Career started', hint: 'Add your first day in the new role. Your coach confirms it.' }] },
+  { id: 'sbgen', title: 'SkillBridge', desc: 'Use your SkillBridge period to transition from service with a clear plan and a real career that supports your family.', steps: [{"id": "sb-orders", "kind": "task", "title": "Confirm your orders or approved separation date and finish TAP initial counseling", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.2. TAP counseling is due no later than 365 days before separation (24 months for retirees)."}, {"id": "sb-timeline", "kind": "task", "title": "Set your timeline and leave plan (SkillBridge start and separation dates)", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.3. Enter both dates on your dashboard."}, {"id": "sb-number", "kind": "task", "title": "Set your family number and 12-month budget", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.4."}, {"id": "sb-command", "kind": "task", "title": "Brief your supervisor and first sergeant on your SkillBridge plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 21}, "hint": "Lesson 2.3. Bring orders, leave balance, proposed dates and a turnover plan."}, {"id": "sb-roles", "kind": "task", "title": "Pick two target roles", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 28}, "hint": "Lessons 3.1 and 3.2."}, {"id": "sb-creds", "kind": "task", "title": "Write your credential plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 35}, "hint": "Lesson 3.3."}, {"id": "sb-resume", "kind": "task", "title": "Get your resume approved", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Lesson 3.4.", "verify": true}, {"id": "sb-session", "kind": "task", "title": "Attend at least one WTP employer session", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Module 3. Sessions are listed on your dashboard. Get your supervisor's OK for sessions during duty hours."}, {"id": "ci-a", "kind": "checkin", "title": "Phase A check-in with your WTP representative", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "After Lesson 3.5, before your SkillBridge packet goes to your command."}, {"id": "sb-capstone", "kind": "task", "title": "Complete Capstone (all applicable Career Readiness Standards)", "phase": "Phase A: Before SkillBridge", "due": {"from": "start", "days": -30}, "hint": "Lesson 3.5. Must be done before SkillBridge starts; the Army requires it before the request is approved.", "verify": true}, {"id": "sb-approval", "kind": "task", "title": "Select your host and get command approval (DD Form 3215 signed)", "phase": "Phase A: Before SkillBridge", "due": {"from": "start", "days": -1}, "hint": "Lesson 3.6. Show your coach the approval; do not upload signed forms.", "verify": true}, {"id": "sb-claim", "kind": "task", "title": "VA claim: filed, not filed, or declined", "phase": "Phase A: Before SkillBridge", "due": {"from": "sep", "days": -90}, "hint": "Lesson 2.4. The pre-discharge (BDD) window is 180 to 90 days before separation. Record only the status and date."}, {"id": "sb-log", "kind": "task", "title": "Keep your weekly training log", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 7}, "hint": "Lesson 4.1. Update it every week until your last SkillBridge day."}, {"id": "sb-mock", "kind": "task", "title": "Complete a recorded mock interview and get it reviewed", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 21}, "hint": "Lesson 4.3.", "verify": true}, {"id": "sb-hiring", "kind": "task", "title": "Hold the hiring conversation with your host and start a 20-employer backup list", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "Lesson 4.2."}, {"id": "ci-b", "kind": "checkin", "title": "Phase B check-in with your WTP representative", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "About halfway through SkillBridge."}, {"id": "sb-offer", "kind": "task", "title": "Accept a written full-time offer", "phase": "Phase B: During SkillBridge", "due": {"from": "sep", "days": -60}, "hint": "Lesson 4.4.", "verify": true}, {"id": "sb-health", "kind": "task", "title": "Set your health coverage plan (no gap)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.1."}, {"id": "sb-insurance", "kind": "task", "title": "Update beneficiaries and set your life insurance plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.2. Education only; WTP does not sell or recommend insurers."}, {"id": "sb-pay", "kind": "task", "title": "Set your final pay and TSP plan (retirees: SBP election)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.3."}, {"id": "sb-move", "kind": "task", "title": "Book your final move", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.5."}, {"id": "ci-c", "kind": "checkin", "title": "Phase C check-in with your WTP representative", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -30}, "hint": "About 30 days before separation."}, {"id": "sb-dd214", "kind": "task", "title": "Review your DD214 worksheet", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.4."}, {"id": "sb-plan90", "kind": "task", "title": "Write your 30-60-90 day plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.6."}, {"id": "sb-present", "kind": "task", "title": "Record your transition presentation and get it reviewed", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -7}, "hint": "Lesson 5.7.", "verify": true}, {"id": "sb-course", "kind": "course", "title": "Complete your SkillBridge course in the LMS", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -45}, "hint": "Done automatically when the LMS records the course complete.", "cids": ["tr180", "tr90"]}] },
   { id: 'vb', title: 'Veterans Benefits', desc: 'Learn the benefits you have earned and build a plan with a consultant.', steps: [
     { id: 'course', kind: 'course', title: 'Complete the Veteran Benefits course', cids: ['vb'] },
     { id: 'apply', kind: 'task', title: 'Apply what you learned: write your benefits action plan', hint: 'Paste or summarize your action plan.' },
@@ -488,6 +467,7 @@ function pathTracker(u) {
   const pr = PR(u.id), dt = pr.dates || {};
   const needDates = g.items.some((st) => st.due && st.due.from !== 'chosen');
   let o = '<section class="panel" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Your tasks: ' + h(g.p.title) + '</h2><span class="meta">' + g.done + ' of ' + g.items.length + ' done' + (g.late ? ' · <span class="bad">' + g.late + ' overdue</span>' : '') + '</span></div>';
+  if (pr.profile) o += '<p style="margin:6px 0 0"><button class="sm plain" data-a="go" data-v="profile">Edit my profile</button></p>';
   o += '<p class="meta" style="margin:6px 0 0">Tick a task when you have done it, and untick it if you need to. Courses tick themselves when you finish them in the course player.</p>';
   if (needDates) o += '<div class="fields" style="margin-top:10px"><div class="field"><label for="pd-start">SkillBridge start date</label><input type="date" id="pd-start" data-pd="start" value="' + h(dt.start || '') + '"></div><div class="field"><label for="pd-sep">Separation date</label><input type="date" id="pd-sep" data-pd="sep" value="' + h(dt.sep || '') + '"></div></div>' + (!dt.start && !dt.sep ? '<p class="meta" style="margin:0">Add your dates so your task due dates can be worked out.</p>' : '');
   for (const grp of phaseGroups(g.items)) {
@@ -563,12 +543,77 @@ const editPaths = () => { if (!S.cat.settings.paths?.length) S.cat.settings.path
 function choosePath(uid, pid, byAdmin) {
   const x = U(uid), p = pathById(pid); if (!x || !p) return;
   const old = PR(uid);
-  const pr = { uid, path: pid, at: nowTs(), by: actor(), ms: old?.path === pid ? old.ms || {} : {} };
+  const pr = { uid, path: pid, at: nowTs(), by: actor(), ms: old?.path === pid ? old.ms || {} : {}, dates: old?.dates || {}, profile: old?.profile || null };
   savePath(pr);
   if (!byAdmin) for (const a of notifyList()) mail('Path chosen', a.email, x.name + ' chose the ' + p.title + ' path', x.name + ' chose the "' + p.title + '" learning path on ' + fmtT(pr.at) + '.');
   adminLog((byAdmin ? 'Set the learning path of ' + x.name : x.name + ' chose the learning path') + ' "' + p.title + '"');
   const st = p.steps.find((s) => s.kind === 'course'); const cs = st ? stepCourses(st) : [];
   if (cs.length === 1 && !enrOf(uid).some((e) => e.cid === cs[0].id)) assign(cs[0].id, [uid], addDays(today(), +cs[0].autoDueDays || +S.cat.settings.selfDueDays || 30));
+}
+
+/* ----- learner onboarding form (first sign-in); stored on paths/<uid>.profile ----- */
+const SERVICES = ['Army', 'Navy', 'Marine Corps', 'Air Force', 'Space Force', 'Coast Guard'];
+const GRADES = [...Array.from({ length: 9 }, (_, i) => 'E-' + (i + 1)), ...Array.from({ length: 5 }, (_, i) => 'W-' + (i + 1)), ...Array.from({ length: 10 }, (_, i) => 'O-' + (i + 1))];
+const SEPTYPES = [['separating', 'Separating (end of service)'], ['retiring', 'Retiring (Navy enlisted: Fleet Reserve)'], ['medical', 'Medical (IDES)'], ['involuntary', 'Involuntary separation'], ['reserve', 'Guard or Reserve leaving active duty']];
+const EDU = ['High school or GED', 'Some college', 'Associate degree', 'Bachelor’s degree', 'Master’s degree or higher'];
+const CAREERS = ['Logistics and supply chain', 'Project and program management', 'Information technology and cybersecurity', 'Skilled trades and maintenance', 'Healthcare', 'Law enforcement and security', 'Government and federal service', 'Business, sales and finance', 'Engineering and manufacturing', 'Education and training', 'Aviation', 'Entrepreneurship'];
+/* SkillBridge day limits (AR 600-81 Mar 2026; MARADMIN 280/24; DAF update 31 Mar 2026; SPFI 36-2672; NAVADMIN 064/23; ALCOAST 202/26) */
+function sbLimit(svc, gr) {
+  if (!svc || !gr) return null;
+  const t = gr[0], n = +gr.slice(2);
+  if (svc === 'Coast Guard') return 180;
+  if (svc === 'Navy') return t === 'E' && n <= 5 ? 180 : t === 'O' && n >= 5 ? 90 : 120;
+  if (svc === 'Marine Corps') return t === 'E' && n <= 5 ? 120 : 90;
+  if (svc === 'Army') { if (t === 'E') return n <= 5 ? 120 : n <= 7 ? 90 : 60; if (t === 'W') return n <= 3 ? 90 : 60; return n <= 3 ? 90 : 60; }
+  if (svc === 'Air Force') { if (t === 'E') return n <= 5 ? 120 : n <= 7 ? 90 : 60; if (t === 'W') return n <= 3 ? 90 : 60; if (n <= 3) return 120; if (n === 4) return 90; if (n === 5) return 60; return 0; }
+  if (svc === 'Space Force') { if (t === 'E') return n <= 8 ? 120 : 90; if (t === 'O') return n <= 4 ? 120 : 90; return 120; }
+  return null;
+}
+const limitText = (d) => d === null ? '' : d === 0 ? 'Exception to policy only' : 'Up to ' + d + ' days';
+const PF = (uid) => PR(uid)?.profile || null;
+function onbForm(u, pf, editing) {
+  pf = pf || {};
+  const sel = (id, label, opts, val, req) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><select id="ob-' + id + '" name="' + id + '"' + (req ? ' required' : '') + '><option value="">Choose</option>' + opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return '<option value="' + h(v) + '"' + (String(val || '') === v ? ' selected' : '') + '>' + h(t) + '</option>'; }).join('') + '</select></div>';
+  const inp = (id, label, type, val, extra) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><input id="ob-' + id + '" name="' + id + '" type="' + type + '" value="' + h(val ?? '') + '"' + (extra || '') + '></div>';
+  const lim = sbLimit(pf.service, pf.grade);
+  let o = '<form id="onb" class="panel" style="margin-top:16px">';
+  o += '<h2 style="margin-top:0">About you</h2><p class="meta">We never ask for your Social Security number, DoD ID or date of birth. Don’t enter them anywhere on this site.</p><div class="fields">' + inp('name', 'Name', 'text', u.name, ' disabled') + inp('email', 'Preferred email', 'email', pf.email || u.email, ' maxlength="120"') + inp('phone', 'Phone', 'tel', pf.phone, ' maxlength="30"') + '</div>';
+  o += '<h2>Your service</h2><div class="fields">' + sel('service', 'Service', SERVICES, pf.service, true) + sel('grade', 'Pay grade', GRADES, pf.grade, true) + sel('sepType', 'Separation type', SEPTYPES, pf.sepType, true) + '</div>';
+  o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + '</div>';
+  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep, ' required') + inp('start', 'Planned SkillBridge start date', 'date', pf.start) + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
+  o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20"') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
+  o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest', 'text', pf.careerOther, ' maxlength="120"') + '</div>';
+  o += '<h2>Transition status</h2><div class="fields">' + sel('tap', 'TAP initial counseling done?', [['yes', 'Yes'], ['no', 'Not yet']], pf.tap) + inp('tapDate', 'TAP counseling date', 'date', pf.tapDate) + sel('claim', 'VA disability claim', [['filed', 'Filed'], ['not', 'Not filed yet'], ['declined', 'Decided not to file']], pf.claim) + inp('heard', 'How did you hear about We The People?', 'text', pf.heard, ' maxlength="120"') + '</div>';
+  o += '<div class="row" style="margin-top:16px"><button type="submit">' + (editing ? 'Save my profile' : 'Save and build my plan') + '</button>' + (editing ? '<button type="button" class="plain" data-a="go" data-v="learn">Cancel</button>' : '') + '</div></form>';
+  return o;
+}
+function vOnboard(u) {
+  return '<h1>Welcome, ' + h(first(u)) + '. Let’s set up your transition plan</h1><p class="meta">This takes about 5 minutes. Your answers set your SkillBridge course, your task due dates and what your WTP representative sees. You can change them later.</p>' + onbForm(u, PF(u.id), false) + '<p class="meta" style="margin-top:12px">Not doing SkillBridge? <button class="linkbtn" data-a="onbSkip">Choose a different path</button></p>';
+}
+function vProfile(u) { return '<h1>My profile</h1><p class="meta">Updating your dates moves your task due dates.</p>' + onbForm(u, PF(u.id), true); }
+function profilePanel(p) {
+  const pf = PF(p.id); if (!pf || pf.skipped) return '';
+  const lim = sbLimit(pf.service, pf.grade), sep = SEPTYPES.find((x) => x[0] === pf.sepType);
+  const rows = [['Service', [pf.service, pf.grade].filter(Boolean).join(', ')], ['Separation', [sep && sep[1], pf.sep && fmtD(pf.sep)].filter(Boolean).join(' · ')], ['SkillBridge start', pf.startUnsure ? 'Not sure yet' : pf.start ? fmtD(pf.start) : ''], ['SkillBridge limit', limitText(lim)], ['Terminal leave', pf.leave ? pf.leave + ' days' : ''], ['Installation', [pf.base, pf.state].filter(Boolean).join(', ')], ['Dependents', pf.deps === 'yes' ? 'Yes' + (pf.depCount ? ', ' + pf.depCount : '') : pf.deps === 'no' ? 'No' : ''], ['Education', pf.edu], ['Career interests', [...(pf.careers || []), pf.careerOther].filter(Boolean).join(', ')], ['TAP counseling', pf.tap === 'yes' ? 'Done' + (pf.tapDate ? ' ' + fmtD(pf.tapDate) : '') : pf.tap === 'no' ? 'Not yet' : ''], ['VA claim', { filed: 'Filed', not: 'Not filed yet', declined: 'Decided not to file' }[pf.claim] || ''], ['Contact', [pf.email, pf.phone].filter(Boolean).join(' · ')], ['Heard about WTP', pf.heard], ['Updated', fmtT(pf.at)]].filter((r) => r[1]);
+  return '<section class="panel soft" style="margin:16px 0"><h2 style="margin-top:0">Onboarding profile</h2><dl class="kv">' + rows.map(([k, v]) => '<dt>' + h(k) + '</dt><dd>' + h(v) + '</dd>').join('') + '</dl></section>';
+}
+function saveOnboarding(f, u) {
+  const fd = new FormData(f), g = (k) => String(fd.get(k) || '').trim();
+  const pf = { service: g('service'), grade: g('grade'), sepType: g('sepType'), sep: g('sep'), start: fd.get('startUnsure') ? '' : g('start'), startUnsure: !!fd.get('startUnsure'), leave: g('leave'), base: g('base').slice(0, 80), state: g('state').slice(0, 40), deps: g('deps'), depCount: g('deps') === 'yes' ? g('depCount') : '', edu: g('edu'), careers: fd.getAll('careers').map(String).filter((c) => CAREERS.includes(c)), careerOther: g('careerOther').slice(0, 120), tap: g('tap'), tapDate: g('tap') === 'yes' ? g('tapDate') : '', claim: g('claim'), heard: g('heard').slice(0, 120), email: g('email').slice(0, 120), phone: g('phone').slice(0, 30), at: nowTs() };
+  if (!pf.service || !pf.grade || !pf.sepType || !pf.sep) { toast('Please fill in service, pay grade, separation type and separation date.'); return; }
+  const first0 = !PF(u.id) || PF(u.id).skipped;
+  let pr = PR(u.id);
+  if (!pr || !pr.path) { choosePath(u.id, pathById('sbgen') ? 'sbgen' : pathsDef()[0].id, false); pr = PR(u.id); }
+  pr.profile = pf; pr.dates = { ...(pr.dates || {}), sep: pf.sep, start: pf.start || pr.dates?.start || '' };
+  if (pf.tap === 'yes' && pathItems(u.id).some((s) => s.id === 'sb-orders')) { pr.ms = pr.ms || {}; if (pr.ms['sb-orders']?.state !== 'done') pr.ms['sb-orders'] = { ...(pr.ms['sb-orders'] || {}), state: 'done', at: nowTs(), by: actor(), note: 'TAP initial counseling done' + (pf.tapDate ? ' ' + pf.tapDate : '') + ' (from onboarding)' }; }
+  savePath(pr);
+  if (first0) {
+    const lim = sbLimit(pf.service, pf.grade), cid = lim > 90 ? 'tr180' : 'tr90', c = Cc(cid);
+    if (c && c.status === 'published' && !enrOf(u.id).some((e) => e.cid === 'tr180' || e.cid === 'tr90')) assign(cid, [u.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 90 ? 180 : 90));
+    for (const a of notifyList()) mail('Onboarding', a.email, u.name + ' finished onboarding', u.name + ' (' + pf.service + ', ' + pf.grade + ') finished the onboarding form. Separation date ' + fmtD(pf.sep) + '. SkillBridge limit: ' + limitText(lim) + '.');
+    adminLog(u.name + ' finished the onboarding form');
+  }
+  toast(first0 ? 'Your plan is ready.' : 'Profile saved.'); go('learn'); render();
 }
 
 /* ---------- state ---------- */
@@ -886,7 +931,7 @@ function navFor(role) {
   if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['checks', 'Knowledge checks'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses']];
   return L;
 }
-function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
+function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor', 'profile'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
 let deferred = false;
 function render() {
   const m = $('#main');
@@ -907,7 +952,7 @@ function render() {
   if (!ui.view || !allowed(ui.view, u.role)) ui.view = navFor(u.role)[0][0];
   const top = { course: 'learn', lesson: 'learn', learner: u.role === 'admin' ? 'dash' : 'team', editor: 'courses' }[ui.view] || ui.view;
   $('#nav').innerHTML = navFor(u.role).map(([k, t]) => '<button data-a="go" data-v="' + k + '"' + (top === k ? ' aria-current="page"' : '') + '>' + t + '</button>').join('');
-  const V = { catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, checks: vChecks, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
+  const V = { profile: vProfile, catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, checks: vChecks, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
   const banner = (mode === 'practice' ? '<div class="note"><b>Practice copy.</b> Changes here are not saved and reset when the page reloads. Use "Viewing as" to try the admin, team lead and learner views. The training site could not be reached, so this is a local practice copy.</div>'
     : (!canWrite ? '<div class="note"><b>View-only access.</b> Your progress can\'t be saved. Ask your onboarding admin for Contributor access to this page.</div>' : '')
     + (ui.preview && u.id !== real.id ? '<div class="note"><b>Previewing as ' + h(u.name) + ' (' + ROLE[u.role] + ').</b> Anything you do here is recorded on their record. <button class="sm plain" data-a="endPreview">Back to my view</button></div>' : '')
@@ -941,6 +986,7 @@ function vCatalog(u) {
   return o;
 }
 function vLearn(u) {
+  if (u.role === 'learner' && pathById('sbgen') && ((!PR(u.id) && !ui.onbSkip) || (PR(u.id)?.path === 'sbgen' && !PF(u.id)))) return vOnboard(u);
   if (u.role === 'learner' && !PR(u.id) && pathsDef().length) return vPathChooser(u);
   const list = enrOf(u.id).filter((e) => Cc(e.cid).status !== 'archived').sort((a, b) => (!!a.completedAt - !!b.completedAt) || String(a.due).localeCompare(String(b.due)));
   const open = list.filter((e) => !e.completedAt);
@@ -1384,7 +1430,7 @@ function vLearner(v) {
   const p = U(ui.learner);
   if (!p || !canSee(v, p.id)) return denied();
   const list = enrOf(p.id);
-  let o = '<p><button class="plain sm" data-a="go" data-v="' + (v.role === 'admin' ? 'dash' : 'team') + '">Back</button></p><h1>' + h(p.name) + '</h1><p class="meta">' + ROLE[p.role] + ' · ' + h(cohortName(p.cohort)) + (v.role === 'admin' ? ' · ' + h(p.email) : '') + '</p>' + (v.role === 'admin' ? (ui.assignOpen ? assignPanel('', p.id) : '<p><button data-a="assignOpen">Assign a course to ' + h(first(p)) + '</button></p>') : '') + (v.role === 'admin' && p.role === 'learner' ? pathAdminPanel(p) : '') + kpis(stats(list));
+  let o = '<p><button class="plain sm" data-a="go" data-v="' + (v.role === 'admin' ? 'dash' : 'team') + '">Back</button></p><h1>' + h(p.name) + '</h1><p class="meta">' + ROLE[p.role] + ' · ' + h(cohortName(p.cohort)) + (v.role === 'admin' ? ' · ' + h(p.email) : '') + '</p>' + (v.role === 'admin' ? (ui.assignOpen ? assignPanel('', p.id) : '<p><button data-a="assignOpen">Assign a course to ' + h(first(p)) + '</button></p>') : '') + (v.role === 'admin' && p.role === 'learner' ? profilePanel(p) + pathAdminPanel(p) : '') + kpis(stats(list));
   for (const e of list) {
     const c = Cc(e.cid);
     o += '<section class="panel" style="margin-top:16px"><div class="spread"><h2 style="margin:0">' + h(c.title) + '</h2>' + chip(status(e)) + '</div>' + ribbon(e) + '<p class="meta">' + pct(e) + '% · assigned ' + fmtD(e.at) + (e.due ? ' · due ' + fmtD(e.due) : '') + (e.completedAt ? ' · completed ' + fmtT(e.completedAt) + ' (version ' + e.completedVer + ') · certificate ' + h(e.cert.code) : '') + '</p>';
@@ -1536,6 +1582,7 @@ document.addEventListener('click', async (ev) => {
     case 'seed': return seedNow();
     case 'askReset': ui.confirm = 'reset'; return render();
     case 'noConfirm': ui.confirm = ''; return render();
+    case 'onbSkip': ui.onbSkip = true; return render();
     case 'pickPath': { const x = me(); if (!x) return; choosePath(x.id, t.dataset.p, false); toast('Path saved.'); return render(); }
     case 'pathCourse': { const c = Cc(t.dataset.c), x = me(); if (!c || !x) return; if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
     case 'tkSet': case 'tkClr': { const pr = PR(t.dataset.u); if (!pr) return; setTask(t.dataset.u, t.dataset.s, a === 'tkSet', true); const st = pathItems(pr.uid).find((x) => x.id === t.dataset.s); adminLog((a === 'tkSet' ? 'Marked done' : 'Reopened') + ' "' + (st?.title || t.dataset.s) + '" for ' + U(pr.uid)?.name); return render(); }
@@ -1656,6 +1703,7 @@ document.addEventListener('submit', (ev) => {
   ev.preventDefault();
   const f = ev.target; const u = me();
   if (['signin', 'create', 'reset'].includes(f.id)) { authSubmit(f); return; }
+  if (f.id === 'onb') { saveOnboarding(f, u); return; }
   if (f.classList.contains('ms')) { const x = me(); const pr = x && PR(x.id); if (!pr) return; const sid = f.dataset.s; const note = (f.querySelector('textarea')?.value || '').trim().slice(0, 1000); pr.ms = pr.ms || {}; pr.ms[sid] = { state: 'submitted', at: nowTs(), note }; savePath(pr); const st = pathById(pr.path)?.steps.find((y) => y.id === sid); for (const a of notifyList()) mail('Milestone submitted', a.email, x.name + ' marked a milestone done', x.name + ' marked "' + (st?.title || sid) + '" as done and is waiting for your review.' + (note ? '\n\nNote: ' + note : '')); toast('Sent to your admin for review.'); render(); return; }
   if (f.id === 'quiz') {
     const e = getE(); const l = findLesson(Cc(e.cid), ui.lid); const qz = l.quiz;
@@ -1712,6 +1760,7 @@ document.addEventListener('change', async (ev) => {
   if (t.id === 'kc-c') { ui.kcC = t.value; return render(); }
   if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
   if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
+  if (t.id === 'ob-service' || t.id === 'ob-grade') { const lim = sbLimit($('#ob-service').value, $('#ob-grade').value); $('#ob-lim').innerHTML = lim !== null ? '<b>Your SkillBridge limit: ' + h(limitText(lim)) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.'; return; }
   if (d.tk !== undefined) { const x = me(); if (!x || !PR(x.id)) return; setTask(x.id, d.tk, t.checked, false); return render(); }
   if (d.pd !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr) return; pr.dates = { ...(pr.dates || {}), [d.pd]: t.value }; savePath(pr); return render(); }
   if (d.tn !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr || !pr.ms?.[d.tn]) return; pr.ms[d.tn] = { ...pr.ms[d.tn], note: t.value.trim().slice(0, 500) }; savePath(pr); toast('Note saved.'); return; }
