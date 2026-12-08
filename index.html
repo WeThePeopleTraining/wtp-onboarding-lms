@@ -142,6 +142,7 @@ tr.click{cursor:pointer}
 .viewer:has(.vmsg:empty){min-height:0}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;pointer-events:none}
 .vmsg:empty{display:none}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 0 0 1px var(--line)}.kc .kq{font-size:20px;font-weight:700;margin:6px 0 16px;color:var(--ink)}.kc .kopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.kc .kopt{display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;background:var(--soft);color:var(--ink);border:2px solid var(--line);font-weight:500}.kc .kopt:hover:not(:disabled){border-color:var(--blue)}.kc .kopt b{color:var(--red)}.kc .kopt.right{border-color:#1f7a4d;background:light-dark(#e7f5ee,#12301f)}.kc .kopt.wrong{border-color:var(--red);background:var(--redbg)}.kc .kopt:disabled{cursor:default;opacity:1}.kc .kfb{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft)}.kc .kfb.good{border-left:4px solid #1f7a4d}.kc .kfb.bad2{border-left:4px solid var(--red)}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 video{display:block;width:100%;max-height:72vh;border-radius:10px;background:#000}
 .gate{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:24px 0 8px;padding:14px 16px;background:var(--soft);border-radius:10px}
@@ -406,21 +407,9 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 
 /* ---------- learning paths (learner picks one after creating an account) ---------- */
 const DEFAULT_PATHS = [
-  { id: 'agent', title: 'Life Insurance Agent', desc: 'Get licensed in Georgia and start work as a life insurance agent.', steps: [
-    { id: 'course', kind: 'course', title: 'Complete the course and pass the test', cids: ['sb90', 'sb180'] },
-    { id: 'exam', kind: 'task', title: 'Pass the state exam and get licensed', hint: 'Add your license number and the date it was issued.' },
-    { id: 'week', kind: 'task', title: 'Complete an independent sales week', hint: 'Summarize your week: appointments held and what you learned.' },
-    { id: 'apps', kind: 'task', title: 'Submit 3 to 5 applications', hint: 'List the dates and carriers. Do not include client names or health details.' },
-    { id: 'work', kind: 'task', title: 'Commence work', hint: 'Add your start date. Your admin confirms it.' }] },
-  { id: 'sblife', title: 'SkillBridge: Life insurance', desc: 'Use your SkillBridge internship to become a licensed life insurance agent.', steps: [
-    { id: 'course', kind: 'course', title: 'Complete the SkillBridge course', cids: ['sb180', 'sb90'] },
-    { id: 'week', kind: 'task', title: 'Complete a sales week', hint: 'Summarize your week: appointments held and what you learned.' },
-    { id: 'apps', kind: 'task', title: 'Submit 3 to 5 applications', hint: 'List the dates and carriers. Do not include client names or health details.' },
-    { id: 'pres', kind: 'task', title: 'Record a client presentation for review', hint: 'Paste a link to your recording (role-play only while on active duty).' },
-    { id: 'work', kind: 'task', title: 'Commence work', hint: 'Add your start date. Your admin confirms it.' }] },
   { id: 'sbgen', title: 'SkillBridge: General', desc: 'Find a SkillBridge employer in any field and move into a full-time job.', steps: [
     { id: 'employer', kind: 'task', title: 'Identify an employer and complete onboarding', hint: 'Name the employer and your SkillBridge start date.' },
-    { id: 'course', kind: 'course', title: 'Complete the course', cids: [] },
+    { id: 'course', kind: 'course', title: 'Complete the SkillBridge course', cids: ['tr180', 'tr90'] },
     { id: 'employ', kind: 'task', title: 'Conduct your SkillBridge employment', hint: 'Summarize your role and progress.' },
     { id: 'ft', kind: 'task', title: 'Gain a full-time position', hint: 'Add the employer, job title and start date.' },
     { id: 'pres', kind: 'task', title: 'Record a presentation for review', hint: 'Paste a link to your recording.' }] },
@@ -821,7 +810,7 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = fals
 function navFor(role) {
   const L = [['learn', 'My learning'], ['catalog', 'Browse courses'], ['certs', 'Certificates']];
   if (role === 'manager') return [['learn', 'My learning'], ['catalog', 'Browse courses'], ['team', 'My team'], ['certs', 'Certificates']];
-  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses']];
+  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['checks', 'Knowledge checks'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses']];
   return L;
 }
 function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
@@ -845,7 +834,7 @@ function render() {
   if (!ui.view || !allowed(ui.view, u.role)) ui.view = navFor(u.role)[0][0];
   const top = { course: 'learn', lesson: 'learn', learner: u.role === 'admin' ? 'dash' : 'team', editor: 'courses' }[ui.view] || ui.view;
   $('#nav').innerHTML = navFor(u.role).map(([k, t]) => '<button data-a="go" data-v="' + k + '"' + (top === k ? ' aria-current="page"' : '') + '>' + t + '</button>').join('');
-  const V = { catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
+  const V = { catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, checks: vChecks, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
   const banner = (mode === 'practice' ? '<div class="note"><b>Practice copy.</b> Changes here are not saved and reset when the page reloads. Use "Viewing as" to try the admin, team lead and learner views. The training site could not be reached, so this is a local practice copy.</div>'
     : (!canWrite ? '<div class="note"><b>View-only access.</b> Your progress can\'t be saved. Ask your onboarding admin for Contributor access to this page.</div>' : '')
     + (ui.preview && u.id !== real.id ? '<div class="note"><b>Previewing as ' + h(u.name) + ' (' + ROLE[u.role] + ').</b> Anything you do here is recorded on their record. <button class="sm plain" data-a="endPreview">Back to my view</button></div>' : '')
@@ -953,6 +942,8 @@ function gate(e, c, l) {
     else if (l.type === 'link') { if (!r.opened && safeUrl(l.url)) need.push('open the link'); }
     else if (!r.end) need.push('read to the end');
   }
+  const kcLeft = kcList(l).filter((ck) => !kcRec(e, l, ck)).length;
+  if (kcLeft) need.push('answer ' + (kcLeft === 1 ? 'the knowledge check' : 'all ' + kcLeft + ' knowledge checks'));
   if (k.minSecs && (r.secs || 0) < k.minSecs) need.push('spend at least ' + k.minSecs + ' seconds on this lesson (' + (k.minSecs - (r.secs || 0)) + ' left)');
   return need;
 }
@@ -980,7 +971,7 @@ function vLesson(u) {
   else if (l.type === 'ack') body += ackView(e, l, u);
   else {
     if (l.type === 'document' && hasPdf(l)) {
-      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdfmsg" class="vmsg">Loading…</div></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span id="pgn" class="num" aria-live="polite"></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
+      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdfmsg" class="vmsg">Loading…</div></div><div id="kc" class="kc" hidden aria-live="polite"></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span id="pgn" class="num" aria-live="polite"></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
       if (l.body && !l.gen) body += '<div class="body">' + para(l.body) + '</div>';
     } else if (isVid(l)) {
       body += '<video id="vid" controls playsinline preload="metadata" src="' + h(l.asset.url) + '"></video>' + (l.body ? '<details class="panel soft" style="margin-top:12px"><summary><b>Transcript</b></summary><div class="body">' + para(l.body) + '</div></details>' : '');
@@ -1020,20 +1011,86 @@ async function mountPdf(l) {
 }
 async function drawPage() {
   const cv = $('#pdfc'), box = $('#viewer'); if (!cv || !box || !PDF.doc) return;
-  const pg = await PDF.doc.getPage(PDF.page);
-  const W = box.clientWidth, v1 = pg.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const vp = pg.getViewport({ scale: (W / v1.width) * dpr });
-  if (PDF.task) { try { PDF.task.cancel(); } catch (e) {} }
-  cv.width = vp.width; cv.height = vp.height; cv.style.width = W + 'px'; cv.style.height = Math.round(vp.height / dpr) + 'px';
-  PDF.task = pg.render({ canvasContext: cv.getContext('2d'), viewport: vp });
-  try { await PDF.task.promise; } catch (e) { return; }
+  const e = getE(), l = e && findLesson(Cc(e.cid), ui.lid), ck = l && kcAt(l, PDF.page), kc = $('#kc');
+  if (kc) { kc.hidden = !ck; box.hidden = !!ck; if (ck) kc.innerHTML = kcHtml(e, l, ck); }
+  if (!ck) {
+    const pg = await PDF.doc.getPage(PDF.page);
+    const W = box.clientWidth, v1 = pg.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vp = pg.getViewport({ scale: (W / v1.width) * dpr });
+    if (PDF.task) { try { PDF.task.cancel(); } catch (x) {} }
+    cv.width = vp.width; cv.height = vp.height; cv.style.width = W + 'px'; cv.style.height = Math.round(vp.height / dpr) + 'px';
+    PDF.task = pg.render({ canvasContext: cv.getContext('2d'), viewport: vp });
+    try { await PDF.task.promise; } catch (x) { return; }
+  }
   const m = $('#pdfmsg'); if (m) m.textContent = '';
   const lid = ui.lid, r = rv(lid); r.last = PDF.page;
-  if (PDF.page > (r.max || 0)) { r.max = PDF.page; persistRv(); }
   const n = PDF.doc.numPages;
+  let mx = Math.max(r.max || 0, PDF.page); while (l && mx < n && kcAnsPage(l, mx + 1)) mx++;
+  if (mx > (r.max || 0)) { r.max = mx; persistRv(); }
   $('#pgn').textContent = 'Page ' + PDF.page + ' of ' + n;
-  $('#pg-prev').disabled = PDF.page <= 1; $('#pg-next').disabled = PDF.page >= n;
+  $('#pg-prev').disabled = PDF.page <= 1; $('#pg-next').disabled = PDF.page >= n || !!(ck && !kcRec(e, l, ck));
+  if (ck && !kcRec(e, l, ck)) $('#pg-next').title = 'Answer the question to continue'; else $('#pg-next').removeAttribute('title');
   refreshGate();
+}
+/* ----- knowledge checks inside slide lessons ----- */
+const kcList = (l) => (l && l.type === 'document' && Array.isArray(l.checks) ? l.checks.filter((ck) => ck && ck.id && Array.isArray(ck.options)) : []);
+const kcAt = (l, page) => kcList(l).find((ck) => +ck.page === page);
+const kcAnsPage = (l, p) => kcList(l).some((ck) => ck.answerPage && +ck.answerPage === p);
+const kcRec = (e, l, ck) => e && e.lp[l.id] && e.lp[l.id].kc ? e.lp[l.id].kc[ck.id] : null;
+const ABC = 'ABCDEFGH';
+function kcHtml(e, l, ck) {
+  const rec = kcRec(e, l, ck), ans = +ck.answer;
+  let o = '<div class="meta">Knowledge check' + (kcList(l).length > 1 ? ' ' + (kcList(l).indexOf(ck) + 1) + ' of ' + kcList(l).length : '') + '</div><div class="kq">' + h(ck.q) + '</div><div class="kopts" role="group" aria-label="Answer choices">';
+  ck.options.forEach((t, i) => {
+    const cls = rec ? (i === ans ? ' right' : i === rec.pick ? ' wrong' : '') : '';
+    o += '<button class="kopt' + cls + '" data-a="kcPick" data-k="' + h(ck.id) + '" data-o="' + i + '"' + (rec ? ' disabled' : '') + '><b>' + ABC[i] + '</b><span>' + h(t) + '</span></button>';
+  });
+  o += '</div>';
+  if (rec) o += '<div class="kfb ' + (rec.ok ? 'good' : 'bad2') + '"><b>' + (rec.ok ? 'Correct.' : 'Not quite. The answer is ' + ABC[ans] + ': ' + h(ck.options[ans]) + '.') + '</b>' + (ck.why ? ' ' + h(ck.why) : '') + '</div>';
+  else o += '<p class="meta" style="margin:14px 0 0">Choose an answer to continue. Your first answer is recorded.</p>';
+  return o;
+}
+function kcPick(kid, i) {
+  const e = getE(); if (!e) return; const l = findLesson(Cc(e.cid), ui.lid); const ck = kcList(l).find((x) => x.id === kid); if (!ck || kcRec(e, l, ck)) return;
+  const lp = e.lp[l.id] || (e.lp[l.id] = { done: false, started: nowTs() });
+  lp.kc = lp.kc || {};
+  const ok = i === +ck.answer;
+  lp.kc[ck.id] = { pick: i, ok, at: nowTs(), page: +ck.page };
+  logEv(e, 'check_answered', l.id, (ok ? 'Correct' : 'Incorrect (' + ABC[i] + ')') + ': ' + String(ck.q).slice(0, 80));
+  saveEnr(e); drawPage();
+}
+function kcRows(cid) {
+  const c = Cc(cid), out = [];
+  if (!c) return out;
+  const es = enrs().filter((e) => e.cid === cid && U(e.uid) && U(e.uid).active);
+  for (const l of allLessons(c)) for (const ck of kcList(l)) for (const e of es) { const r = kcRec(e, l, ck); if (r) out.push({ e, l, ck, r }); }
+  return out;
+}
+function vChecks() {
+  const cs = S.cat.courses.filter((c) => c.status !== 'archived' && allLessons(c).some((l) => kcList(l).length));
+  if (!cs.length) return '<h1>Knowledge checks</h1><div class="empty">No course has knowledge checks yet. They appear here once a course with checks inside its lessons is published.</div>';
+  if (!cs.some((c) => c.id === ui.kcC)) ui.kcC = cs[0].id;
+  const c = Cc(ui.kcC), rows = kcRows(c.id);
+  const qs = allLessons(c).flatMap((l) => kcList(l).map((ck) => ({ l, ck })));
+  const hasObj = qs.some((x) => x.ck.obj);
+  const right = rows.filter((x) => x.r.ok).length, learners = new Set(rows.map((x) => x.e.uid));
+  const pc = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  let o = '<div class="spread"><div><h1>Knowledge checks</h1><p class="meta">Each learner\'s first answer to every question inside the lessons.</p></div><div class="row"><div class="field" style="margin:0"><label for="kc-c" class="sr">Course</label><select id="kc-c">' + cs.map((x) => '<option value="' + h(x.id) + '"' + (x.id === c.id ? ' selected' : '') + '>' + h(x.title) + '</option>').join('') + '</select></div><button data-a="kcCsv">Export CSV</button></div></div>';
+  o += '<div class="kpis"><div class="kpi"><b>' + rows.length + '</b><span>answers recorded</span></div><div class="kpi"><b>' + pc(right, rows.length) + '%</b><span>answered correctly</span></div><div class="kpi"><b>' + learners.size + '</b><span>learners answering</span></div><div class="kpi"><b>' + qs.length + '</b><span>questions in this course</span></div></div>';
+  o += '<h2>By question</h2><div class="scroll"><table class="stk"><thead><tr><th>Lesson</th>' + (hasObj ? '<th>Objective</th>' : '') + '<th>Question</th><th class="num">Answered</th><th class="num">Correct</th><th>Most common wrong answer</th></tr></thead><tbody>' + qs.map(({ l, ck }) => {
+    const rs = rows.filter((x) => x.ck.id === ck.id && x.l.id === l.id), ok = rs.filter((x) => x.r.ok).length;
+    const wrong = {}; rs.filter((x) => !x.r.ok).forEach((x) => (wrong[x.r.pick] = (wrong[x.r.pick] || 0) + 1));
+    const top = Object.entries(wrong).sort((a, b) => b[1] - a[1])[0];
+    const p = pc(ok, rs.length);
+    return '<tr><td>' + h(l.title) + '</td>' + (hasObj ? '<td>' + h(ck.obj || '') + '</td>' : '') + '<td>' + h(ck.q) + '</td><td class="num">' + rs.length + '</td><td class="num' + (rs.length && p < 60 ? ' bad' : '') + '">' + (rs.length ? p + '%' : '') + '</td><td>' + (top ? h(ck.options[+top[0]] || '') + ' <span class="meta">(' + top[1] + ')</span>' : '') + '</td></tr>';
+  }).join('') + '</tbody></table></div><p class="meta">Questions under 60% correct are shown in red. They usually point to a slide that needs a clearer explanation.</p>';
+  if (hasObj) {
+    const objs = [...new Set(qs.map((x) => x.ck.obj).filter(Boolean))];
+    o += '<h2>By objective</h2><div class="scroll"><table class="stk"><thead><tr><th>Objective</th><th class="num">Questions</th><th class="num">Answered</th><th class="num">Correct</th></tr></thead><tbody>' + objs.map((ob) => { const rs = rows.filter((x) => x.ck.obj === ob), ok = rs.filter((x) => x.r.ok).length, p = pc(ok, rs.length); return '<tr><td><b>' + h(ob) + '</b></td><td class="num">' + qs.filter((x) => x.ck.obj === ob).length + '</td><td class="num">' + rs.length + '</td><td class="num' + (rs.length && p < 60 ? ' bad' : '') + '">' + (rs.length ? p + '%' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  const ppl = [...learners].map((id) => { const mine = rows.filter((x) => x.e.uid === id); return { u: U(id), n: mine.length, ok: mine.filter((x) => x.r.ok).length, last: mine.map((x) => x.r.at).sort().pop() }; }).sort((a, b) => (a.u.name < b.u.name ? -1 : 1));
+  o += '<h2>By learner</h2><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Cohort</th><th class="num">Answered</th><th class="num">Correct</th><th class="num">Score</th><th>Last answer</th></tr></thead><tbody>' + ppl.map((x) => '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(x.u.id) + '"><td><b>' + h(x.u.name) + '</b></td><td>' + h(cohortName(x.u.cohort)) + '</td><td class="num">' + x.n + ' of ' + qs.length + '</td><td class="num">' + x.ok + '</td><td class="num">' + pc(x.ok, x.n) + '%</td><td>' + fmtT(x.last) + '</td></tr>').join('') + '</tbody></table></div>' + (ppl.length ? '' : '<div class="empty">No answers yet for this course.</div>');
+  return o;
 }
 let endObs = null;
 function mountLesson() {
@@ -1218,7 +1275,7 @@ function vLearner(v) {
   for (const e of list) {
     const c = Cc(e.cid);
     o += '<section class="panel" style="margin-top:16px"><div class="spread"><h2 style="margin:0">' + h(c.title) + '</h2>' + chip(status(e)) + '</div>' + ribbon(e) + '<p class="meta">' + pct(e) + '% · assigned ' + fmtD(e.at) + (e.due ? ' · due ' + fmtD(e.due) : '') + (e.completedAt ? ' · completed ' + fmtT(e.completedAt) + ' (version ' + e.completedVer + ') · certificate ' + h(e.cert.code) : '') + '</p>';
-    o += '<div class="scroll"><table class="stk"><thead><tr><th>Lesson</th><th>Type</th><th>Status</th><th>When</th><th>Detail</th></tr></thead><tbody>' + allLessons(c).map((l) => { const lp = e.lp[l.id]; const at = e.attempts.filter((a) => a.lid === l.id); const ak = e.acks.find((a) => a.lid === l.id); return '<tr><td>' + h(l.title) + '</td><td>' + TYPE[l.type] + '</td><td>' + (lp?.done ? '<span class="ok">Done</span>' : lp ? 'Started' : '<span class="meta">Not started</span>') + '</td><td>' + (lp?.done ? fmtT(lp.at) : lp?.started ? fmtT(lp.started) : '') + '</td><td>' + (at.length ? at.map((a) => a.score + '% ' + (a.passed ? 'pass' : 'fail') + ' (' + fmtT(a.at) + ')').join('<br>') : '') + (ak ? 'Signed "' + h(ak.name) + '" ' + fmtT(ak.at) : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    o += '<div class="scroll"><table class="stk"><thead><tr><th>Lesson</th><th>Type</th><th>Status</th><th>When</th><th>Detail</th></tr></thead><tbody>' + allLessons(c).map((l) => { const lp = e.lp[l.id]; const at = e.attempts.filter((a) => a.lid === l.id); const ak = e.acks.find((a) => a.lid === l.id); return '<tr><td>' + h(l.title) + '</td><td>' + TYPE[l.type] + '</td><td>' + (lp?.done ? '<span class="ok">Done</span>' : lp ? 'Started' : '<span class="meta">Not started</span>') + '</td><td>' + (lp?.done ? fmtT(lp.at) : lp?.started ? fmtT(lp.started) : '') + '</td><td>' + (at.length ? at.map((a) => a.score + '% ' + (a.passed ? 'pass' : 'fail') + ' (' + fmtT(a.at) + ')').join('<br>') : '') + (ak ? 'Signed "' + h(ak.name) + '" ' + fmtT(ak.at) : '') + (kcList(l).length ? (() => { const rs = kcList(l).map((ck) => kcRec(e, l, ck)).filter(Boolean); return rs.length ? 'Checks: ' + rs.filter((r) => r.ok).length + ' of ' + kcList(l).length + ' correct' : ''; })() : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
     o += '<details style="margin-top:10px"><summary>Activity log (' + e.ev.length + ' events)</summary><ul class="timeline">' + e.ev.slice().sort((a, b) => (a.t < b.t ? 1 : -1)).map((x) => '<li><span class="meta">' + fmtT(x.t) + '</span><span>' + h(x.type.replace(/_/g, ' ')) + (x.lid ? ': ' + h(findLesson(c, x.lid)?.title || x.lid) : '') + (x.meta ? ' · ' + h(x.meta) : '') + '</span></li>').join('') + '</ul></details></section>';
   }
   if (!list.length) o += '<div class="empty">No courses assigned.</div>';
@@ -1379,7 +1436,9 @@ document.addEventListener('click', async (ev) => {
       if (nx) { ui.lid = nx.id; toast('Lesson complete. On to the next one.'); }
       render(); window.scrollTo(0, 0); return;
     }
-    case 'pg': { if (!PDF.doc) return; const n = PDF.doc.numPages; PDF.page = Math.min(n, Math.max(1, PDF.page + +t.dataset.d)); drawPage(); return; }
+    case 'kcPick': return kcPick(t.dataset.k, +t.dataset.o);
+    case 'kcCsv': { const c = Cc(ui.kcC); if (!c) return; const rows = kcRows(c.id); const txt = csvOf([['Learner', 'Email', 'Cohort', 'Course', 'Lesson', 'Objective', 'Page', 'Question', 'Answer chosen', 'Correct answer', 'Result', 'Answered at'], ...rows.map((x) => { const u = U(x.e.uid); return [u.name, u.email, cohortName(u.cohort), c.title, x.l.title, x.ck.obj || '', x.ck.page, x.ck.q, x.ck.options[x.r.pick], x.ck.options[+x.ck.answer], x.r.ok ? 'Correct' : 'Incorrect', x.r.at]; })]); await save('knowledge-checks-' + c.id + '-' + today() + '.csv', txt, txt); return; }
+    case 'pg': { if (!PDF.doc) return; const n = PDF.doc.numPages, d = +t.dataset.d; const e = getE(), l = e && findLesson(Cc(e.cid), ui.lid); let p = Math.min(n, Math.max(1, PDF.page + d)); while (l && kcAnsPage(l, p) && p + d >= 1 && p + d <= n) p += d; if (l && kcAnsPage(l, p)) p = PDF.page; PDF.page = p; drawPage(); return; }
     case 'lnk': { const r = rv(ui.lid); if (!r.opened) { r.opened = true; persistRv(); refreshGate(); } return; }
     case 'signout': endSession(); return;
     case 'authTab': ui.authTab = t.dataset.t; render(); return;
@@ -1529,6 +1588,7 @@ document.addEventListener('change', async (ev) => {
   const t = ev.target; const d = t.dataset;
   if (t.id === 'persona') { if (mode === 'practice') { ui.me = t.value; try { localStorage.setItem('wtp-me', t.value); } catch (e) {} } else ui.preview = t.value; ui.view = ''; ui.quiz = null; ui.edit = null; ui.jobsRan = false; autoJobs(); render(); return; }
   if (d.f !== undefined) { ui.f[d.f] = t.value; ui.focus = t.id; render(); return; }
+  if (t.id === 'kc-c') { ui.kcC = t.value; return render(); }
   if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
   if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
   if (d.ppc !== undefined) { const ps = editPaths(); const [pi, si] = d.ppc.split('.').map(Number); const st = ps[pi].steps[si]; st.cids = st.cids || []; if (t.checked) { if (!st.cids.includes(t.value)) st.cids.push(t.value); } else st.cids = st.cids.filter((c) => c !== t.value); saveCat(); return; }
