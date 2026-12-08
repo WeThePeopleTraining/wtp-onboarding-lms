@@ -144,6 +144,7 @@ tr.click{cursor:pointer}
 .vmsg:empty{display:none}
 .kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 0 0 1px var(--line)}.kc .kq{font-size:20px;font-weight:700;margin:6px 0 16px;color:var(--ink)}.kc .kopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.kc .kopt{display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;background:var(--soft);color:var(--ink);border:2px solid var(--line);font-weight:500}.kc .kopt:hover:not(:disabled){border-color:var(--blue)}.kc .kopt b{color:var(--red)}.kc .kopt.right{border-color:#1f7a4d;background:light-dark(#e7f5ee,#12301f)}.kc .kopt.wrong{border-color:var(--red);background:var(--redbg)}.kc .kopt:disabled{cursor:default;opacity:1}.kc .kfb{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft)}.kc .kfb.good{border-left:4px solid #1f7a4d}.kc .kfb.bad2{border-left:4px solid var(--red)}
 .lb{list-style:none;margin:0;padding:0}.lb li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lb li:last-child{border-bottom:0}.lb li.me{font-weight:700}.lb .rk{width:28px;text-align:center}.lb .num{margin-left:auto}.lbbox{margin-top:16px}
+.tasks{list-style:none;margin:0;padding:0}.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.task .tbox{width:24px;height:24px;flex:none;margin-top:2px}.task .tbox.auto{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:6px;font-size:14px;color:var(--blue)}.task.done .tbox.auto{background:var(--blue);border-color:var(--blue);color:#fff}.task .tbody{flex:1}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 video{display:block;width:100%;max-height:72vh;border-radius:10px;background:#000}
 .gate{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:24px 0 8px;padding:14px 16px;background:var(--soft);border-radius:10px}
@@ -426,6 +427,9 @@ const DEFAULT_PATHS = [
     { id: 'dd214', kind: 'task', title: 'DD214 worksheet reviewed', hint: 'Note when your coach reviewed it. Do not upload the DD214 itself.' },
     { id: 'pres', kind: 'task', title: 'Recorded transition presentation reviewed', hint: 'Paste a link to your recording.' },
     { id: 'plan', kind: 'task', title: 'Action plan uploaded', hint: 'Link or paste your action plan.' },
+    { id: 'ci-a', kind: 'checkin', phase: 'Check-ins', title: 'Phase A check-in with your WTP representative', hint: 'Before your SkillBridge packet goes to your command.', due: { from: 'chosen', days: 30 } },
+    { id: 'ci-b', kind: 'checkin', phase: 'Check-ins', title: 'Phase B check-in with your WTP representative', hint: 'About halfway through your SkillBridge.', due: { from: 'mid', days: 0 } },
+    { id: 'ci-c', kind: 'checkin', phase: 'Check-ins', title: 'Phase C check-in with your WTP representative', hint: 'About 30 days before you separate.', due: { from: 'sep', days: -30 } },
     { id: 'course', kind: 'course', title: 'Complete the SkillBridge course', cids: ['tr180', 'tr90'] },
     { id: 'career', kind: 'task', title: 'Career started', hint: 'Add your first day in the new role. Your coach confirms it.' }] },
   { id: 'vb', title: 'Veterans Benefits', desc: 'Learn the benefits you have earned and build a plan with a consultant.', steps: [
@@ -438,68 +442,121 @@ const pathById = (id) => pathsDef().find((p) => p.id === id);
 const PR = (uid) => (S.paths || {})[uid] || null;
 const savePath = (p) => { S.paths = S.paths || {}; S.paths[p.uid] = p; put('paths/' + p.uid, p); };
 const stepCourses = (st) => (st.cids || []).map(Cc).filter((c) => c && c.status === 'published');
+/* ----- path tasks: learners tick tasks, courses complete from the LMS, admins verify and post employer sessions ----- */
+const isoDate = (d) => String(d || '').slice(0, 10);
+function pathSessions(pid) { return (S.cat?.settings?.sessions || []).filter((x) => x && x.id && (!x.paths || !x.paths.length || x.paths.includes(pid))).sort((a, b) => String(a.at).localeCompare(String(b.at))); }
+function pathItems(uid) {
+  const pr = PR(uid); const p = pr && pathById(pr.path); if (!p) return [];
+  const ss = pathSessions(p.id).map((x) => ({ id: 'ses:' + x.id, kind: 'session', title: 'Attend: ' + (x.employer || 'Employer session'), phase: x.phase || 'Employer sessions', ses: x, hint: [fmtT(x.at), x.where].filter(Boolean).join(' · ') }));
+  return p.steps.concat(ss);
+}
+function dueOf(uid, st) {
+  if (st.kind === 'session') return isoDate(st.ses.at);
+  if (!st.due || !(+st.due.days || st.due.days === 0)) return '';
+  const pr = PR(uid), dt = pr?.dates || {};
+  const mid = dt.start && dt.sep ? addDays(dt.start, Math.round((new Date(dt.sep) - new Date(dt.start)) / 864e5 / 2)) : '';
+  const base = st.due.from === 'sep' ? dt.sep : st.due.from === 'mid' ? mid : st.due.from === 'chosen' ? isoDate(pr?.at) : dt.start;
+  return base ? addDays(base, +st.due.days) : '';
+}
 function stepState(uid, st) {
-  const pr = PR(uid); const ms = pr?.ms?.[st.id];
+  const ms = PR(uid)?.ms?.[st.id];
   if (st.kind === 'course' && stepCourses(st).length) {
     const es = enrOf(uid).filter((e) => (st.cids || []).includes(e.cid));
     if (es.some((e) => e.completedAt)) return 'done';
     return es.length ? 'active' : '';
   }
-  return ms?.state || '';
+  if (ms?.state === 'done') return 'done';
+  const d = dueOf(uid, st); if (d && d < today()) return 'late';
+  return st.kind === 'checkin' && ms?.state === 'booked' ? 'booked' : '';
 }
-const STEP_LABEL = { done: 'Done', submitted: 'Waiting for review', active: 'In progress', '': 'To do' };
-const stepChip = (s) => '<span class="chip ' + ({ done: 'st-Completed', submitted: 'st-Inprogress', active: 'st-Inprogress', '': 'st-Notstarted' }[s]) + '">' + STEP_LABEL[s] + '</span>';
+const STEP_LABEL = { done: 'Done', active: 'In progress', late: 'Overdue', booked: 'Booked', '': 'To do' };
+const stepChip = (s) => '<span class="chip ' + ({ done: 'st-Completed', active: 'st-Inprogress', booked: 'st-Inprogress', late: 'st-Overdue', '': 'st-Notstarted' }[s]) + '">' + STEP_LABEL[s] + '</span>';
 function pathProgress(uid) {
   const pr = PR(uid); const p = pr && pathById(pr.path); if (!p) return null;
-  const states = p.steps.map((st) => stepState(uid, st));
+  const items = pathItems(uid), states = items.map((st) => stepState(uid, st));
   const cur = states.findIndex((s) => s !== 'done');
-  return { p, states, done: states.filter((s) => s === 'done').length, cur, waiting: states.filter((s) => s === 'submitted').length };
+  return { p, items, states, done: states.filter((s) => s === 'done').length, cur, late: states.filter((s) => s === 'late').length, missed: items.filter((st, i) => st.kind === 'checkin' && states[i] === 'late').length };
 }
+function phaseGroups(items) { const g = []; items.forEach((st, i) => { const k = st.phase || ''; let last = g[g.length - 1]; if (!last || last.k !== k) g.push((last = { k, rows: [] })); last.rows.push(i); }); return g; }
 function vPathChooser(u) {
-  return '<h1>Welcome, ' + h(first(u)) + '. Choose your path</h1><p class="meta">Pick the route that fits your goal. Your courses and milestones follow from it, and your admin can change it later.</p><div class="grid" style="margin-top:16px">' + pathsDef().map((p) =>
-    '<article class="panel"><h3 style="margin-top:0">' + h(p.title) + '</h3><p>' + h(p.desc || '') + '</p><ol class="meta" style="padding-left:1.2em">' + p.steps.map((s) => '<li>' + h(s.title) + '</li>').join('') + '</ol><button data-a="pickPath" data-p="' + h(p.id) + '">Choose this path<span class="sr"> ' + h(p.title) + '</span></button></article>').join('') + '</div>';
+  return '<h1>Welcome, ' + h(first(u)) + '. Choose your path</h1><p class="meta">Pick the route that fits your goal. Your courses and tasks follow from it, and your admin can change it later.</p><div class="grid" style="margin-top:16px">' + pathsDef().map((p) =>
+    '<article class="panel"><h3 style="margin-top:0">' + h(p.title) + '</h3><p>' + h(p.desc || '') + '</p><ol class="meta" style="padding-left:1.2em">' + p.steps.slice(0, 8).map((s) => '<li>' + h(s.title) + '</li>').join('') + (p.steps.length > 8 ? '<li>and ' + (p.steps.length - 8) + ' more</li>' : '') + '</ol><button data-a="pickPath" data-p="' + h(p.id) + '">Choose this path<span class="sr"> ' + h(p.title) + '</span></button></article>').join('') + '</div>';
 }
 function pathTracker(u) {
   const g = pathProgress(u.id); if (!g) return '';
-  let o = '<section class="panel" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Your path: ' + h(g.p.title) + '</h2><span class="meta">' + g.done + ' of ' + g.p.steps.length + ' milestones done</span></div><ol class="lessons" style="list-style:none;padding:0;margin:12px 0 0">';
-  g.p.steps.forEach((st, i) => {
-    const s = g.states[i], ms = PR(u.id).ms?.[st.id], isCur = i === g.cur;
-    o += '<li style="padding:10px 0;border-top:1px solid var(--line)"><div class="spread"><span><b>' + (i + 1) + '. ' + h(st.title) + '</b></span>' + stepChip(s) + '</div>';
-    if (st.kind === 'course' && stepCourses(st).length && s !== 'done') {
-      const has = enrOf(u.id).filter((e) => (st.cids || []).includes(e.cid));
-      if (has.length) o += '<div class="row" style="margin-top:6px">' + has.map((e) => '<button class="sm" data-a="openC" data-e="' + h(e.id) + '">Open ' + h(Cc(e.cid).title) + '</button>').join('') + '</div>';
-      else o += '<p class="meta" style="margin:6px 0">' + (stepCourses(st).length > 1 ? 'Choose your course:' : '') + '</p><div class="row">' + stepCourses(st).map((c) => '<button class="sm" data-a="pathCourse" data-c="' + h(c.id) + '">Start ' + h(c.title) + '</button>').join('') + '</div>';
-    } else if (st.kind === 'course' && !stepCourses(st).length && s !== 'done') {
-      o += '<p class="meta" style="margin:6px 0">Your admin will assign this course and confirm it when you finish.</p>';
-    } else if (st.kind === 'task' && s === '' && isCur) {
-      o += '<form class="ms" data-s="' + h(st.id) + '" style="margin-top:8px"><label for="ms-' + h(st.id) + '" class="meta">' + h(st.hint || 'Add a short note for your admin.') + '</label><textarea id="ms-' + h(st.id) + '" rows="2" maxlength="1000"></textarea><button type="submit" class="sm" style="margin-top:6px">Mark as done</button></form>';
-    } else if (ms?.note) o += '<p class="meta" style="margin:6px 0">Your note: ' + h(ms.note) + '</p>';
-    o += '</li>';
-  });
-  return o + '</ol></section>';
+  const pr = PR(u.id), dt = pr.dates || {};
+  const needDates = g.items.some((st) => st.due && st.due.from !== 'chosen');
+  let o = '<section class="panel" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Your tasks: ' + h(g.p.title) + '</h2><span class="meta">' + g.done + ' of ' + g.items.length + ' done' + (g.late ? ' · <span class="bad">' + g.late + ' overdue</span>' : '') + '</span></div>';
+  o += '<p class="meta" style="margin:6px 0 0">Tick a task when you have done it, and untick it if you need to. Courses tick themselves when you finish them in the course player.</p>';
+  if (needDates) o += '<div class="fields" style="margin-top:10px"><div class="field"><label for="pd-start">SkillBridge start date</label><input type="date" id="pd-start" data-pd="start" value="' + h(dt.start || '') + '"></div><div class="field"><label for="pd-sep">Separation date</label><input type="date" id="pd-sep" data-pd="sep" value="' + h(dt.sep || '') + '"></div></div>' + (!dt.start && !dt.sep ? '<p class="meta" style="margin:0">Add your dates so your task due dates can be worked out.</p>' : '');
+  for (const grp of phaseGroups(g.items)) {
+    if (grp.k) o += '<h3 style="margin:18px 0 4px">' + h(grp.k) + '</h3>';
+    o += '<ul class="tasks">';
+    for (const i of grp.rows) {
+      const st = g.items[i], s = g.states[i], ms = pr.ms?.[st.id] || {}, due = dueOf(u.id, st), auto = st.kind === 'course';
+      o += '<li class="task' + (s === 'done' ? ' done' : '') + '">';
+      const ci = st.kind === 'checkin';
+      if (auto || ci) o += '<span class="tbox auto" aria-hidden="true">' + (s === 'done' ? '✓' : '') + '</span>';
+      else o += '<input type="checkbox" class="tbox" id="tk-' + h(st.id) + '" data-tk="' + h(st.id) + '"' + (s === 'done' ? ' checked' : '') + (ms.verified ? ' disabled title="Verified by your coach"' : '') + '>';
+      o += '<div class="tbody"><label' + (auto || ci ? '' : ' for="tk-' + h(st.id) + '"') + '><b>' + h(st.title) + '</b></label> ' + stepChip(s) + (ms.verified ? ' <span class="chip st-Completed">Verified by coach</span>' : st.verify && s === 'done' ? ' <span class="chip st-Inprogress">Coach will verify</span>' : '');
+      const meta = [due ? (st.kind === 'session' ? '' : (ci ? 'Meet by ' : 'Due ') + fmtD(due)) : '', st.hint || '', ms.state === 'done' && ms.at ? (ci ? 'Completed ' : 'Ticked ') + fmtT(ms.at) : ''].filter(Boolean);
+      if (meta.length) o += '<div class="meta">' + meta.map(h).join(' · ') + '</div>';
+      if (st.kind === 'session' && st.ses.where) { const w = safeUrl(st.ses.where); if (w) o += '<div><a href="' + h(w) + '" target="_blank" rel="noopener">Join link</a></div>'; }
+      if (auto && s !== 'done') {
+        const has = enrOf(u.id).filter((e) => (st.cids || []).includes(e.cid) && Cc(e.cid).status !== 'archived');
+        if (has.length) o += '<div class="row" style="margin-top:6px">' + has.map((e) => '<button class="sm" data-a="openC" data-e="' + h(e.id) + '">Open ' + h(Cc(e.cid).title) + '</button>').join('') + '</div>';
+        else if (stepCourses(st).length) o += '<div class="row" style="margin-top:6px">' + stepCourses(st).map((c) => '<button class="sm" data-a="pathCourse" data-c="' + h(c.id) + '">Start ' + h(c.title) + '</button>').join('') + '</div>';
+        else o += '<div class="meta">Your admin will open this course for you.</div>';
+      }
+      if (ci) o += s === 'done' ? (ms.repNote ? '<div class="meta">Your representative noted: ' + h(ms.repNote) + '</div>' : '') : '<div class="row" style="margin-top:6px"><label class="meta" for="bk-' + h(st.id) + '">Booked for</label><input type="date" id="bk-' + h(st.id) + '" data-bk="' + h(st.id) + '" value="' + h(ms.bookedFor || '') + '" style="width:auto"><span class="meta">Your WTP representative marks it complete after you meet.</span></div>';
+      if (!auto && !ci && s === 'done' && !ms.verified) o += '<div class="field" style="margin:6px 0 0"><label for="tn-' + h(st.id) + '" class="sr">Note for your coach</label><input id="tn-' + h(st.id) + '" data-tn="' + h(st.id) + '" maxlength="500" placeholder="Optional note for your coach" value="' + h(ms.note || '') + '"></div>';
+      o += '</div></li>';
+    }
+    o += '</ul>';
+  }
+  return o + '</section>';
 }
 function pathAdminPanel(p) {
   const pr = PR(p.id), g = pathProgress(p.id);
-  let o = '<section class="panel soft" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Learning path</h2><div class="field" style="margin:0"><label for="lp-path" class="sr">Path</label><select id="lp-path" data-u="' + h(p.id) + '"><option value="">Not chosen yet</option>' + pathsDef().map((x) => '<option value="' + h(x.id) + '"' + (pr?.path === x.id ? ' selected' : '') + '>' + h(x.title) + '</option>').join('') + '</select></div></div>';
+  let o = '<section class="panel soft" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Path and tasks</h2><div class="field" style="margin:0"><label for="lp-path" class="sr">Path</label><select id="lp-path" data-u="' + h(p.id) + '"><option value="">Not chosen yet</option>' + pathsDef().map((x) => '<option value="' + h(x.id) + '"' + (pr?.path === x.id ? ' selected' : '') + '>' + h(x.title) + '</option>').join('') + '</select></div></div>';
   if (!g) return o + '<p class="meta">' + h(first(p)) + ' has not chosen a path yet.</p></section>';
-  o += '<p class="meta">Chosen ' + fmtT(pr.at) + ' · ' + g.done + ' of ' + g.p.steps.length + ' milestones done</p><div class="scroll"><table class="stk"><thead><tr><th>Milestone</th><th>Status</th><th>Note</th><th>Action</th></tr></thead><tbody>';
-  g.p.steps.forEach((st, i) => {
-    const s = g.states[i], ms = pr.ms?.[st.id] || {}, auto = st.kind === 'course' && stepCourses(st).length;
-    o += '<tr><td>' + (i + 1) + '. ' + h(st.title) + '</td><td>' + stepChip(s) + (ms.at ? '<br><span class="meta">' + fmtT(ms.at) + '</span>' : '') + '</td><td>' + h(ms.note || (auto ? 'Tracked from course completion' : '')) + '</td><td>' + (auto ? '' : s === 'done' ? '<button class="sm plain" data-a="msUndo" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Reopen</button>' : '<button class="sm" data-a="msOk" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Confirm done</button>') + '</td></tr>';
+  const dt = pr.dates || {};
+  o += '<p class="meta">Chosen ' + fmtT(pr.at) + ' · ' + g.done + ' of ' + g.items.length + ' done' + (g.late ? ' · <span class="bad">' + g.late + ' overdue</span>' : '') + ' · SkillBridge start ' + (dt.start ? fmtD(dt.start) : 'not set') + ' · separation ' + (dt.sep ? fmtD(dt.sep) : 'not set') + '</p><div class="scroll"><table class="stk"><thead><tr><th>Task</th><th>Status</th><th>Due</th><th>Marked</th><th>Note</th><th>Coach</th></tr></thead><tbody>';
+  g.items.forEach((st, i) => {
+    const s = g.states[i], ms = pr.ms?.[st.id] || {}, auto = st.kind === 'course';
+    const act = auto ? '<span class="meta">From course completion</span>' : st.kind === 'checkin' ? (s === 'done' ? '<button class="sm plain" data-a="tkClr" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Reopen</button>' : '<button class="sm" data-a="tkSet" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Mark complete</button>') + '<input data-rn="' + h(p.id) + '|' + h(st.id) + '" aria-label="Representative note" placeholder="Note" value="' + h(ms.repNote || '') + '" style="margin-top:4px">' : (ms.verified ? '<span class="chip st-Completed">Verified</span> <button class="sm plain" data-a="tkUnver" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Undo</button>' : (s === 'done' ? '<button class="sm" data-a="tkVer" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Verify</button> ' : '') + '<button class="sm plain" data-a="' + (s === 'done' ? 'tkClr' : 'tkSet') + '" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">' + (s === 'done' ? 'Untick' : 'Tick') + '</button>');
+    o += '<tr><td>' + (st.phase ? '<span class="meta">' + h(st.phase) + '</span><br>' : '') + h(st.title) + (st.verify ? ' <span class="meta">(needs proof)</span>' : '') + '</td><td>' + stepChip(s) + '</td><td>' + (dueOf(p.id, st) ? fmtD(dueOf(p.id, st)) : '') + '</td><td>' + (ms.state === 'done' && ms.at ? fmtT(ms.at) + (ms.by && ms.by !== p.id ? '<br><span class="meta">by ' + h(U(ms.by)?.name || 'admin') + '</span>' : '') : '') + (ms.vAt ? '<br><span class="meta">verified ' + fmtT(ms.vAt) + '</span>' : '') + (ms.bookedFor && ms.state !== 'done' ? '<br><span class="meta">booked for ' + fmtD(ms.bookedFor) + '</span>' : '') + '</td><td>' + h(ms.note || '') + '</td><td>' + act + '</td></tr>';
   });
   return o + '</tbody></table></div></section>';
+}
+function setTask(uid, sid, on, byAdmin) {
+  const pr = PR(uid); if (!pr) return; pr.ms = pr.ms || {};
+  const old = pr.ms[sid] || {};
+  if (old.verified && !byAdmin) return;
+  pr.ms[sid] = on ? { ...old, state: 'done', at: nowTs(), by: actor() } : { ...old, state: '', at: nowTs(), by: actor(), verified: byAdmin ? false : old.verified, vAt: byAdmin ? '' : old.vAt, vBy: byAdmin ? '' : old.vBy };
+  savePath(pr);
 }
 function pathsDash() {
   const rows = users().filter((u) => u.active && u.role === 'learner').map((u) => [u, pathProgress(u.id)]);
   if (!rows.length) return '';
-  const waiting = rows.filter((r) => r[1]?.waiting).length;
-  return '<h2>Learning paths</h2><p class="meta">' + rows.filter((r) => r[1]).length + ' of ' + rows.length + ' learners have chosen a path' + (waiting ? ' · <b>' + plural(waiting, 'learner has', 'learners have') + ' milestones waiting for your review</b>' : '') + '</p><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Path</th><th class="num">Milestones</th><th>Current milestone</th><th>Review</th></tr></thead><tbody>' + rows.map(([u, g]) => '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(u.id) + '"><td><b>' + h(u.name) + '</b></td><td>' + (g ? h(g.p.title) : '<span class="meta">Not chosen</span>') + '</td><td class="num">' + (g ? g.done + ' / ' + g.p.steps.length : '') + '</td><td>' + (g ? (g.cur < 0 ? 'All done' : h(g.p.steps[g.cur].title)) : '') + '</td><td>' + (g?.waiting ? '<span class="chip st-Overdue">Waiting</span>' : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  const late = rows.filter((r) => r[1]?.late).length, missed = rows.filter((r) => r[1]?.missed).length;
+  const toVerify = rows.reduce((n, [u, g]) => n + (g ? g.items.filter((st, i) => st.verify && g.states[i] === 'done' && !PR(u.id).ms?.[st.id]?.verified).length : 0), 0);
+  let o = '<h2>Paths and tasks</h2><p class="meta">' + rows.filter((r) => r[1]).length + ' of ' + rows.length + ' learners have chosen a path' + (late ? ' · <span class="bad">' + plural(late, 'learner has', 'learners have') + ' overdue tasks</span>' : '') + (missed ? ' · <span class="bad"><b>' + plural(missed, 'learner has', 'learners have') + ' missed a check-in</b></span>' : '') + (toVerify ? ' · <b>' + plural(toVerify, 'task needs', 'tasks need') + ' your verification</b>' : '') + '</p><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Path</th><th class="num">Done</th><th class="num">Overdue</th><th>Next task</th></tr></thead><tbody>' + rows.map(([u, g]) => '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(u.id) + '"><td><b>' + h(u.name) + '</b></td><td>' + (g ? h(g.p.title) : '<span class="meta">Not chosen</span>') + '</td><td class="num">' + (g ? g.done + ' / ' + g.items.length : '') + '</td><td class="num' + (g?.late ? ' bad' : '') + '">' + (g ? g.late : '') + (g?.missed ? ' <span class="chip st-Overdue">Missed check-in</span>' : '') + '</td><td>' + (g ? (g.cur < 0 ? 'All done' : h(g.items[g.cur].title)) : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  const ses = (S.cat.settings.sessions || []).filter((x) => x && x.id);
+  if (ses.length) o += '<h2>Employer sessions</h2><div class="scroll"><table class="stk"><thead><tr><th>When</th><th>Employer</th><th>Where</th><th class="num">Attended</th><th>Who</th></tr></thead><tbody>' + ses.slice().sort((a, b) => String(a.at).localeCompare(String(b.at))).map((x) => { const att = rows.filter(([u]) => PR(u.id)?.ms?.['ses:' + x.id]?.state === 'done').map(([u]) => u.name); return '<tr><td>' + fmtT(x.at) + '</td><td>' + h(x.employer || '') + '</td><td>' + h(x.where || '') + '</td><td class="num">' + att.length + '</td><td>' + h(att.join(', ')) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  return o;
 }
 function pathsEditor() {
-  const ps = pathsDef();
-  return '<h2>Learning paths</h2><p class="meta">New learners pick one of these after creating an account. Course milestones complete when the learner finishes any listed course; other milestones are marked done by the learner and confirmed by an admin.</p>' + ps.map((p, pi) =>
-    '<details class="panel" style="margin-top:10px"><summary><b>' + h(p.title) + '</b> <span class="meta">' + p.steps.length + ' milestones</span></summary><div class="fields" style="margin-top:10px"><div class="field"><label for="pp-' + pi + '-t">Path name</label><input id="pp-' + pi + '-t" data-pp="' + pi + '.title" value="' + h(p.title) + '"></div><div class="field"><label for="pp-' + pi + '-d">Description</label><input id="pp-' + pi + '-d" data-pp="' + pi + '.desc" value="' + h(p.desc || '') + '"></div></div><ol>' + p.steps.map((s, si) =>
-      '<li style="margin:8px 0"><div class="row"><label class="sr" for="pp-' + pi + '-' + si + '">Milestone</label><input id="pp-' + pi + '-' + si + '" data-pp="' + pi + '.' + si + '.title" value="' + h(s.title) + '" style="flex:1"><button type="button" class="sm plain" data-a="ppDel" data-p="' + pi + '" data-s="' + si + '">Remove</button></div>' + (s.kind === 'course' ? '<div class="meta" style="margin-top:4px">Courses that complete this milestone: ' + S.cat.courses.filter((c) => c.status !== 'archived').map((c) => '<label class="check" style="display:inline-flex;margin-right:12px"><input type="checkbox" data-ppc="' + pi + '.' + si + '" value="' + h(c.id) + '"' + ((s.cids || []).includes(c.id) ? ' checked' : '') + '> ' + h(c.title) + '</label>').join('') + '</div>' : '') + '</li>').join('') + '</ol><div class="row"><button type="button" class="sm plain" data-a="ppAdd" data-p="' + pi + '">Add a milestone</button><button type="button" class="sm plain" data-a="ppAddC" data-p="' + pi + '">Add a course milestone</button></div></details>').join('') + '<p style="margin-top:10px"><button type="button" class="sm plain" data-a="ppNew">Add a path</button></p>';
+  const ps = pathsDef(), ses = S.cat.settings.sessions || [];
+  const FROM = [['start', 'after SkillBridge start'], ['mid', 'from the SkillBridge midpoint'], ['sep', 'from separation date'], ['chosen', 'after choosing the path']];
+  let o = '<h2>Learning paths and tasks</h2><p class="meta">New learners pick one of these after creating an account. Course tasks tick themselves when the learner finishes a listed course. Other tasks are ticked by the learner. Check-ins are booked by the learner and marked complete by a WTP representative; a missed check-in is flagged on the Dashboard. Turn on "Needs proof" for tasks a coach should verify. Use a negative number of days to set a due date before the separation date.</p>' + ps.map((p, pi) =>
+    '<details class="panel" style="margin-top:10px"><summary><b>' + h(p.title) + '</b> <span class="meta">' + p.steps.length + ' tasks</span></summary><div class="fields" style="margin-top:10px"><div class="field"><label for="pp-' + pi + '-t">Path name</label><input id="pp-' + pi + '-t" data-pp="' + pi + '.title" value="' + h(p.title) + '"></div><div class="field"><label for="pp-' + pi + '-d">Description</label><input id="pp-' + pi + '-d" data-pp="' + pi + '.desc" value="' + h(p.desc || '') + '"></div></div><ol>' + p.steps.map((s, si) =>
+      '<li style="margin:10px 0"><div class="row">' + (s.kind === 'checkin' ? '<span class="chip st-Inprogress">Check-in</span>' : '') + '<label class="sr" for="pp-' + pi + '-' + si + '">Task</label><input id="pp-' + pi + '-' + si + '" data-pp="' + pi + '.' + si + '.title" value="' + h(s.title) + '" style="flex:1"><button type="button" class="sm plain" data-a="ppDel" data-p="' + pi + '" data-s="' + si + '">Remove</button></div>' +
+      '<div class="row" style="margin-top:4px;flex-wrap:wrap"><label class="meta">Phase <input data-pp="' + pi + '.' + si + '.phase" value="' + h(s.phase || '') + '" style="width:14em"></label>' + (s.kind === 'course' ? '' : '<label class="meta">Due <input type="number" data-ppx="' + pi + '.' + si + '.days" value="' + h(s.due && s.due.days !== undefined ? s.due.days : '') + '" style="width:5em"> days</label><select data-ppx="' + pi + '.' + si + '.from" aria-label="Due date counted from">' + FROM.map(([v, t]) => '<option value="' + v + '"' + ((s.due?.from || 'start') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>' + (s.kind === 'checkin' ? '' : '<label class="check meta"><input type="checkbox" data-ppx="' + pi + '.' + si + '.verify"' + (s.verify ? ' checked' : '') + '> Needs proof</label>') + '<label class="meta" style="flex:1">Hint <input data-pp="' + pi + '.' + si + '.hint" value="' + h(s.hint || '') + '" style="width:100%"></label>') + '</div>' +
+      (s.kind === 'course' ? '<div class="meta" style="margin-top:4px">Courses that complete this task: ' + S.cat.courses.filter((c) => c.status !== 'archived').map((c) => '<label class="check" style="display:inline-flex;margin-right:12px"><input type="checkbox" data-ppc="' + pi + '.' + si + '" value="' + h(c.id) + '"' + ((s.cids || []).includes(c.id) ? ' checked' : '') + '> ' + h(c.title) + '</label>').join('') + '</div>' : '') + '</li>').join('') + '</ol><div class="row"><button type="button" class="sm plain" data-a="ppAdd" data-p="' + pi + '">Add a task</button><button type="button" class="sm plain" data-a="ppAddC" data-p="' + pi + '">Add a course task</button><button type="button" class="sm plain" data-a="ppAddK" data-p="' + pi + '">Add a check-in</button></div></details>').join('') + '<p style="margin-top:10px"><button type="button" class="sm plain" data-a="ppNew">Add a path</button></p>';
+  o += '<h2>Employer sessions</h2><p class="meta">Sessions you post here appear as tasks that learners on the chosen paths can tick as attended. Attendance shows on the Dashboard.</p>' + ses.map((x, i) =>
+    '<div class="panel" style="margin-top:10px"><div class="fields"><div class="field"><label for="se-' + i + '-e">Employer</label><input id="se-' + i + '-e" data-ses="' + i + '.employer" value="' + h(x.employer || '') + '"></div><div class="field"><label for="se-' + i + '-a">Date and time</label><input type="datetime-local" id="se-' + i + '-a" data-ses="' + i + '.at" value="' + h(String(x.at || '').slice(0, 16)) + '"></div><div class="field"><label for="se-' + i + '-w">Join link or location</label><input id="se-' + i + '-w" data-ses="' + i + '.where" value="' + h(x.where || '') + '"></div><div class="field"><label for="se-' + i + '-p">Phase heading</label><input id="se-' + i + '-p" data-ses="' + i + '.phase" value="' + h(x.phase || '') + '" placeholder="Employer sessions"></div><div class="field"><label for="se-' + i + '-pa">Show to</label><select id="se-' + i + '-pa" data-ses="' + i + '.paths"><option value="">Every path</option>' + ps.map((p) => '<option value="' + h(p.id) + '"' + ((x.paths || [])[0] === p.id ? ' selected' : '') + '>' + h(p.title) + ' only</option>').join('') + '</select></div></div><button type="button" class="sm plain" data-a="sesDel" data-i="' + i + '">Remove session</button></div>').join('') + '<p style="margin-top:10px"><button type="button" class="sm plain" data-a="sesAdd">Post an employer session</button></p>';
+  return o;
 }
 const editPaths = () => { if (!S.cat.settings.paths?.length) S.cat.settings.paths = clone(DEFAULT_PATHS); return S.cat.settings.paths; };
 function choosePath(uid, pid, byAdmin) {
@@ -1480,7 +1537,11 @@ document.addEventListener('click', async (ev) => {
     case 'noConfirm': ui.confirm = ''; return render();
     case 'pickPath': { const x = me(); if (!x) return; choosePath(x.id, t.dataset.p, false); toast('Path saved.'); return render(); }
     case 'pathCourse': { const c = Cc(t.dataset.c), x = me(); if (!c || !x) return; if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
-    case 'msOk': case 'msUndo': { const pr = PR(t.dataset.u); if (!pr) return; pr.ms = pr.ms || {}; const old = pr.ms[t.dataset.s] || {}; pr.ms[t.dataset.s] = a === 'msOk' ? { ...old, state: 'done', ok: nowTs(), okBy: actor(), at: old.at || nowTs() } : { ...old, state: '' }; savePath(pr); const st = pathById(pr.path)?.steps.find((x) => x.id === t.dataset.s); adminLog((a === 'msOk' ? 'Confirmed' : 'Reopened') + ' milestone "' + (st?.title || t.dataset.s) + '" for ' + U(pr.uid)?.name); if (a === 'msOk') { const x = U(pr.uid); mail('Milestone confirmed', x.email, 'Milestone confirmed: ' + (st?.title || ''), 'Hi ' + first(x) + ',\n\nYour admin confirmed the milestone "' + (st?.title || '') + '".'); } return render(); }
+    case 'tkSet': case 'tkClr': { const pr = PR(t.dataset.u); if (!pr) return; setTask(t.dataset.u, t.dataset.s, a === 'tkSet', true); const st = pathItems(pr.uid).find((x) => x.id === t.dataset.s); adminLog((a === 'tkSet' ? 'Marked done' : 'Reopened') + ' "' + (st?.title || t.dataset.s) + '" for ' + U(pr.uid)?.name); return render(); }
+    case 'tkVer': case 'tkUnver': { const pr = PR(t.dataset.u); if (!pr) return; pr.ms = pr.ms || {}; const old = pr.ms[t.dataset.s] || {}; pr.ms[t.dataset.s] = a === 'tkVer' ? { ...old, state: 'done', at: old.at || nowTs(), verified: true, vAt: nowTs(), vBy: actor() } : { ...old, verified: false, vAt: '', vBy: '' }; savePath(pr); const st = pathItems(pr.uid).find((x) => x.id === t.dataset.s); adminLog((a === 'tkVer' ? 'Verified' : 'Removed verification of') + ' "' + (st?.title || t.dataset.s) + '" for ' + U(pr.uid)?.name); return render(); }
+    case 'ppAddK': { const ps = editPaths(); ps[+t.dataset.p].steps.push({ id: 'ci-' + uid('k'), kind: 'checkin', title: 'Check-in with your WTP representative', hint: 'Book a short meeting to make sure you are on track.', due: { from: 'start', days: 30 } }); saveCat(); return render(); }
+    case 'sesAdd': { S.cat.settings.sessions = S.cat.settings.sessions || []; S.cat.settings.sessions.push({ id: uid('s'), employer: '', at: today() + 'T10:00', where: '', phase: 'Phase A: Find your employer', paths: [] }); saveCat(); return render(); }
+    case 'sesDel': { (S.cat.settings.sessions || []).splice(+t.dataset.i, 1); saveCat(); return render(); }
     case 'ppDel': { const ps = editPaths(); ps[+t.dataset.p].steps.splice(+t.dataset.s, 1); saveCat(); return render(); }
     case 'ppAdd': case 'ppAddC': { const ps = editPaths(); ps[+t.dataset.p].steps.push(a === 'ppAdd' ? { id: uid('m'), kind: 'task', title: 'New milestone', hint: '' } : { id: uid('m'), kind: 'course', title: 'Complete the course', cids: [] }); saveCat(); return render(); }
     case 'ppNew': { const ps = editPaths(); ps.push({ id: uid('p'), title: 'New path', desc: '', steps: [{ id: 'course', kind: 'course', title: 'Complete the course', cids: [] }] }); saveCat(); return render(); }
@@ -1650,6 +1711,13 @@ document.addEventListener('change', async (ev) => {
   if (t.id === 'kc-c') { ui.kcC = t.value; return render(); }
   if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
   if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
+  if (d.tk !== undefined) { const x = me(); if (!x || !PR(x.id)) return; setTask(x.id, d.tk, t.checked, false); return render(); }
+  if (d.pd !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr) return; pr.dates = { ...(pr.dates || {}), [d.pd]: t.value }; savePath(pr); return render(); }
+  if (d.tn !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr || !pr.ms?.[d.tn]) return; pr.ms[d.tn] = { ...pr.ms[d.tn], note: t.value.trim().slice(0, 500) }; savePath(pr); toast('Note saved.'); return; }
+  if (d.bk !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr) return; pr.ms = pr.ms || {}; const old = pr.ms[d.bk] || {}; if (old.state === 'done') return; pr.ms[d.bk] = { ...old, state: t.value ? 'booked' : '', bookedFor: t.value, at: nowTs() }; savePath(pr); return render(); }
+  if (d.rn !== undefined) { const [u0, sid] = d.rn.split('|'); const pr = PR(u0); if (!pr) return; pr.ms = pr.ms || {}; pr.ms[sid] = { ...(pr.ms[sid] || {}), repNote: t.value.trim().slice(0, 500) }; savePath(pr); toast('Note saved.'); return; }
+  if (d.ppx !== undefined) { const ps = editPaths(); const [pi, si, f] = d.ppx.split('.'); const st = ps[+pi].steps[+si]; if (f === 'verify') st.verify = t.checked; else { st.due = st.due || { from: 'start' }; if (f === 'days') { if (t.value === '') delete st.due; else st.due.days = +t.value; } else st.due.from = t.value; } saveCat(); return render(); }
+  if (d.ses !== undefined) { const [i, f] = d.ses.split('.'); const x = (S.cat.settings.sessions || [])[+i]; if (!x) return; if (f === 'paths') x.paths = t.value ? [t.value] : []; else x[f] = t.value.trim(); saveCat(); return; }
   if (d.ppc !== undefined) { const ps = editPaths(); const [pi, si] = d.ppc.split('.').map(Number); const st = ps[pi].steps[si]; st.cids = st.cids || []; if (t.checked) { if (!st.cids.includes(t.value)) st.cids.push(t.value); } else st.cids = st.cids.filter((c) => c !== t.value); saveCat(); return; }
   if (t.id === 'doc-file' && t.files[0]) {
     const file = t.files[0]; toast('Reading ' + file.name + '…');
