@@ -55,6 +55,7 @@ nav{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:auto}
 nav button{background:transparent;border:0;border-bottom:4px solid transparent;border-radius:0;color:#fff;opacity:.85;flex:none;padding:0 14px}
 nav button[aria-current=page]{opacity:1;border-bottom-color:#b31942}
 main{max-width:1240px;margin:auto;padding:24px 0 64px}
+.savebar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:20px -4px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}.savebar.on{border:2px solid var(--red);background:var(--redbg);box-shadow:0 -4px 14px rgba(0,0,0,.18)}
 .note{background:var(--soft);border-left:4px solid var(--blue);padding:10px 14px;font-size:14px;color:var(--mute);margin-bottom:20px;border-radius:0 8px 8px 0}
 .note b{color:var(--ink)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -600,25 +601,29 @@ function pfMissing(pf) {
 const pfDone = (pf) => !pfMissing(pf).length;
 function onbForm(u, pf, editing) {
   const dr = onbDraft(u.id); pf = dr ? { ...(pf || {}), ...Object.fromEntries(Object.entries(dr).filter(([, v]) => v !== '' && !(Array.isArray(v) && !v.length) && v !== false)) } : pf || {};
-  const sel = (id, label, opts, val) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><select id="ob-' + id + '" name="' + id + '" required><option value="">Choose</option>' + opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return '<option value="' + h(v) + '"' + (String(val || '') === v ? ' selected' : '') + '>' + h(t) + '</option>'; }).join('') + '</select></div>';
-  const inp = (id, label, type, val, extra) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><input id="ob-' + id + '" name="' + id + '" type="' + type + '" value="' + h(val ?? '') + '"' + (extra || '') + (/disabled|optional/.test(extra || '') ? '' : ' required') + '></div>';
+  const sel = (id, label, opts, val) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><select id="ob-' + id + '" name="' + id + '"><option value="">Choose</option>' + opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return '<option value="' + h(v) + '"' + (String(val || '') === v ? ' selected' : '') + '>' + h(t) + '</option>'; }).join('') + '</select></div>';
+  const inp = (id, label, type, val, extra) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><input id="ob-' + id + '" name="' + id + '" type="' + type + '" value="' + h(val ?? '') + '"' + (extra || '') + '' + '></div>';
   const lim = sbLimit(pf.service, pf.grade);
   let o = '<form id="onb" data-u="' + h(u.id) + '" class="panel" style="margin-top:16px">';
   o += '<h2 style="margin-top:0">About you</h2><p class="meta">We never ask for your Social Security number, DoD ID or date of birth. Don’t enter them anywhere on this site.</p><div class="fields">' + inp('name', 'Name', 'text', u.name, ' disabled') + inp('email', 'Preferred email', 'email', pf.email || u.email, ' maxlength="120"') + inp('phone', 'Phone', 'tel', pf.phone, ' maxlength="30"') + '</div>';
   o += '<h2>Why are you enrolling?</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Choose everything that applies. Your answers decide which tasks appear on your dashboard.</legend><div style="display:grid;gap:6px">' + REASONS.map(([v, t]) => '<label class="check"><input type="checkbox" name="reasons" value="' + v + '"' + ((pf.reasons || []).includes(v) ? ' checked' : '') + '> ' + h(t) + '</label>').join('') + '</div></fieldset>';
   o += '<h2>Your service</h2><div class="fields">' + sel('service', 'Service', SERVICES, pf.service, true) + sel('grade', 'Pay grade', GRADES, pf.grade, true) + sel('sepType', 'Separation type', SEPTYPES, pf.sepType, true) + '</div>';
   o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + '</div>';
-  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep, ' required') + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
+  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep) + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
   o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20" data-optional') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
   o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest (if not listed)', 'text', pf.careerOther, ' maxlength="120" data-optional') + '</div>';
   o += '<h2>Transition status</h2><div class="fields">' + sel('tap', 'TAP initial counseling done?', [['yes', 'Yes'], ['no', 'Not yet']], pf.tap) + inp('tapDate', 'TAP counseling date (if done)', 'date', pf.tapDate, ' data-optional') + sel('claim', 'VA disability claim', [['filed', 'Filed'], ['not', 'Not filed yet'], ['declined', 'Decided not to file']], pf.claim) + inp('heard', 'How did you hear about We The People?', 'text', pf.heard, ' maxlength="120"') + '</div>';
-  o += '<div class="row" style="margin-top:16px"><button type="submit">' + (editing ? 'Save my profile' : 'Save and build my plan') + '</button>' + (editing ? '<button type="button" class="plain" data-a="go" data-v="learn">Cancel</button>' : '') + '</div></form>';
+  const dirty = !!onbDraft(u.id);
+  o += '<div id="ob-save" class="savebar' + (dirty ? ' on' : '') + '" role="status"><span id="ob-save-msg">' + (dirty ? '<b>You have unsaved changes.</b> Save your profile to keep them.' : 'All changes saved.') + '</span><span class="row"><button type="submit">Save profile</button>' + (dirty && pfDone(PF(u.id)) ? '<button type="button" class="plain" data-a="onbCancel">Discard changes</button>' : '') + '</span></div></form>';
   return o;
 }
-function vOnboard(u) {
-  return '<h1>Welcome, ' + h(first(u)) + '. Let’s set up your transition plan</h1><p class="meta">This takes about 5 minutes. Your answers set your SkillBridge course, your task due dates and what your WTP representative sees. You can change them later.</p>' + (PF(u.id) && !pfDone(PF(u.id)) ? '<div class="note"><b>Please finish every question.</b> Some answers are missing. The site opens once the form is complete.</div>' : '<div class="note">Everyone with an account completes this form once. The site opens when every question is answered.</div>') + onbForm(u, PF(u.id), false);
+function vOnboard(u) { return vProfile(u); }
+function vProfile(u) {
+  const pf = PF(u.id), done = pfDone(pf), miss = pf ? pfMissing(pf) : [];
+  let o = '<h1>My profile</h1><p class="meta">Your profile sets your SkillBridge course, your SkillBridge day limit, your task due dates and the checklists on your dashboard. Update it anytime your plans change.</p>';
+  if (!done) o += '<div class="note"><b>Welcome, ' + h(first(u)) + '.</b> Fill in your profile to open the rest of the site. You can save as you go and come back.' + (pf && miss.length ? '<br>Still needed: ' + h(miss.join(', ')) + '.' : '') + '</div>';
+  return o + onbForm(u, pf, true);
 }
-function vProfile(u) { return '<h1>My profile</h1><p class="meta">Updating your dates moves your task due dates.</p>' + onbForm(u, PF(u.id), true); }
 function profilePanel(p) {
   const pf = PF(p.id); if (!pf || pf.skipped) return '';
   const lim = sbLimit(pf.service, pf.grade), sep = SEPTYPES.find((x) => x[0] === pf.sepType);
@@ -633,25 +638,25 @@ const onbKey = (uid) => 'wtp-onb-draft-' + uid;
 function onbDraft(uid) { try { return JSON.parse(localStorage.getItem(onbKey(uid)) || 'null'); } catch { return null; } }
 function onbSaveDraft() { const f = $('#onb'); if (!f || !f.dataset.u) return; try { const d = onbRead(f); delete d.at; localStorage.setItem(onbKey(f.dataset.u), JSON.stringify(d)); } catch {} }
 function saveOnboarding(f, u) {
-  const pf = onbRead(f);
-  const miss = pfMissing(pf); if (miss.length) { toast('Please complete: ' + miss.join(', ') + '.'); return; }
+  const pf = onbRead(f), miss = pfMissing(pf), complete = !miss.length;
   const first0 = !pfDone(PF(u.id));
   let pr = PR(u.id);
   const onlyVb = pf.reasons.length && pf.reasons.every((r) => ['benefits', 'health', 'money'].includes(r)) && pathById('vb');
-  if (u.role === 'learner' && (!pr || !pr.path) && pathById('sbgen')) { choosePath(u.id, onlyVb ? 'vb' : 'sbgen', false); pr = PR(u.id); }
+  if (complete && u.role === 'learner' && (!pr || !pr.path) && pathById('sbgen')) { choosePath(u.id, onlyVb ? 'vb' : 'sbgen', false); pr = PR(u.id); }
   if (!pr) pr = { uid: u.id, path: '', at: nowTs(), by: actor(), ms: {} };
-  pr.profile = pf; pr.dates = { ...(pr.dates || {}), sep: pf.sep, start: pf.start || pr.dates?.start || '' };
-  pr.profile = pf;
-  if (pf.tap === 'yes') for (const sid of ['sb-orders', 'tp-init', 'tp-init-ret']) if (pathItems(u.id).some((x) => x.id === sid)) { pr.ms = pr.ms || {}; if (pr.ms[sid]?.state !== 'done') pr.ms[sid] = { ...(pr.ms[sid] || {}), state: 'done', at: nowTs(), by: actor(), note: 'TAP initial counseling done' + (pf.tapDate ? ' ' + pf.tapDate : '') + ' (from onboarding)' }; }
+  pr.profile = pf; pr.dates = { ...(pr.dates || {}), sep: pf.sep || pr.dates?.sep || '', start: pf.start || pr.dates?.start || '' };
+  if (complete && pf.tap === 'yes') for (const sid of ['sb-orders', 'tp-init', 'tp-init-ret']) if (pathItems(u.id).some((x) => x.id === sid)) { pr.ms = pr.ms || {}; if (pr.ms[sid]?.state !== 'done') pr.ms[sid] = { ...(pr.ms[sid] || {}), state: 'done', at: nowTs(), by: actor(), note: 'TAP initial counseling done' + (pf.tapDate ? ' ' + pf.tapDate : '') + ' (from profile)' }; }
   savePath(pr);
+  try { localStorage.removeItem(onbKey(u.id)); } catch {}
+  if (!complete) { toast('Saved. Still needed: ' + miss.join(', ') + '.'); ui.onbRedraw = true; render(); return; }
   if (first0 && u.role === 'learner') {
     const lim = sbLimit(pf.service, pf.grade), cid = onlyVb ? 'vb' : lim > 90 ? 'tr180' : 'tr90', c = Cc(cid);
     if (c && c.status === 'published' && !enrOf(u.id).some((e) => e.cid === cid || (cid !== 'vb' && (e.cid === 'tr180' || e.cid === 'tr90')))) assign(cid, [u.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 90 ? 180 : 90));
-    for (const a of notifyList()) mail('Onboarding', a.email, u.name + ' finished onboarding', u.name + ' (' + pf.service + ', ' + pf.grade + ') finished the onboarding form. Separation date ' + fmtD(pf.sep) + '. SkillBridge limit: ' + limitText(lim) + '.');
-    adminLog(u.name + ' finished the onboarding form');
+    for (const a of notifyList()) mail('Onboarding', a.email, u.name + ' completed their profile', u.name + ' (' + pf.service + ', ' + pf.grade + ') completed their profile. Separation date ' + fmtD(pf.sep) + '. SkillBridge limit: ' + limitText(lim) + '.');
+    adminLog(u.name + ' completed their profile');
   }
-  try { localStorage.removeItem(onbKey(u.id)); } catch {}
-  toast(first0 ? 'Your plan is ready.' : 'Profile saved.'); go('learn'); render();
+  if (first0) { toast('Profile saved. Your plan is ready.'); go('learn'); return; }
+  toast('Profile saved.'); ui.onbRedraw = true; render();
 }
 
 /* ---------- state ---------- */
@@ -964,9 +969,9 @@ function reportPdf(rows) {
 /* ---------- rendering ---------- */
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 4200); }
 function navFor(role) {
-  const L = [['learn', 'My learning'], ['catalog', 'Browse courses'], ['certs', 'Certificates']];
-  if (role === 'manager') return [['learn', 'My learning'], ['catalog', 'Browse courses'], ['team', 'My team'], ['certs', 'Certificates']];
-  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['checks', 'Knowledge checks'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses']];
+  const L = [['learn', 'My learning'], ['catalog', 'Browse courses'], ['certs', 'Certificates'], ['profile', 'My profile']];
+  if (role === 'manager') return [['learn', 'My learning'], ['catalog', 'Browse courses'], ['team', 'My team'], ['certs', 'Certificates'], ['profile', 'My profile']];
+  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['checks', 'Knowledge checks'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses'], ['profile', 'My profile']];
   return L;
 }
 function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor', 'profile', 'onboard'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
@@ -988,7 +993,8 @@ function render() {
   $('#who').innerHTML = mode === 'practice' ? '<label for="persona">Viewing as</label><select id="persona">' + opts(u.id) + '</select>'
     : '<div class="me"><b>' + h(real.name) + '</b>' + ROLE[real.role] + ' · <button class="linkbtn light" data-a="signout">Sign out</button></div>' + (real.role === 'admin' ? '<label for="persona">Preview as</label><select id="persona"><option value="">Myself</option>' + opts(ui.preview) + '</select>' : '');
   if (!ui.view || !allowed(ui.view, u.role)) ui.view = navFor(u.role)[0][0];
-  if ((mode === 'practice' || ui.pathsLoaded) && !pfDone(PF(u.id)) && ui.view !== 'onboard') ui.view = 'onboard';
+  if ((mode === 'practice' || ui.pathsLoaded) && !pfDone(PF(u.id)) && ui.view !== 'profile') ui.view = 'profile';
+  if (ui.view === 'onboard') ui.view = 'profile';
   if ((ui.view === 'onboard' || ui.view === 'profile') && $('#onb') && $('#onb').dataset.u === u.id && !ui.onbRedraw) { onbSaveDraft(); return; }
   ui.onbRedraw = false;
   const top = { course: 'learn', lesson: 'learn', learner: u.role === 'admin' ? 'dash' : 'team', editor: 'courses' }[ui.view] || ui.view;
@@ -1622,6 +1628,7 @@ document.addEventListener('click', async (ev) => {
   const u = me();
   switch (a) {
     case 'go': return go(t.dataset.v);
+    case 'onbCancel': { const u = me(); try { localStorage.removeItem(onbKey(u.id)); } catch {} ui.onbRedraw = true; render(); toast('Changes discarded.'); return; }
     case 'endPreview': ui.preview = ''; ui.view = ''; return render();
     case 'invite': { const x = U(t.dataset.u); if (!x.invite) x.invite = code6(); saveCat(); inviteMail(x); adminLog('Sent invite to ' + x.name); render(); return toast('Invite for ' + x.name + ' is in the Email outbox.'); }
     case 'newCode': { const x = U(t.dataset.u); x.invite = code6(); saveCat(); adminLog('New invite code for ' + x.name); return render(); }
@@ -1801,9 +1808,10 @@ document.addEventListener('submit', (ev) => {
     link(x, 'invite code'); ui.view = ''; render(); toast('Welcome, ' + first(x) + '. Your account is connected.');
   }
 });
-document.addEventListener('input', (ev) => { if (ev.target.closest && ev.target.closest('#onb')) onbSaveDraft(); });
+function onbDirty() { onbSaveDraft(); const b = $('#ob-save'); if (b && !b.classList.contains('on')) { b.classList.add('on'); $('#ob-save-msg').innerHTML = '<b>You have unsaved changes.</b> Save your profile to keep them.'; } }
+document.addEventListener('input', (ev) => { if (ev.target.closest && ev.target.closest('#onb')) onbDirty(); });
 document.addEventListener('change', async (ev) => {
-  if (ev.target.closest && ev.target.closest('#onb')) onbSaveDraft();
+  if (ev.target.closest && ev.target.closest('#onb')) onbDirty();
   const t = ev.target; const d = t.dataset;
   if (t.id === 'persona') { if (mode === 'practice') { ui.me = t.value; try { localStorage.setItem('wtp-me', t.value); } catch (e) {} } else ui.preview = t.value; ui.view = ''; ui.quiz = null; ui.edit = null; ui.jobsRan = false; autoJobs(); render(); return; }
   if (d.f !== undefined) { ui.f[d.f] = t.value; ui.focus = t.id; render(); return; }
