@@ -55,6 +55,7 @@ nav{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:auto}
 nav button{background:transparent;border:0;border-bottom:4px solid transparent;border-radius:0;color:#fff;opacity:.85;flex:none;padding:0 14px}
 nav button[aria-current=page]{opacity:1;border-bottom-color:#b31942}
 main{max-width:1240px;margin:auto;padding:24px 0 64px}
+.miss{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
 .savebar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:20px -4px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}.savebar.on{border:2px solid var(--red);background:var(--redbg);box-shadow:0 -4px 14px rgba(0,0,0,.18)}
 .note{background:var(--soft);border-left:4px solid var(--blue);padding:10px 14px;font-size:14px;color:var(--mute);margin-bottom:20px;border-radius:0 8px 8px 0}
 .note b{color:var(--ink)}
@@ -140,7 +141,7 @@ tr.click{cursor:pointer}
 .pmain{min-height:60vh}
 .ptitle{margin-top:4px}
 .viewer{position:relative;background:#0f1b2d;border-radius:10px;overflow:hidden;min-height:240px;box-shadow:0 0 0 1px var(--line)}
-.viewer canvas{display:block}
+.viewer canvas{display:block;margin:0 auto}.viewer .plinks{position:absolute}.viewer .plinks a{position:absolute;display:block;border-radius:3px}.viewer .plinks a:hover,.viewer .plinks a:focus{background:rgba(255,255,255,.18);outline:2px solid #fff}.viewer .fsbtn{position:absolute;right:8px;bottom:8px;opacity:.85}.viewer:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}.viewer:fullscreen canvas{margin:auto}
 .viewer:has(.vmsg:empty){min-height:0}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;pointer-events:none}
 .vmsg:empty{display:none}
@@ -391,7 +392,7 @@ function buildSeed(today) {
 }
 if (typeof module !== 'undefined') module.exports = { buildSeed };
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -412,7 +413,7 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 
 /* ---------- learning paths (learner picks one after creating an account) ---------- */
 const DEFAULT_PATHS = [
-  { id: 'sbgen', title: 'SkillBridge', desc: 'Use your SkillBridge period to transition from service with a clear plan and a real career that supports your family.', steps: [{"id": "rs-vb", "kind": "course", "title": "Complete the Veteran Benefits course", "phase": "VA benefits checklist", "cids": ["vb"], "lists": ["benefits"]}, {"id": "rs-vso", "kind": "task", "title": "Meet a free accredited VSO to review your benefits and claim", "phase": "VA benefits checklist", "due": {"from": "sep", "days": -120}, "hint": "VB 9.1. Accredited help is free; never pay to file a claim.", "lists": ["benefits"]}, {"id": "rs-school", "kind": "task", "title": "Choose your school or program and check your GI Bill or VR&E eligibility", "phase": "Education checklist", "due": {"from": "sep", "days": -90}, "hint": "VB 4.1 and 4.2. Use the GI Bill Comparison Tool on VA.gov.", "lists": ["education"]}, {"id": "rs-biz", "kind": "task", "title": "Take SBA Boots to Business and write a one-page business idea", "phase": "Business checklist", "due": {"from": "sep", "days": -120}, "hint": "Boots to Business is a TAP two-day track.", "lists": ["business"]}, {"id": "rs-money", "kind": "task", "title": "Meet a financial counselor (free on base) about your pay, TSP and retirement", "phase": "Money checklist", "due": {"from": "sep", "days": -90}, "hint": "Lesson 5.2. Personal financial counselors on your installation are free.", "lists": ["money"]}, {"id": "rs-health", "kind": "task", "title": "Compare your health coverage options for day one after service", "phase": "Health and insurance checklist", "due": {"from": "sep", "days": -75}, "hint": "Lesson 4.2: employer plan, TRICARE retiree or TAMP, CHCBP, VA health care.", "lists": ["health"]}, {"id": "tp-init", "kind": "task", "title": "TAP: individualized initial counseling and start your ITP", "phase": "Transition plan", "due": {"from": "sep", "days": -365}, "hint": "No later than 365 days before separation.", "when": {"sepType": ["separating", "medical", "involuntary", "reserve"]}}, {"id": "tp-init-ret", "kind": "task", "title": "TAP: individualized initial counseling and start your ITP (retirees)", "phase": "Transition plan", "due": {"from": "sep", "days": -730}, "hint": "Retirees start 2 years out.", "when": {"sepType": ["retiring"]}}, {"id": "tp-presep", "kind": "task", "title": "TAP: pre-separation counseling", "phase": "Transition plan", "due": {"from": "sep", "days": -365}, "hint": "Your benefits, entitlements and resources. No later than 365 days out."}, {"id": "tp-tday", "kind": "task", "title": "TAP: Transition Day (Managing Your Transition, MOC Crosswalk, Financial Planning)", "phase": "Transition plan", "due": {"from": "sep", "days": -300}, "hint": "After counseling."}, {"id": "tp-vadol", "kind": "task", "title": "TAP: VA Benefits and Services and DOL Employment Fundamentals", "phase": "Transition plan", "due": {"from": "sep", "days": -270}, "hint": "One day each."}, {"id": "tp-track", "kind": "task", "title": "TAP: complete at least one two-day track", "phase": "Transition plan", "due": {"from": "sep", "days": -180}, "hint": "DOL Employment, DOL Vocational, Education, or SBA Boots to Business."}, {"id": "tp-capstone", "kind": "task", "title": "TAP: Capstone (Career Readiness Standards verified)", "phase": "Transition plan", "due": {"from": "sep", "days": -90}, "hint": "No later than 90 days out; some services require it before SkillBridge.", "verify": true}, {"id": "tp-health", "kind": "task", "title": "Separation health assessment and copies of medical and dental records", "phase": "Transition plan", "due": {"from": "sep", "days": -90}, "hint": "Lesson 1.3 and 4.2."}, {"id": "tp-edu", "kind": "task", "title": "Decide on GI Bill or VR&E (transfer GI Bill to family only while still serving)", "phase": "Transition plan", "due": {"from": "sep", "days": -60}, "hint": "VB 4.1 and 4.2."}, {"id": "tp-records", "kind": "task", "title": "Secure copies of your key papers", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "Orders, evaluations, training records, medical records. Never upload them here."}, {"id": "tp-ides", "kind": "task", "title": "Medical (IDES): work with your PEBLO and a free accredited VSO on your proposed rating", "phase": "Transition plan", "due": {"from": "sep", "days": -180}, "hint": "IDES gives you a proposed VA rating before you leave.", "when": {"sepType": ["medical"]}}, {"id": "tp-tamp", "kind": "task", "title": "Involuntary: check your eligibility for 180 days of transitional TRICARE (TAMP)", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "Start TAP as soon as you know your date.", "when": {"sepType": ["involuntary"]}}, {"id": "tp-reserve", "kind": "task", "title": "Guard or Reserve: check TAMP and TRICARE Reserve Select", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "TAP starts as soon as possible if you have under 365 days.", "when": {"sepType": ["reserve"]}}, {"id": "sbc-1", "kind": "task", "title": "Confirm eligibility, your SkillBridge day limit and your separation date", "phase": "SkillBridge checklist", "due": {"from": "sep", "days": -300}, "hint": "Lesson 1.1. Your installation SkillBridge or TAP office helps. Start 9 to 12 months out.", "lists": ["skillbridge"]}, {"id": "sbc-2", "kind": "task", "title": "Complete the TAP steps your service requires before you apply", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -60}, "hint": "Initial and pre-separation counseling, and Capstone where your service requires it first (Army).", "lists": ["skillbridge"]}, {"id": "sbc-3", "kind": "task", "title": "Take SkillBridge Preparation Training if your service requires it", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -60}, "hint": "Ask your TAP or SkillBridge office.", "lists": ["skillbridge"]}, {"id": "sbc-4", "kind": "task", "title": "Find an approved host organization on skillbridge.osd.mil", "phase": "SkillBridge checklist", "due": {"from": "sep", "days": -210}, "hint": "Start 6 to 9 months out. Use WTP employer sessions. Never pay a fee or sign a non-compete.", "lists": ["skillbridge"]}, {"id": "sbc-5", "kind": "task", "title": "Agree a written training plan with your host", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -45}, "hint": "Hours, location, skills and the hiring conversation, in writing.", "lists": ["skillbridge"]}, {"id": "sbc-6", "kind": "task", "title": "Submit your SkillBridge request", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -30}, "hint": "DD Form 3215 or your service system (Army IPPS-A; Navy MyNavyEducation at least 3 weeks before start).", "lists": ["skillbridge"]}, {"id": "sb-approval", "kind": "task", "title": "Get written commander approval (DD Form 3215 signed or your service system)", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -1}, "hint": "Lesson 3.6. Show your coach the approval; do not upload signed forms.", "verify": true, "lists": ["skillbridge"]}, {"id": "sbc-8", "kind": "task", "title": "Plan out-processing, leave and terminal leave around your dates", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -7}, "hint": "You and your unit. Do not start training before written approval.", "lists": ["skillbridge"]}, {"id": "sb-orders", "kind": "task", "title": "Confirm your orders or approved separation date and finish TAP initial counseling", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.2. TAP counseling is due no later than 365 days before separation (24 months for retirees)."}, {"id": "sb-timeline", "kind": "task", "title": "Set your timeline and leave plan (SkillBridge start and separation dates)", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.3. Enter both dates on your dashboard."}, {"id": "sb-number", "kind": "task", "title": "Set your family number and 12-month budget", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.4."}, {"id": "sb-command", "kind": "task", "title": "Brief your supervisor and first sergeant on your SkillBridge plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 21}, "hint": "Lesson 2.3. Bring orders, leave balance, proposed dates and a turnover plan.", "lists": ["skillbridge"]}, {"id": "sb-roles", "kind": "task", "title": "Pick two target roles", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 28}, "hint": "Lessons 3.1 and 3.2.", "lists": ["career", "skillbridge"]}, {"id": "sb-creds", "kind": "task", "title": "Write your credential plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 35}, "hint": "Lesson 3.3.", "lists": ["career", "skillbridge"]}, {"id": "sb-resume", "kind": "task", "title": "Get your resume approved", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Lesson 3.4.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-session", "kind": "task", "title": "Attend at least one WTP employer session", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Module 3. Sessions are listed on your dashboard. Get your supervisor's OK for sessions during duty hours.", "lists": ["career", "skillbridge"]}, {"id": "ci-a", "kind": "checkin", "title": "Phase A check-in with your WTP representative", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "After Lesson 3.5, before your SkillBridge packet goes to your command."}, {"id": "sb-capstone", "kind": "task", "title": "Complete Capstone (all applicable Career Readiness Standards)", "phase": "Phase A: Before SkillBridge", "due": {"from": "start", "days": -30}, "hint": "Lesson 3.5. Must be done before SkillBridge starts; the Army requires it before the request is approved.", "verify": true}, {"id": "sb-claim", "kind": "task", "title": "VA claim: filed, not filed, or declined", "phase": "Phase A: Before SkillBridge", "due": {"from": "sep", "days": -90}, "hint": "Lesson 2.4. The pre-discharge (BDD) window is 180 to 90 days before separation. Record only the status and date."}, {"id": "sb-log", "kind": "task", "title": "Keep your weekly training log", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 7}, "hint": "Lesson 4.1. Update it every week until your last SkillBridge day.", "lists": ["skillbridge"]}, {"id": "sb-mock", "kind": "task", "title": "Complete a recorded mock interview and get it reviewed", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 21}, "hint": "Lesson 4.3.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-hiring", "kind": "task", "title": "Hold the hiring conversation with your host and start a 20-employer backup list", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "Lesson 4.2.", "lists": ["skillbridge"]}, {"id": "ci-b", "kind": "checkin", "title": "Phase B check-in with your WTP representative", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "About halfway through SkillBridge."}, {"id": "sb-offer", "kind": "task", "title": "Accept a written full-time offer", "phase": "Phase B: During SkillBridge", "due": {"from": "sep", "days": -60}, "hint": "Lesson 4.4.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-health", "kind": "task", "title": "Set your health coverage plan (no gap)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.1."}, {"id": "sb-insurance", "kind": "task", "title": "Update beneficiaries and set your life insurance plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.2. Education only; WTP does not sell or recommend insurers."}, {"id": "sb-pay", "kind": "task", "title": "Set your final pay and TSP plan (retirees: SBP election)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.3."}, {"id": "sb-move", "kind": "task", "title": "Book your final move", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.5."}, {"id": "ci-c", "kind": "checkin", "title": "Phase C check-in with your WTP representative", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -30}, "hint": "About 30 days before separation."}, {"id": "sb-dd214", "kind": "task", "title": "Review your DD214 worksheet", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.4."}, {"id": "sb-plan90", "kind": "task", "title": "Write your 30-60-90 day plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.6.", "lists": ["career", "skillbridge"]}, {"id": "sb-present", "kind": "task", "title": "Record your transition presentation and get it reviewed", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -7}, "hint": "Lesson 5.7.", "verify": true}, {"id": "sb-course", "kind": "course", "title": "Complete your SkillBridge course in the LMS", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -45}, "hint": "Done automatically when the LMS records the course complete.", "cids": ["tr180", "tr90"]}] },
+  { id: 'sbgen', title: 'SkillBridge', desc: 'Use your SkillBridge period to transition from service with a clear plan and a real career that supports your family.', steps: [{"id": "rs-vb", "kind": "course", "title": "Complete the Veteran Benefits course", "phase": "VA benefits checklist", "cids": ["vb"], "lists": ["benefits"]}, {"id": "rs-vso", "kind": "task", "title": "Meet a free accredited VSO to review your benefits", "phase": "VA benefits checklist", "due": {"from": "sep", "days": -120}, "hint": "VB 9.1. Accredited help is free; never pay to file a claim.", "lists": ["benefits"]}, {"id": "rs-school", "kind": "task", "title": "Choose your school or program and check your GI Bill or VR&E eligibility", "phase": "Education checklist", "due": {"from": "sep", "days": -90}, "hint": "VB 4.1 and 4.2. Use the GI Bill Comparison Tool on VA.gov.", "lists": ["education"]}, {"id": "rs-biz", "kind": "task", "title": "Take SBA Boots to Business and write a one-page business idea", "phase": "Business checklist", "due": {"from": "sep", "days": -120}, "hint": "Boots to Business is a TAP two-day track.", "lists": ["business"]}, {"id": "rs-money", "kind": "task", "title": "Meet a financial counselor (free on base) about your pay, TSP and retirement", "phase": "Money checklist", "due": {"from": "sep", "days": -90}, "hint": "Lesson 5.2. Personal financial counselors on your installation are free.", "lists": ["money"]}, {"id": "rs-health", "kind": "task", "title": "Compare your health coverage options for day one after service", "phase": "Health and insurance checklist", "due": {"from": "sep", "days": -75}, "hint": "Lesson 4.2: employer plan, TRICARE retiree or TAMP, CHCBP, VA health care.", "lists": ["health"]}, {"id": "tp-init", "kind": "task", "title": "TAP: individualized initial counseling and start your ITP", "phase": "Transition plan", "due": {"from": "sep", "days": -365}, "hint": "No later than 365 days before separation.", "when": {"sepType": ["separating", "medical", "involuntary", "reserve"]}}, {"id": "tp-init-ret", "kind": "task", "title": "TAP: individualized initial counseling and start your ITP (retirees)", "phase": "Transition plan", "due": {"from": "sep", "days": -730}, "hint": "Retirees start 2 years out.", "when": {"sepType": ["retiring"]}}, {"id": "tp-presep", "kind": "task", "title": "TAP: pre-separation counseling", "phase": "Transition plan", "due": {"from": "sep", "days": -365}, "hint": "Your benefits, entitlements and resources. No later than 365 days out."}, {"id": "tp-tday", "kind": "task", "title": "TAP: Transition Day (Managing Your Transition, MOC Crosswalk, Financial Planning)", "phase": "Transition plan", "due": {"from": "sep", "days": -300}, "hint": "After counseling."}, {"id": "tp-vadol", "kind": "task", "title": "TAP: VA Benefits and Services and DOL Employment Fundamentals", "phase": "Transition plan", "due": {"from": "sep", "days": -270}, "hint": "One day each."}, {"id": "tp-track", "kind": "task", "title": "TAP: complete at least one two-day track", "phase": "Transition plan", "due": {"from": "sep", "days": -180}, "hint": "DOL Employment, DOL Vocational, Education, or SBA Boots to Business."}, {"id": "sb-capstone", "kind": "task", "title": "TAP: Capstone (Career Readiness Standards verified)", "phase": "Transition plan", "due": {"from": "start", "days": -30, "or": {"from": "sep", "days": -90}}, "hint": "Finish Capstone before your SkillBridge starts (the Army and others require it), and no later than 90 days before separation. Your commander or designee verifies it.", "verify": true}, {"id": "tp-health", "kind": "task", "title": "Separation health assessment and copies of medical and dental records", "phase": "Transition plan", "due": {"from": "sep", "days": -90}, "hint": "Lesson 1.3 and 4.2."}, {"id": "tp-edu", "kind": "task", "title": "Decide on GI Bill or VR&E (transfer GI Bill to family only while still serving)", "phase": "Transition plan", "due": {"from": "sep", "days": -60}, "hint": "VB 4.1 and 4.2."}, {"id": "tp-records", "kind": "task", "title": "Secure copies of your key papers", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "Orders, evaluations, training records, medical records. Never upload them here."}, {"id": "tp-ides", "kind": "task", "title": "Medical (IDES): work with your PEBLO and a free accredited VSO on your proposed rating", "phase": "Transition plan", "due": {"from": "sep", "days": -180}, "hint": "IDES gives you a proposed VA rating before you leave.", "when": {"sepType": ["medical"]}}, {"id": "tp-tamp", "kind": "task", "title": "Involuntary: check your eligibility for 180 days of transitional TRICARE (TAMP)", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "Start TAP as soon as you know your date.", "when": {"sepType": ["involuntary"]}}, {"id": "tp-reserve", "kind": "task", "title": "Guard or Reserve: check TAMP and TRICARE Reserve Select", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "TAP starts as soon as possible if you have under 365 days.", "when": {"sepType": ["reserve"]}}, {"id": "sbc-1", "kind": "task", "title": "Confirm eligibility, your SkillBridge day limit and your separation date", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -150, "or": {"from": "sep", "days": -300}}, "hint": "Lesson 1.1. Your installation SkillBridge or TAP office helps. Start 9 to 12 months out.", "lists": ["skillbridge"]}, {"id": "sbc-3", "kind": "task", "title": "Take SkillBridge Preparation Training if your service requires it", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -60}, "hint": "Ask your TAP or SkillBridge office.", "lists": ["skillbridge"]}, {"id": "sbc-4", "kind": "task", "title": "Find an approved host organization on skillbridge.mil", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -90}, "hint": "Start 6 to 9 months out. Use WTP employer sessions. Never pay a fee or sign a non-compete.", "lists": ["skillbridge"]}, {"id": "sbc-5", "kind": "task", "title": "Agree a written training plan with your host", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -45}, "hint": "Hours, location, skills and the hiring conversation, in writing.", "lists": ["skillbridge"]}, {"id": "sbc-6", "kind": "task", "title": "Submit your SkillBridge request", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -30}, "hint": "DD Form 3215 or your service system (Army IPPS-A; Navy MyNavyEducation at least 3 weeks before start).", "lists": ["skillbridge"]}, {"id": "sb-approval", "kind": "task", "title": "Get written commander approval (DD Form 3215 signed or your service system)", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -14}, "hint": "Lesson 3.6. Show your coach the approval; do not upload signed forms.", "verify": true, "lists": ["skillbridge"]}, {"id": "sbc-8", "kind": "task", "title": "Plan out-processing, leave and terminal leave around your dates", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -7}, "hint": "You and your unit. Do not start training before written approval.", "lists": ["skillbridge"]}, {"id": "sb-orders", "kind": "task", "title": "Confirm your orders or approved separation date", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Use the date on your orders or the date your command approved."}, {"id": "sb-timeline", "kind": "task", "title": "Set your timeline and leave plan (SkillBridge start and separation dates)", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.3. Enter both dates on your dashboard."}, {"id": "sb-number", "kind": "task", "title": "Set your family number and 12-month budget", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.4."}, {"id": "sb-command", "kind": "task", "title": "Brief your supervisor and first sergeant on your SkillBridge plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 21}, "hint": "Lesson 2.3. Bring orders, leave balance, proposed dates and a turnover plan.", "lists": ["skillbridge"]}, {"id": "sb-roles", "kind": "task", "title": "Pick two target roles", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 28}, "hint": "Lessons 3.1 and 3.2.", "lists": ["career", "skillbridge"]}, {"id": "sb-creds", "kind": "task", "title": "Write your credential plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 35}, "hint": "Lesson 3.3.", "lists": ["career", "skillbridge"]}, {"id": "sb-resume", "kind": "task", "title": "Get your resume approved", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Lesson 3.4.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-session", "kind": "task", "title": "Attend at least one WTP employer session", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Module 3. Sessions are listed on your dashboard. Get your supervisor's OK for sessions during duty hours.", "lists": ["career", "skillbridge"]}, {"id": "ci-a", "kind": "checkin", "title": "Phase A check-in with your WTP representative", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "After Lesson 3.5, before your SkillBridge packet goes to your command."}, {"id": "sb-claim", "kind": "task", "title": "VA claim: filed, not filed, or declined", "phase": "Phase A: Before SkillBridge", "due": {"from": "sep", "days": -90}, "hint": "Lesson 2.4. The pre-discharge (BDD) window is 180 to 90 days before separation. Record only the status and date."}, {"id": "sb-log", "kind": "task", "title": "Keep your weekly training log", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 7}, "hint": "Lesson 4.1. Update it every week until your last SkillBridge day.", "lists": ["skillbridge"]}, {"id": "sb-mock", "kind": "task", "title": "Complete a recorded mock interview and get it reviewed", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 21}, "hint": "Lesson 4.3.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-hiring", "kind": "task", "title": "Hold the hiring conversation with your host and start a 20-employer backup list", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "Lesson 4.2.", "lists": ["skillbridge"]}, {"id": "ci-b", "kind": "checkin", "title": "Phase B check-in with your WTP representative", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "About halfway through SkillBridge."}, {"id": "sb-offer", "kind": "task", "title": "Accept a written full-time offer", "phase": "Phase B: During SkillBridge", "due": {"from": "sep", "days": -60}, "hint": "Lesson 4.4.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-health", "kind": "task", "title": "Set your health coverage plan (no gap)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.1."}, {"id": "sb-insurance", "kind": "task", "title": "Update beneficiaries and set your life insurance plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.2. Education only; WTP does not sell or recommend insurers."}, {"id": "sb-pay", "kind": "task", "title": "Set your final pay and TSP plan (retirees: SBP election)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.3."}, {"id": "sb-move", "kind": "task", "title": "Book your final move", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.5."}, {"id": "ci-c", "kind": "checkin", "title": "Phase C check-in with your WTP representative", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -30}, "hint": "About 30 days before separation."}, {"id": "sb-dd214", "kind": "task", "title": "Review your DD214 worksheet", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.4."}, {"id": "sb-plan90", "kind": "task", "title": "Write your 30-60-90 day plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.6.", "lists": ["career", "skillbridge"]}, {"id": "sb-present", "kind": "task", "title": "Record your transition presentation and get it reviewed", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -7}, "hint": "Lesson 5.7.", "verify": true}, {"id": "sb-course", "kind": "course", "title": "Complete your SkillBridge course in the LMS", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -45}, "hint": "Done automatically when the LMS records the course complete.", "cids": ["tr180", "tr90"]}] },
   { id: 'vb', title: 'Veterans Benefits', desc: 'Learn the benefits you have earned and build a plan with a consultant.', steps: [
     { id: 'course', kind: 'course', title: 'Complete the Veteran Benefits course', cids: ['vb'] },
     { id: 'apply', kind: 'task', title: 'Apply what you learned: write your benefits action plan', hint: 'Paste or summarize your action plan.' },
@@ -433,9 +434,17 @@ function pathItems(uid) {
   const act = activeLists(uid); const inList = (st) => !st.lists || !st.lists.length || st.lists.some((l) => act.includes(l));
   return p.steps.filter((st) => ok(st) && inList(st)).concat(ss);
 }
+const hintText = (t) => String(t || '').replace(/^\s*(?:Lessons?|VB|SB)\s*\d+\.\d+(?:\s*(?:,|and|-|to)\s*\d+\.\d+)*\.?\s*/i, '');
 function dueOf(uid, st) {
   if (st.kind === 'session') return isoDate(st.ses.at);
+  if (st.kind === 'course') { const e = enrOf(uid).find((x) => (st.cids || []).includes(x.cid)); if (e && e.due) return e.due; }
   if (!st.due || !(+st.due.days || st.due.days === 0)) return '';
+  const one = dueOne(uid, st.due), alt = st.due.or ? dueOne(uid, st.due.or) : '';
+  return one && alt ? (one < alt ? one : alt) : one || alt;
+}
+function dueOne(uid, du) {
+  if (!du || !(+du.days || du.days === 0)) return '';
+  const st = { due: du };
   const pr = PR(uid), dt = pr?.dates || {};
   const mid = dt.start && dt.sep ? addDays(dt.start, Math.round((new Date(dt.sep) - new Date(dt.start)) / 864e5 / 2)) : '';
   const base = st.due.from === 'sep' ? dt.sep : st.due.from === 'mid' ? mid : st.due.from === 'chosen' ? isoDate(pr?.at) : dt.start;
@@ -446,7 +455,8 @@ function stepState(uid, st) {
   if (st.kind === 'course' && stepCourses(st).length) {
     const es = enrOf(uid).filter((e) => (st.cids || []).includes(e.cid));
     if (es.some((e) => e.completedAt)) return 'done';
-    return es.length ? 'active' : '';
+    if (es.some((e) => Object.keys(e.lp || {}).length || (e.attempts || []).length)) return 'active';
+    const d = dueOf(uid, st); return d && d < today() ? 'late' : '';
   }
   if (ms?.state === 'done') return 'done';
   const d = dueOf(uid, st); if (d && d < today()) return 'late';
@@ -460,7 +470,7 @@ function pathProgress(uid) {
   const cur = states.findIndex((s) => s !== 'done');
   return { p, items, states, done: states.filter((s) => s === 'done').length, cur, late: states.filter((s) => s === 'late').length, missed: items.filter((st, i) => st.kind === 'checkin' && states[i] === 'late').length };
 }
-function phaseGroups(items) { const g = []; items.forEach((st, i) => { const k = st.phase || ''; let last = g[g.length - 1]; if (!last || last.k !== k) g.push((last = { k, rows: [] })); last.rows.push(i); }); return g; }
+function phaseGroups(items, uid) { const g = []; items.forEach((st, i) => { const k = st.phase || ''; let last = g.find((x) => x.k === k); if (!last) g.push((last = { k, rows: [] })); last.rows.push(i); }); if (uid) for (const x of g) x.rows.sort((a, b) => String(dueOf(uid, items[a]) || '9999').localeCompare(String(dueOf(uid, items[b]) || '9999')) || a - b); return g; }
 function vPathChooser(u) {
   return '<h1>Welcome, ' + h(first(u)) + '. Choose your path</h1><p class="meta">Pick the route that fits your goal. Your courses and tasks follow from it, and your admin can change it later.</p><div class="grid" style="margin-top:16px">' + pathsDef().map((p) =>
     '<article class="panel"><h3 style="margin-top:0">' + h(p.title) + '</h3><p>' + h(p.desc || '') + '</p><ol class="meta" style="padding-left:1.2em">' + p.steps.slice(0, 8).map((s) => '<li>' + h(s.title) + '</li>').join('') + (p.steps.length > 8 ? '<li>and ' + (p.steps.length - 8) + ' more</li>' : '') + '</ol><button data-a="pickPath" data-p="' + h(p.id) + '">Choose this path<span class="sr"> ' + h(p.title) + '</span></button></article>').join('') + '</div>';
@@ -474,7 +484,7 @@ function pathTracker(u) {
   o += clPicker(u.id, false);
   o += '<p class="meta" style="margin:6px 0 0">Tick a task when you have done it, and untick it if you need to. Courses tick themselves when you finish them in the course player.</p>';
   if (needDates) o += '<div class="fields" style="margin-top:10px"><div class="field"><label for="pd-start">SkillBridge start date</label><input type="date" id="pd-start" data-pd="start" value="' + h(dt.start || '') + '"></div><div class="field"><label for="pd-sep">Separation date</label><input type="date" id="pd-sep" data-pd="sep" value="' + h(dt.sep || '') + '"></div></div>' + (!dt.start && !dt.sep ? '<p class="meta" style="margin:0">Add your dates so your task due dates can be worked out.</p>' : '');
-  for (const grp of phaseGroups(g.items)) {
+  for (const grp of phaseGroups(g.items, u.id)) {
     if (grp.k) o += '<h3 style="margin:18px 0 4px">' + h(grp.k) + '</h3>';
     o += '<ul class="tasks">';
     for (const i of grp.rows) {
@@ -484,7 +494,7 @@ function pathTracker(u) {
       if (auto || ci) o += '<span class="tbox auto" aria-hidden="true">' + (s === 'done' ? '✓' : '') + '</span>';
       else o += '<input type="checkbox" class="tbox" id="tk-' + h(st.id) + '" data-tk="' + h(st.id) + '"' + (s === 'done' ? ' checked' : '') + (ms.verified ? ' disabled title="Verified by your coach"' : '') + '>';
       o += '<div class="tbody"><label' + (auto || ci ? '' : ' for="tk-' + h(st.id) + '"') + '><b>' + h(st.title) + '</b></label> ' + stepChip(s) + (ms.verified ? ' <span class="chip st-Completed">Verified by coach</span>' : st.verify && s === 'done' ? ' <span class="chip st-Inprogress">Coach will verify</span>' : '');
-      const meta = [due ? (st.kind === 'session' ? '' : (ci ? 'Meet by ' : 'Due ') + fmtD(due)) : '', st.hint || '', ms.state === 'done' && ms.at ? (ci ? 'Completed ' : 'Ticked ') + fmtT(ms.at) : ''].filter(Boolean);
+      const meta = [due ? (st.kind === 'session' ? '' : (ci ? 'Meet by ' : 'Due ') + fmtD(due)) : '', hintText(st.hint), ms.state === 'done' && ms.at ? (ci ? 'Completed ' : 'Ticked ') + fmtT(ms.at) : ''].filter(Boolean);
       if (meta.length) o += '<div class="meta">' + meta.map(h).join(' · ') + '</div>';
       if (st.kind === 'session' && st.ses.where) { const w = safeUrl(st.ses.where); if (w) o += '<div><a href="' + h(w) + '" target="_blank" rel="noopener">Join link</a></div>'; }
       if (auto && s !== 'done') {
@@ -493,7 +503,7 @@ function pathTracker(u) {
         else if (stepCourses(st).length) o += '<div class="row" style="margin-top:6px">' + stepCourses(st).map((c) => '<button class="sm" data-a="pathCourse" data-c="' + h(c.id) + '">Start ' + h(c.title) + '</button>').join('') + '</div>';
         else o += '<div class="meta">Your admin will open this course for you.</div>';
       }
-      if (ci) o += s === 'done' ? (ms.repNote ? '<div class="meta">Your representative noted: ' + h(ms.repNote) + '</div>' : '') : '<div class="row" style="margin-top:6px"><label class="meta" for="bk-' + h(st.id) + '">Booked for</label><input type="date" id="bk-' + h(st.id) + '" data-bk="' + h(st.id) + '" value="' + h(ms.bookedFor || '') + '" style="width:auto"><span class="meta">Your WTP representative marks it complete after you meet.</span></div>';
+      if (ci) o += s === 'done' ? (ms.repNote ? '<div class="meta">Your representative noted: ' + h(ms.repNote) + '</div>' : '') : '<div class="row" style="margin-top:6px"><label class="meta" for="bk-' + h(st.id) + '">Meeting date (once booked)</label><input type="date" id="bk-' + h(st.id) + '" data-bk="' + h(st.id) + '" value="' + h(ms.bookedFor || '') + '" style="width:auto"><span class="meta">Your WTP representative marks it complete after you meet.</span></div>';
       if (!auto && !ci && s === 'done' && !ms.verified) o += '<div class="field" style="margin:6px 0 0"><label for="tn-' + h(st.id) + '" class="sr">Note for your coach</label><input id="tn-' + h(st.id) + '" data-tn="' + h(st.id) + '" maxlength="500" placeholder="Optional note for your coach" value="' + h(ms.note || '') + '"></div>';
       o += '</div></li>';
     }
@@ -507,7 +517,7 @@ function clPicker(uid, admin) {
   const reasons = (pr.profile || {}).reasons || [], added = pr.lists || [];
   const keys = Object.keys(CHECKLISTS).filter((k) => used.has(k));
   if (!keys.length) return '';
-  return '<div class="panel soft" style="margin:12px 0"><b>Checklists</b> <span class="meta">' + (admin ? 'Add or remove checklists for this member.' : 'Add a checklist to put its tasks on your list. Checklists from your onboarding answers are already on.') + '</span><div class="row" style="flex-wrap:wrap;margin-top:8px">' + keys.map((k) => reasons.includes(k) ? '<span class="chip st-Completed">' + h(CHECKLISTS[k]) + '</span>' : added.includes(k) ? '<button class="sm" data-a="clDel" data-l="' + k + '" data-u="' + h(uid) + '" title="Remove this checklist">✓ ' + h(CHECKLISTS[k]) + ' · Remove</button>' : '<button class="sm plain" data-a="clAdd" data-l="' + k + '" data-u="' + h(uid) + '">+ ' + h(CHECKLISTS[k]) + '</button>').join('') + '</div></div>';
+  return '<div class="panel soft" style="margin:12px 0"><b>Checklists</b> <span class="meta">' + (admin ? 'Add or remove checklists for this member.' : 'Add a checklist to put its tasks on your list. Checklists from your onboarding answers are already on.') + '</span><div class="row" style="flex-wrap:wrap;margin-top:8px">' + keys.map((k) => reasons.includes(k) ? '<span class="chip st-Completed" title="On because of your profile answers. Change them in My profile.">✓ ' + h(CHECKLISTS[k]) + ' <small>(from your profile)</small></span>' : added.includes(k) ? '<button class="sm" data-a="clDel" data-l="' + k + '" data-u="' + h(uid) + '" title="Remove this checklist">✓ ' + h(CHECKLISTS[k]) + ' · Remove</button>' : '<button class="sm plain" data-a="clAdd" data-l="' + k + '" data-u="' + h(uid) + '">+ ' + h(CHECKLISTS[k]) + '</button>').join('') + '</div></div>';
 }
 function pathAdminPanel(p) {
   const pr = PR(p.id), g = pathProgress(p.id);
@@ -587,10 +597,32 @@ function sbLimit(svc, gr) {
 }
 const limitText = (d) => d === null ? '' : d === 0 ? 'Exception to policy only' : 'Up to ' + d + ' days';
 const PF = (uid) => PR(uid)?.profile || null;
+const PF_REQ = [['email', 'preferred email'], ['phone', 'phone'], ['service', 'service'], ['grade', 'pay grade'], ['sepType', 'separation type'], ['sep', 'separation date'], ['leave', 'terminal leave days'], ['base', 'installation'], ['state', 'state'], ['deps', 'dependents'], ['edu', 'education'], ['tap', 'TAP counseling'], ['claim', 'VA claim status'], ['heard', 'how you heard about us']];
+function onbMarkMissing() {
+  const f = $('#onb'); if (!f) return; const pf = onbRead(f); let first = null;
+  const flag = (el, bad) => { if (!el) return; el.classList.toggle('miss', bad); if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); if (bad && !first) first = el; };
+  for (const [k] of PF_REQ) flag(f.querySelector('[name="' + k + '"]'), pf[k] === undefined || String(pf[k]).trim() === '');
+  flag(f.querySelector('[name="start"]'), !pf.start && !pf.startUnsure);
+  flag(f.querySelector('[name="depCount"]'), pf.deps === 'yes' && !String(pf.depCount || '').trim());
+  flag(f.querySelector('[name="tapDate"]'), pf.tap === 'yes' && !pf.tapDate);
+  flag(f.querySelector('fieldset:has([name=reasons])'), !(pf.reasons || []).length);
+  flag(f.querySelector('fieldset:has([name=careers])'), !(pf.careers || []).length && !String(pf.careerOther || '').trim());
+  if (first) first.scrollIntoView({ block: 'center' });
+}
+function limWarn(pf) {
+  const lim = sbLimit(pf.service, pf.grade); if (lim === null || !pf.start || !pf.sep || pf.startUnsure) return '';
+  const days = Math.round((new Date(pf.sep) - new Date(pf.start)) / 864e5) - (+pf.leave || 0);
+  return days > lim ? 'Your dates give ' + days + ' days of SkillBridge (start to separation, minus ' + (+pf.leave || 0) + ' days of terminal leave), more than your limit of ' + lim + ' days. Move your start date to ' + fmtD(addDays(pf.sep, -(lim + (+pf.leave || 0)))) + ' or later, or confirm an exception with your command.' : '';
+}
+function onbLimUpdate() {
+  const f = $('#onb'); if (!f || !$('#ob-lim')) return; const pf = onbRead(f), lim = sbLimit(pf.service, pf.grade), w = limWarn(pf);
+  $('#ob-lim').innerHTML = (lim !== null ? '<b>Your SkillBridge limit: ' + h(limitText(lim)) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (w ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(w) + '</div>' : '');
+}
 function pfMissing(pf) {
   if (!pf) return ['everything'];
   const m = [];
-  for (const [k, t] of [['email', 'preferred email'], ['phone', 'phone'], ['service', 'service'], ['grade', 'pay grade'], ['sepType', 'separation type'],  ['sep', 'separation date'], ['leave', 'terminal leave days'], ['base', 'installation'], ['state', 'state'], ['deps', 'dependents'], ['edu', 'education'], ['tap', 'TAP counseling'], ['claim', 'VA claim status'], ['heard', 'how you heard about us']]) if (pf[k] === undefined || String(pf[k]).trim() === '') m.push(t);
+  for (const [k, t] of PF_REQ) if (pf[k] === undefined || String(pf[k]).trim() === '') m.push(t);
+  if (false) for (const [k, t] of [['email', 'preferred email'], ['phone', 'phone'], ['service', 'service'], ['grade', 'pay grade'], ['sepType', 'separation type'],  ['sep', 'separation date'], ['leave', 'terminal leave days'], ['base', 'installation'], ['state', 'state'], ['deps', 'dependents'], ['edu', 'education'], ['tap', 'TAP counseling'], ['claim', 'VA claim status'], ['heard', 'how you heard about us']]) if (pf[k] === undefined || String(pf[k]).trim() === '') m.push(t);
   if (!pf.start && !pf.startUnsure) m.push('SkillBridge start date (or tick "Not sure yet")');
   if (pf.deps === 'yes' && !String(pf.depCount || '').trim()) m.push('number of dependents');
   if (pf.tap === 'yes' && !pf.tapDate) m.push('TAP counseling date');
@@ -608,13 +640,14 @@ function onbForm(u, pf, editing) {
   o += '<h2 style="margin-top:0">About you</h2><p class="meta">We never ask for your Social Security number, DoD ID or date of birth. Don’t enter them anywhere on this site.</p><div class="fields">' + inp('name', 'Name', 'text', u.name, ' disabled') + inp('email', 'Preferred email', 'email', pf.email || u.email, ' maxlength="120"') + inp('phone', 'Phone', 'tel', pf.phone, ' maxlength="30"') + '</div>';
   o += '<h2>Why are you enrolling?</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Choose everything that applies. Your answers decide which tasks appear on your dashboard.</legend><div style="display:grid;gap:6px">' + REASONS.map(([v, t]) => '<label class="check"><input type="checkbox" name="reasons" value="' + v + '"' + ((pf.reasons || []).includes(v) ? ' checked' : '') + '> ' + h(t) + '</label>').join('') + '</div></fieldset>';
   o += '<h2>Your service</h2><div class="fields">' + sel('service', 'Service', SERVICES, pf.service, true) + sel('grade', 'Pay grade', GRADES, pf.grade, true) + sel('sepType', 'Separation type', SEPTYPES, pf.sepType, true) + '</div>';
-  o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + '</div>';
+  const lw = limWarn(pf);
+  o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (lw ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(lw) + '</div>' : '') + '</div>';
   o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep) + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
   o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20" data-optional') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
   o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest (if not listed)', 'text', pf.careerOther, ' maxlength="120" data-optional') + '</div>';
   o += '<h2>Transition status</h2><div class="fields">' + sel('tap', 'TAP initial counseling done?', [['yes', 'Yes'], ['no', 'Not yet']], pf.tap) + inp('tapDate', 'TAP counseling date (if done)', 'date', pf.tapDate, ' data-optional') + sel('claim', 'VA disability claim', [['filed', 'Filed'], ['not', 'Not filed yet'], ['declined', 'Decided not to file']], pf.claim) + inp('heard', 'How did you hear about We The People?', 'text', pf.heard, ' maxlength="120"') + '</div>';
   const dirty = !!onbDraft(u.id);
-  o += '<div id="ob-save" class="savebar' + (dirty ? ' on' : '') + '" role="status"><span id="ob-save-msg">' + (dirty ? '<b>You have unsaved changes.</b> Save your profile to keep them.' : 'All changes saved.') + '</span><span class="row"><button type="submit">Save profile</button>' + (dirty && pfDone(PF(u.id)) ? '<button type="button" class="plain" data-a="onbCancel">Discard changes</button>' : '') + '</span></div></form>';
+  o += '<div id="ob-save" class="savebar' + (dirty ? ' on' : '') + '" role="status"><span id="ob-save-msg">' + (dirty ? '<b>You have unsaved changes.</b> Save your profile to keep them.' : PF(u.id) ? 'All changes saved.' : 'Fill in your profile, then save. You can save partway and come back.') + '</span><span class="row"><button type="submit">Save profile</button>' + (dirty && pfDone(PF(u.id)) ? '<button type="button" class="plain" data-a="onbCancel">Discard changes</button>' : '') + '</span></div></form>';
   return o;
 }
 function vOnboard(u) { return vProfile(u); }
@@ -648,7 +681,8 @@ function saveOnboarding(f, u) {
   if (complete && pf.tap === 'yes') for (const sid of ['sb-orders', 'tp-init', 'tp-init-ret']) if (pathItems(u.id).some((x) => x.id === sid)) { pr.ms = pr.ms || {}; if (pr.ms[sid]?.state !== 'done') pr.ms[sid] = { ...(pr.ms[sid] || {}), state: 'done', at: nowTs(), by: actor(), note: 'TAP initial counseling done' + (pf.tapDate ? ' ' + pf.tapDate : '') + ' (from profile)' }; }
   savePath(pr);
   try { localStorage.removeItem(onbKey(u.id)); } catch {}
-  if (!complete) { toast('Saved. Still needed: ' + miss.join(', ') + '.'); ui.onbRedraw = true; render(); return; }
+  if (!complete) { toast('Saved. Still needed: ' + miss.join(', ') + '.'); ui.onbRedraw = true; render(); onbMarkMissing(); return; }
+  if (limWarn(pf)) toast('Saved. Check your dates: they go past your SkillBridge day limit.');
   if (first0 && u.role === 'learner') {
     const lim = sbLimit(pf.service, pf.grade), cid = onlyVb ? 'vb' : lim > 90 ? 'tr180' : 'tr90', c = Cc(cid);
     if (c && c.status === 'published' && !enrOf(u.id).some((e) => e.cid === cid || (cid !== 'vb' && (e.cid === 'tr180' || e.cid === 'tr90')))) assign(cid, [u.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 90 ? 180 : 90));
@@ -885,6 +919,7 @@ function autoJobs() {
 
 /* ---------- document text extraction (loaded only when needed) ---------- */
 const JSD = 'https://cdn.jsdelivr.net/npm/';
+const JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const loadScript = (src) => new Promise((res, rej) => { if (document.querySelector('script[src="' + src + '"]')) return res(); const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
 async function extractText(file) {
   const n = file.name.toLowerCase();
@@ -993,7 +1028,7 @@ function render() {
   $('#who').innerHTML = mode === 'practice' ? '<label for="persona">Viewing as</label><select id="persona">' + opts(u.id) + '</select>'
     : '<div class="me"><b>' + h(real.name) + '</b>' + ROLE[real.role] + ' · <button class="linkbtn light" data-a="signout">Sign out</button></div>' + (real.role === 'admin' ? '<label for="persona">Preview as</label><select id="persona"><option value="">Myself</option>' + opts(ui.preview) + '</select>' : '');
   if (!ui.view || !allowed(ui.view, u.role)) ui.view = navFor(u.role)[0][0];
-  if ((mode === 'practice' || ui.pathsLoaded) && !pfDone(PF(u.id)) && ui.view !== 'profile') ui.view = 'profile';
+  if ((mode === 'practice' || ui.pathsLoaded) && !pfDone(PF(u.id)) && ui.view !== 'profile') { if (ui.view !== 'onboard' && ui.gateTold) toast('Finish your profile first. The rest of the site opens once it is complete.'); ui.gateTold = true; ui.view = 'profile'; }
   if (ui.view === 'onboard') ui.view = 'profile';
   if ((ui.view === 'onboard' || ui.view === 'profile') && $('#onb') && $('#onb').dataset.u === u.id && !ui.onbRedraw) { onbSaveDraft(); return; }
   ui.onbRedraw = false;
@@ -1010,6 +1045,8 @@ function render() {
   deferred = false;
   if (player) mountLesson();
   if (ui.focus) { const f = document.getElementById(ui.focus); if (f) f.focus(); ui.focus = ''; }
+  syncRoute();
+  if (!window.jspdf && !ui.jspdfAsk) { ui.jspdfAsk = true; setTimeout(() => loadScript(JSPDF_URL).then(() => { if (['certs', 'learner'].includes(ui.view)) render(); }).catch(() => {}), ['certs', 'lesson'].includes(ui.view) ? 0 : 3000); }
 }
 const isText = (el) => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'radio', 'date', 'file'].includes(el.type)));
 function softRender() { if (ui.view === 'lesson' || (mode !== 'practice' && !signed())) { deferred = true; return; } const a = document.activeElement; if (a && $('#main').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { deferred = true; return; } render(); }
@@ -1019,13 +1056,14 @@ const sampleChip = (c) => c.sample ? ' <span class="chip">Sample content</span>'
 
 const selfOk = () => (S.cat?.settings?.selfEnroll || 'yes') !== 'no';
 function vCatalog(u) {
-  const pub = S.cat.courses.filter((c) => c.status === 'published' && !live(c).every((m) => !m.lessons.length));
+  const mineSb = u.role === 'learner' && enrs().find((x) => x.uid === u.id && (x.cid === 'tr180' || x.cid === 'tr90'));
+  const pub = S.cat.courses.filter((c) => c.status === 'published' && !live(c).every((m) => !m.lessons.length) && !(mineSb && (c.id === 'tr180' || c.id === 'tr90') && c.id !== mineSb.cid));
   const groups = {}; for (const c of pub) (groups[c.track || 'Courses'] = groups[c.track || 'Courses'] || []).push(c);
   let o = '<h1>Browse courses</h1><p class="meta">' + (selfOk() ? 'Start any course below. Courses your admin assigned also appear under My learning.' : 'These are the published courses. Ask your onboarding admin to assign the ones you need.') + '</p>';
   for (const [g, list] of Object.entries(groups)) {
     o += (Object.keys(groups).length > 1 ? '<h2>' + h(g) + '</h2>' : '') + '<div class="grid" style="margin-top:12px">' + list.map((c) => {
       const e = enrs().find((x) => x.uid === u.id && x.cid === c.id), nL = allLessons(c).length, nQ = allLessons(c).filter((l) => l.type === 'quiz').length;
-      const btn = e ? '<button class="sm' + (e.completedAt ? ' ghost' : '') + '" data-a="openC" data-e="' + h(e.id) + '">' + (e.completedAt ? 'Review' : Object.keys(e.lp).length ? 'Continue' : 'Open') + '<span class="sr"> ' + h(c.title) + '</span></button>' : selfOk() ? '<button class="sm" data-a="enroll" data-c="' + h(c.id) + '">Start course<span class="sr"> ' + h(c.title) + '</span></button>' : '';
+      const btn = e ? '<button class="sm' + (e.completedAt ? ' ghost' : '') + '" data-a="openC" data-e="' + h(e.id) + '">' + (e.completedAt ? 'Review' : Object.keys(e.lp).length ? 'Continue' : 'Start course') + '<span class="sr"> ' + h(c.title) + '</span></button>' : selfOk() ? '<button class="sm" data-a="enroll" data-c="' + h(c.id) + '">Start course<span class="sr"> ' + h(c.title) + '</span></button>' : '';
       return '<article class="panel"><div class="spread"><h3 style="margin:0">' + h(c.title) + '</h3>' + (e ? chip(status(e)) : '') + '</div><p style="margin:.5em 0">' + h(c.desc || '') + '</p><div class="spread"><span class="meta">' + live(c).length + ' modules · ' + nL + ' lessons' + (nQ ? ' · ' + nQ + ' quizzes' : '') + ' · about ' + c.mins + ' min' + (c.hours ? ' · ' + c.hours + ' program hours' : '') + '</span>' + btn + '</div></article>';
     }).join('') + '</div>';
   }
@@ -1036,10 +1074,10 @@ function vLearn(u) {
   if (u.role === 'learner' && !PR(u.id)?.path && pathsDef().length) return vPathChooser(u);
   const list = enrOf(u.id).filter((e) => Cc(e.cid).status !== 'archived').sort((a, b) => (!!a.completedAt - !!b.completedAt) || String(a.due).localeCompare(String(b.due)));
   const open = list.filter((e) => !e.completedAt);
-  const cont = open.find((e) => Object.keys(e.lp).length) || open[0];
+  const cont = open.find((e) => Object.keys(e.lp).length) || open[0], started = cont && (Object.keys(cont.lp).length || cont.attempts.length);
   const s = stats(list);
   let o = '<div class="spread"><div><h1>Welcome, ' + h(first(u)) + '</h1><p class="meta">' + s.by.Completed + ' of ' + s.n + ' courses complete' + (s.by.Overdue ? ' · <span class="bad">' + s.by.Overdue + ' overdue</span>' : '') + '</p></div>';
-  if (cont) { const l = nextLesson(cont); o += '<button data-a="openL" data-e="' + h(cont.id) + '" data-l="' + h(l.id) + '">Continue where you left off: ' + h(Cc(cont.cid).title) + '</button>'; }
+  if (cont) { const l = nextLesson(cont); o += '<button data-a="openL" data-e="' + h(cont.id) + '" data-l="' + h(l.id) + '">' + (started ? 'Continue where you left off: ' : 'Start ') + h(Cc(cont.cid).title) + '</button>'; }
   o += '</div>' + (u.role === 'learner' ? pathTracker(u) : '');
   if (!list.length) return o + '<div class="empty">No courses assigned yet. ' + (selfOk() ? '<button class="sm" data-a="go" data-v="catalog">Browse courses</button>' : 'Your onboarding admin will assign them.') + '</div>';
   o += '<div class="grid" style="margin-top:16px">' + list.map((e) => {
@@ -1063,9 +1101,10 @@ function certBox(e) {
   return '<div class="panel soft" style="margin:16px 0"><div class="spread"><div><h3>Course complete</h3><p class="meta" style="margin:0">Completed ' + fmtT(e.completedAt) + ' · version ' + e.completedVer + ' · certificate ID ' + h(e.cert?.code) + '</p></div><div class="row"><button data-a="cert" data-e="' + h(e.id) + '">Download certificate (PDF)</button><button class="ghost" data-a="certView" data-e="' + h(e.id) + '">View</button></div></div>' + (ui.certView === e.id ? certHtml(e) : '') + '</div>';
 }
 function certHtml(e) { const u = U(e.uid), c = Cc(e.cid); return '<div class="cert" style="margin-top:16px"><div class="meta">' + h(S.cat.settings.org) + '</div><h2 style="margin:.4em 0">Certificate of completion</h2><div>This certifies that</div><b>' + h(u.name) + '</b><div>has completed</div><h3 style="margin:.5em 0">' + h(c.title) + '</h3><div class="meta">Completed ' + fmtD(e.completedAt) + ' · verification ID ' + h(e.cert.code) + '</div></div>'; }
+const linkify = (x) => h(x).replace(/https:\/\/[^\s<>"']+[^\s<>"'.,;:)]/g, (u) => { const raw = u.replace(/&amp;/g, '&'); return '<a href="' + u + '" target="_blank" rel="noopener"' + (/\.pptx?$/i.test(raw) ? ' download' : '') + '>' + (/\.pptx?$/i.test(raw) ? 'Download the PowerPoint' : u) + '</a>'; });
 function para(t) {
   const blocks = String(t || '').split(/\n\s*\n/);
-  return blocks.map((b) => { const ls = b.split('\n'); const head = ls.filter((x) => !/^\s*- /.test(x)); const items = ls.filter((x) => /^\s*- /.test(x)); return (head.length ? '<p>' + h(head.join(' ')) + '</p>' : '') + (items.length ? '<ul>' + items.map((x) => '<li>' + h(x.replace(/^\s*- /, '')) + '</li>').join('') + '</ul>' : ''); }).join('');
+  return blocks.map((b) => { const ls = b.split('\n'); const head = ls.filter((x) => !/^\s*- /.test(x)); const items = ls.filter((x) => /^\s*- /.test(x)); return (head.length ? '<p>' + linkify(head.join(' ')) + '</p>' : '') + (items.length ? '<ul>' + items.map((x) => '<li>' + linkify(x.replace(/^\s*- /, '')) + '</li>').join('') + '</ul>' : ''); }).join('');
 }
 const safeUrl = (u) => /^https:\/\//i.test(u || '') || /^\/_blob\/[\w-]+$/.test(u || '') ? u : '';
 const mediaUrl = (u) => safeUrl(u) || (/^blob:/.test(u || '') ? u : '');
@@ -1109,7 +1148,7 @@ function gate(e, c, l) {
     else if (!r.end) need.push('read to the end');
   }
   const kcLeft = kcList(l).filter((ck) => !kcSolved(kcRec(e, l, ck))).length;
-  if (kcLeft) need.push('answer ' + (kcLeft === 1 ? 'the knowledge check' : 'all ' + kcLeft + ' knowledge checks') + ' correctly');
+  if (kcLeft) need.push('answer ' + (kcLeft === 1 ? 'the knowledge check' : (kcLeft === 2 ? 'both' : 'all ' + kcLeft) + ' knowledge checks') + ' correctly');
   if (k.minSecs && (r.secs || 0) < k.minSecs) need.push('spend at least ' + k.minSecs + ' seconds on this lesson (' + (k.minSecs - (r.secs || 0)) + ' left)');
   return need;
 }
@@ -1137,7 +1176,7 @@ function vLesson(u) {
   else if (l.type === 'ack') body += ackView(e, l, u);
   else {
     if (l.type === 'document' && hasPdf(l)) {
-      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdfmsg" class="vmsg">Loading…</div></div><div id="kc" class="kc" hidden aria-live="polite"></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span id="pgn" class="num" aria-live="polite"></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
+      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdflinks" class="plinks"></div><div id="pdfmsg" class="vmsg">Loading…</div><button type="button" class="sm plain fsbtn" data-a="pdfFs" title="Full screen (Esc to exit)">⛶ Full screen</button></div><div id="kc" class="kc" hidden aria-live="polite"></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span id="pgn" class="num" aria-live="polite"></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
       if (l.body && !l.gen) body += '<div class="body">' + para(l.body) + '</div>';
     } else if (isVid(l)) {
       body += '<video id="vid" controls playsinline preload="metadata" src="' + h(l.asset.url) + '"></video>' + (l.body ? '<details class="panel soft" style="margin-top:12px"><summary><b>Transcript</b></summary><div class="body">' + para(l.body) + '</div></details>' : '');
@@ -1181,12 +1220,21 @@ async function drawPage() {
   if (kc) { kc.hidden = !ck; box.hidden = !!ck; if (ck) kc.innerHTML = kcHtml(e, l, ck); }
   if (!ck) {
     const pg = await PDF.doc.getPage(PDF.page);
-    const W = box.clientWidth, v1 = pg.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const vp = pg.getViewport({ scale: (W / v1.width) * dpr });
+    const fs = document.fullscreenElement === box, v1 = pg.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const fit = fs ? Math.min(box.clientWidth / v1.width, box.clientHeight / v1.height) : box.clientWidth / v1.width, W = Math.floor(v1.width * fit);
+    const vp = pg.getViewport({ scale: fit * dpr });
     if (PDF.task) { try { PDF.task.cancel(); } catch (x) {} }
     cv.width = vp.width; cv.height = vp.height; cv.style.width = W + 'px'; cv.style.height = Math.round(vp.height / dpr) + 'px';
     PDF.task = pg.render({ canvasContext: cv.getContext('2d'), viewport: vp });
     try { await PDF.task.promise; } catch (x) { return; }
+    const lk = $('#pdflinks');
+    if (lk) {
+      lk.innerHTML = ''; lk.style.width = W + 'px'; lk.style.height = cv.style.height; lk.style.left = cv.offsetLeft + 'px'; lk.style.top = cv.offsetTop + 'px';
+      try {
+        const an = await pg.getAnnotations();
+        for (const a of an) { const url = a.subtype === 'Link' && safeUrl(a.url || a.unsafeUrl || ''); if (!url) continue; const [x1, y1, x2, y2] = vp.convertToViewportRectangle(a.rect); const el = document.createElement('a'); el.href = url; el.target = '_blank'; el.rel = 'noopener'; el.title = url; el.setAttribute('aria-label', 'Open link: ' + url); Object.assign(el.style, { left: Math.min(x1, x2) / dpr + 'px', top: Math.min(y1, y2) / dpr + 'px', width: Math.abs(x2 - x1) / dpr + 'px', height: Math.abs(y2 - y1) / dpr + 'px' }); lk.appendChild(el); }
+      } catch (x) {}
+    }
   }
   const m = $('#pdfmsg'); if (m) m.textContent = '';
   const lid = ui.lid, r = rv(lid); r.last = PDF.page;
@@ -1204,33 +1252,51 @@ const kcAt = (l, page) => kcList(l).find((ck) => +ck.page === page);
 const kcAnsPage = (l, p) => kcList(l).some((ck) => ck.answerPage && +ck.answerPage === p);
 const kcRec = (e, l, ck) => e && e.lp[l.id] && e.lp[l.id].kc ? e.lp[l.id].kc[ck.id] : null;
 const ABC = 'ABCDEFGH';
+const qText = (t) => String(t || '').replace(/^\s*\[[A-Za-z]{1,4}\d+(?:\.\d+)*[a-z]?\]\s*/, '');
 const kcSolved = (r) => !!(r && (r.ok || r.solved));
+function kcOrder(uid, ck) {
+  const idx = ck.options.map((_, i) => i); let x = 0; for (const ch of String(uid) + '|' + ck.id) x = (x * 31 + ch.charCodeAt(0)) >>> 0;
+  for (let i = idx.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) >>> 0; const j = x % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+const kcKey = (e, ck) => e.id + '|' + ck.id;
 function kcHtml(e, l, ck) {
-  const rec = kcRec(e, l, ck), ans = +ck.answer, solved = kcSolved(rec), retry = rec && !solved && !rec.open;
-  let o = '<div class="meta">Knowledge check' + (kcList(l).length > 1 ? ' ' + (kcList(l).indexOf(ck) + 1) + ' of ' + kcList(l).length : '') + '</div><div class="kq">' + h(ck.q) + '</div><div class="kopts" role="group" aria-label="Answer choices">';
-  ck.options.forEach((t, i) => {
+  const rec = kcRec(e, l, ck), solved = kcSolved(rec), open = !!(ui.kcOpen && ui.kcOpen[kcKey(e, ck)]), retry = rec && !solved && !open, busy = ui.kcBusy === kcKey(e, ck);
+  const ans = ck.answer !== undefined ? +ck.answer : rec && solved ? rec.last ?? rec.pick : -1, why = ck.why || (ui.kcWhy && ui.kcWhy[kcKey(e, ck)]) || '';
+  let o = '<div class="meta">Knowledge check' + (kcList(l).length > 1 ? ' ' + (kcList(l).indexOf(ck) + 1) + ' of ' + kcList(l).length : '') + '</div><div class="kq">' + h(qText(ck.q)) + '</div><div class="kopts" role="group" aria-label="Answer choices">';
+  kcOrder(e.uid, ck).forEach((i, pos) => {
     const cls = solved ? (i === ans ? ' right' : '') : retry && i === rec.last ? ' wrong' : '';
-    o += '<button class="kopt' + cls + '" data-a="kcPick" data-k="' + h(ck.id) + '" data-o="' + i + '"' + (solved || retry ? ' disabled' : '') + '><b>' + ABC[i] + '</b><span>' + h(t) + '</span></button>';
+    o += '<button class="kopt' + cls + '" data-a="kcPick" data-k="' + h(ck.id) + '" data-o="' + i + '"' + (solved || retry || busy ? ' disabled' : '') + '><b>' + ABC[pos] + '</b><span>' + h(ck.options[i]) + '</span></button>';
   });
   o += '</div>';
-  if (solved) o += '<div class="kfb good"><b>Correct.</b>' + (ck.why ? ' ' + h(ck.why) : '') + '</div>';
+  if (solved) o += '<div class="kfb good"><b>Correct.</b>' + (why ? ' ' + h(why) : '') + '</div>';
   else if (retry) o += '<div class="kfb bad2"><b>Not quite.</b> Review the slides before this one if you need to, then try the question again. You need the right answer to continue.<div style="margin-top:10px"><button class="sm" data-a="kcRetry" data-k="' + h(ck.id) + '">Try again</button></div></div>';
-  else o += '<p class="meta" style="margin:14px 0 0">' + (rec ? 'Try again. Choose the right answer to continue.' : 'Choose an answer to continue. Your first answer is recorded.') + '</p>';
+  else o += '<p class="meta" style="margin:14px 0 0">' + (busy ? 'Checking…' : rec ? 'Try again. Choose the right answer to continue.' : 'Choose an answer to continue. Your first answer is recorded.') + '</p>';
   return o;
 }
-function kcPick(kid, i) {
+async function kcPick(kid, i) {
   const e = getE(); if (!e) return; const l = findLesson(Cc(e.cid), ui.lid); const ck = kcList(l).find((x) => x.id === kid); if (!ck) return;
-  const old = kcRec(e, l, ck); if (kcSolved(old) || (old && !old.open)) return;
-  const lp = e.lp[l.id] || (e.lp[l.id] = { done: false, started: nowTs() });
-  lp.kc = lp.kc || {};
-  const ok = i === +ck.answer;
-  lp.kc[ck.id] = old ? { ...old, last: i, tries: (old.tries || 1) + 1, solved: ok, open: false, solvedAt: ok ? nowTs() : old.solvedAt } : { pick: i, ok, at: nowTs(), page: +ck.page, last: i, tries: 1, solved: ok, solvedAt: ok ? nowTs() : '' };
-  logEv(e, 'check_answered', l.id, (ok ? 'Correct' : 'Incorrect (' + ABC[i] + ')') + (old ? ' on try ' + lp.kc[ck.id].tries : '') + ': ' + String(ck.q).slice(0, 80));
+  const old = kcRec(e, l, ck), key = kcKey(e, ck); ui.kcOpen = ui.kcOpen || {}; ui.kcWhy = ui.kcWhy || {};
+  if (kcSolved(old) || (old && !ui.kcOpen[key]) || ui.kcBusy) return;
+  const lp = e.lp[l.id] || (e.lp[l.id] = { done: false, started: nowTs() }); lp.kc = lp.kc || {};
+  let ok, rec;
+  if (ck.answer === undefined && mode === 'live' && sb) {
+    ui.kcBusy = key; drawPage();
+    const { data, error } = await sb.rpc('lms_check', { p_eid: e.id, p_lid: l.id, p_ckid: ck.id, p_pick: i, p_at: nowTs(), p_record: true });
+    ui.kcBusy = null;
+    if (error || !data) { toast('Could not check your answer. Check your connection and try again.'); drawPage(); return; }
+    ok = !!data.ok; rec = data.rec; if (data.why) ui.kcWhy[key] = data.why;
+  } else {
+    ok = i === +ck.answer;
+    rec = old ? { ...old, last: i, tries: (old.tries || 1) + 1, solved: ok, solvedAt: ok ? nowTs() : old.solvedAt || '' } : { pick: i, ok, at: nowTs(), page: +ck.page, last: i, tries: 1, solved: ok, solvedAt: ok ? nowTs() : '' };
+  }
+  delete rec.open; lp.kc[ck.id] = rec; ui.kcOpen[key] = false;
+  logEv(e, 'check_answered', l.id, (ok ? 'Correct' : 'Incorrect') + (rec.tries > 1 ? ' on try ' + rec.tries : '') + ': ' + String(ck.q).slice(0, 80));
   saveEnr(e); drawPage();
 }
 function kcRetry(kid) {
   const e = getE(); if (!e) return; const l = findLesson(Cc(e.cid), ui.lid); const ck = kcList(l).find((x) => x.id === kid); const r = kcRec(e, l, ck); if (!r || kcSolved(r)) return;
-  r.open = true; saveEnr(e); drawPage();
+  ui.kcOpen = ui.kcOpen || {}; ui.kcOpen[kcKey(e, ck)] = true; drawPage();
 }
 /* ----- leaderboards: points = 10 per knowledge check right first time + best score on each quiz ----- */
 const lbOn = () => String(S.cat?.settings?.leaderboard ?? 'true') !== 'false';
@@ -1258,17 +1324,52 @@ function lbBox(cid, cohort, title) {
   return '<section class="panel soft lbbox"><h3 style="margin:0 0 8px">' + h(title) + '</h3><div id="' + id + '">' + (rows ? lbTable(rows) : '<p class="meta" style="margin:0">Loading…</p>') + '</div><p class="meta" style="margin:8px 0 0">10 points for each knowledge check right the first time, plus your best score on each quiz.</p></section>';
 }
 /* ----- deep links: #/course/<cid> and #/lesson/<cid>/<lid> (for QR codes in live sessions) ----- */
-function deepLink() {
-  const m = /^#\/(course|lesson)\/([\w.-]+)(?:\/([\w.-]+))?/.exec(location.hash || ''); if (!m) return false;
-  const x = me(); if (!x || (mode === 'live' && !ui.enrLoaded)) return false;
-  const c = Cc(m[2]); history.replaceState(null, '', location.pathname + location.search);
-  if (!c || c.status === 'archived') { toast('That course is not available.'); return true; }
-  let e = enrs().find((y) => y.uid === x.id && y.cid === c.id);
-  if (!e && c.status === 'published') { assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); e = enrs().find((y) => y.uid === x.id && y.cid === c.id); }
-  if (!e) { toast(c.status === 'draft' ? 'That course is not published yet.' : 'You do not have that course.'); return true; }
-  ui.eid = e.id; ui.lid = m[3] && findLesson(c, m[3]) ? m[3] : (nextLesson(e)?.id || ''); ui.justDone = ''; go('lesson'); return true;
+function routeOf() {
+  const v = ui.view, e = ui.eid && S.enr[ui.eid];
+  if (v === 'lesson' && e) return '#/lesson/' + e.cid + '/' + (ui.lid || '');
+  if (v === 'learner' && ui.learner) return '#/learner/' + ui.learner;
+  if (v === 'editor') return '#/courses';
+  return '#/' + (v || 'learn');
 }
-window.addEventListener('hashchange', () => deepLink());
+function syncRoute() {
+  if (mode === 'live' && !ui.enrLoaded) return; if (mode !== 'live' && mode !== 'practice') return;
+  if (location.hash && location.hash !== ui.routed && location.hash !== ui.lastRoute) return; // a link waiting to be handled
+  const w = routeOf(); if (location.hash !== w) { if (ui.lastRoute) history.pushState(null, '', w); else history.replaceState(null, '', w); }
+  ui.lastRoute = w; ui.routed = w;
+}
+function deepLink() {
+  const hs = location.hash || ''; if (!hs || hs === ui.routed) return false;
+  const x = me(); if (!x || (mode === 'live' && !ui.enrLoaded)) return false;
+  ui.routed = hs;
+  let m = /^#\/l\/([\w.-]+)/.exec(hs);
+  if (m) {
+    const deck = m[1], has = (c) => c && allLessons(c).find((l) => l.deck === deck);
+    let e = enrs().find((y) => y.uid === x.id && ['tr180', 'tr90'].includes(y.cid) && has(Cc(y.cid)));
+    if (!e) {
+      const pf = PF(x.id) || {}, lim = sbLimit(pf.service, pf.grade), cid = lim !== null && lim <= 90 ? 'tr90' : 'tr180', c = Cc(cid);
+      if (!has(c)) { toast('That lesson is not available.'); return true; }
+      e = enrs().find((y) => y.uid === x.id && y.cid === cid);
+      if (!e && c.status === 'published') { assign(cid, [x.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 90 ? 180 : 90)); e = enrs().find((y) => y.uid === x.id && y.cid === cid); }
+      if (!e) { toast('That course is not published yet.'); return true; }
+    }
+    ui.eid = e.id; ui.lid = has(Cc(e.cid)).id; ui.justDone = ''; go('lesson'); return true;
+  }
+  m = /^#\/(course|lesson)\/([\w.-]+)(?:\/([\w.-]+))?/.exec(hs);
+  if (m) {
+    const c = Cc(m[2]);
+    if (!c || c.status === 'archived') { toast('That course is not available.'); return true; }
+    let e = enrs().find((y) => y.uid === x.id && y.cid === c.id);
+    if (!e && c.status === 'published') { assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); e = enrs().find((y) => y.uid === x.id && y.cid === c.id); }
+    if (!e) { toast(c.status === 'draft' ? 'That course is not published yet.' : 'You do not have that course.'); return true; }
+    ui.eid = e.id; ui.lid = m[3] && findLesson(c, m[3]) ? m[3] : (nextLesson(e)?.id || ''); ui.justDone = ''; go('lesson'); return true;
+  }
+  m = /^#\/learner\/([\w.-]+)$/.exec(hs);
+  if (m && U(m[1]) && allowed('learner', x.role)) { ui.learner = m[1]; go('learner'); return true; }
+  m = /^#\/(\w+)$/.exec(hs);
+  if (m && m[1] !== 'lesson' && m[1] !== 'learner' && allowed(m[1], x.role)) { if (ui.view !== m[1]) go(m[1]); return true; }
+  return false;
+}
+window.addEventListener('popstate', () => { if (!deepLink()) render(); });
 function kcRows(cid) {
   const c = Cc(cid), out = [];
   if (!c) return out;
@@ -1360,7 +1461,7 @@ function quizView(e, l) {
     o += '<div class="result ' + (r.passed ? 'pass' : 'fail') + '" role="status"><h3>' + (r.passed ? 'Passed' : 'Not passed yet') + ': ' + r.score + '%</h3><p style="margin:0">' + (r.passed ? 'This lesson is complete.' : 'You need ' + qz.pass + '% to pass.' + (left > 0 ? ' Review the lessons and try again.' : ' You have no attempts left; contact your admin.')) + '</p></div>';
     if (fb !== 'score') {
       const reveal = fb === 'full' || r.passed;
-      o += r.qids.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; const ok = r.res[q.id]; return '<div class="q"><b>' + (i + 1) + '. ' + h(q.prompt) + '</b><p class="' + (ok ? 'ok' : 'bad') + '" style="margin:.3em 0">' + (ok ? 'Correct' : 'Incorrect') + '</p>' + (reveal && (!ok || q.explain) ? '<p class="meta" style="margin:0">' + (!ok ? 'Answer: ' + h(q.correct.map((k) => q.options[k]).join('; ')) + '. ' : '') + h(q.explain || '') + '</p>' : '') + '</div>'; }).join('');
+      o += r.qids.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; const ok = r.res[q.id], kq = (r.key && r.key[q.id]) || q, corr = Array.isArray(kq.correct) ? kq.correct : null, expl = kq.explain || ''; return '<div class="q"><b>' + (i + 1) + '. ' + h(qText(q.prompt)) + '</b><p class="' + (ok ? 'ok' : 'bad') + '" style="margin:.3em 0">' + (ok ? 'Correct' : 'Incorrect') + '</p>' + (reveal && ((!ok && corr) || expl) ? '<p class="meta" style="margin:0">' + (!ok && corr ? 'Answer: ' + h(corr.map((k) => q.options[k]).join('; ')) + '. ' : '') + h(expl) + '</p>' : '') + '</div>'; }).join('');
     }
     if (!r.passed && left > 0) o += '<button data-a="retry">Try again</button>';
     return o;
@@ -1369,7 +1470,7 @@ function quizView(e, l) {
   if (left <= 0) return o + '<div class="empty">No attempts left. Contact your onboarding admin.</div>';
   if (!ui.qd || ui.qd.lid !== l.id || ui.qd.eid !== e.id) { ui.qd = drawQuiz(l); ui.qd.start = Date.now(); }
   const d = ui.qd;
-  o += '<form id="quiz" novalidate>' + (+qz.time ? '<p class="timer" id="qtimer">Time limit: ' + qz.time + ' minutes</p>' : '') + d.qs.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; return '<fieldset class="q"><legend>' + (i + 1) + '. ' + h(q.prompt) + (q.type === 'multi' ? ' <span class="meta">(select all that apply)</span>' : '') + '</legend>' + (d.opts[q.id] || q.options.map((_, k) => k)).filter((k) => k < q.options.length).map((k) => '<label class="opt"><input type="' + (q.type === 'multi' ? 'checkbox' : 'radio') + '" name="q-' + h(q.id) + '" value="' + k + '"> ' + h(q.options[k]) + '</label>').join('') + '</fieldset>'; }).join('') + '<button type="submit">Submit answers</button></form>';
+  o += '<form id="quiz" novalidate>' + (+qz.time ? '<p class="timer" id="qtimer">Time limit: ' + qz.time + ' minutes</p>' : '') + d.qs.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; return '<fieldset class="q"><legend>' + (i + 1) + '. ' + h(qText(q.prompt)) + (q.type === 'multi' ? ' <span class="meta">(select all that apply)</span>' : '') + '</legend>' + (d.opts[q.id] || q.options.map((_, k) => k)).filter((k) => k < q.options.length).map((k) => '<label class="opt"><input type="' + (q.type === 'multi' ? 'checkbox' : 'radio') + '" name="q-' + h(q.id) + '" value="' + k + '"> ' + h(q.options[k]) + '</label>').join('') + '</fieldset>'; }).join('') + '<button type="submit">Submit answers</button></form>';
   return o;
 }
 function ackView(e, l, u) {
@@ -1403,9 +1504,9 @@ function vAuth() {
   const tab = ui.authTab || 'signin';
   const tabs = '<div class="tabs" role="tablist">' + [['signin', 'Sign in'], ['create', 'Create account']].map(([k, t]) => '<button type="button" role="tab" aria-selected="' + (tab === k) + '" data-a="authTab" data-t="' + k + '">' + t + '</button>').join('') + '</div>';
   const err = '<p id="auth-err" class="bad" role="alert"></p>';
-  if (tab === 'reset') return authBox('<h1>Reset your password</h1><form id="reset"><p>Ask your onboarding admin for a reset code, then choose a new password.</p><div class="field"><label for="rs-email">Work email</label><input id="rs-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="rs-code">Reset code</label><input id="rs-code" autocomplete="one-time-code" class="code"></div><div class="field"><label for="rs-pw">New password (at least 8 characters)</label><input id="rs-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="rs-pw2">Confirm new password</label><input id="rs-pw2" type="password" autocomplete="new-password"></div><button type="submit">Change password</button>' + err + '<button type="button" class="linkbtn" data-a="authTab" data-t="signin">Back to sign in</button></form>');
-  if (tab === 'create') return authBox(tabs + '<h1>Create your account</h1><form id="create"><div class="field"><label for="ca-name">Full name</label><input id="ca-name" autocomplete="name"></div><div class="field"><label for="ca-email">Work email</label><input id="ca-email" type="email" autocomplete="email"></div><div class="field"><label for="ca-pw">Password (at least 8 characters)</label><input id="ca-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-pw2">Confirm password</label><input id="ca-pw2" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-code">Invite code (if you have one)</label><input id="ca-code" class="code" autocomplete="one-time-code"></div><button type="submit">Create account</button>' + err + '<p class="meta">After you create your account, you\'ll sign in with your email and password.</p></form>');
-  return authBox(tabs + '<h1>Sign in</h1><form id="signin"><div class="field"><label for="si-email">Work email</label><input id="si-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password"></div><button type="submit">Sign in</button>' + err + '<p class="row" style="gap:16px"><button type="button" class="linkbtn" data-a="authTab" data-t="create">New here? Create an account</button><button type="button" class="linkbtn" data-a="authTab" data-t="reset">Forgot password?</button></p></form>');
+  if (tab === 'reset') return authBox('<h1>Reset your password</h1><form id="reset"><p>Ask your onboarding admin for a reset code, then choose a new password.</p><div class="field"><label for="rs-email">Email</label><input id="rs-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="rs-code">Reset code</label><input id="rs-code" autocomplete="one-time-code" class="code"></div><div class="field"><label for="rs-pw">New password (at least 8 characters)</label><input id="rs-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="rs-pw2">Confirm new password</label><input id="rs-pw2" type="password" autocomplete="new-password"></div><button type="submit">Change password</button>' + err + '<button type="button" class="linkbtn" data-a="authTab" data-t="signin">Back to sign in</button></form>');
+  if (tab === 'create') return authBox(tabs + '<h1>Create your account</h1><form id="create"><div class="field"><label for="ca-name">Full name</label><input id="ca-name" autocomplete="name"></div><div class="field"><label for="ca-email">Email</label><input id="ca-email" type="email" autocomplete="email"></div><div class="field"><label for="ca-pw">Password (at least 8 characters)</label><input id="ca-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-pw2">Confirm password</label><input id="ca-pw2" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-code">Invite code (if you have one)</label><input id="ca-code" class="code" autocomplete="one-time-code"></div><button type="submit">Create account</button>' + err + '<p class="meta">After you create your account, you\'ll sign in with your email and password.</p></form>');
+  return authBox(tabs + '<h1>Sign in</h1><form id="signin"><div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password"></div><button type="submit">Sign in</button>' + err + '<p class="row" style="gap:16px"><button type="button" class="linkbtn" data-a="authTab" data-t="create">New here? Create an account</button><button type="button" class="linkbtn" data-a="authTab" data-t="reset">Forgot password?</button></p></form>');
 }
 async function callAccount(body) {
   const r = await fetch(SB_URL + '/functions/v1/account', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify(body) });
@@ -1415,7 +1516,8 @@ async function callAccount(body) {
 }
 async function authSubmit(f) {
   const err = (m) => { const el = $('#auth-err'); if (el) el.textContent = m; return false; };
-  const btn = f.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
+  const btn = f.querySelector('button[type=submit]'), label = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = 'Please wait…'; }
+  err('');
   try {
     if (!sb) return err('The training site can\'t be reached. Check your connection and reload.');
     if (f.id === 'signin') {
@@ -1439,11 +1541,12 @@ async function authSubmit(f) {
       if (pw.length < 8) return err('Use at least 8 characters for your password.');
       if (pw !== $('#ca-pw2').value) return err('The two passwords don\'t match.');
       let r; try { r = await callAccount({ action: 'signup', name, email, password: pw, code }); } catch (e) { return err(e.message); }
+      if (!r.pending) { const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (!error) { location.reload(); return true; } }
       ui.authTab = 'signin'; ui.authEmail = email; render();
       toast(r.pending ? 'Account created. An admin will approve it soon.' : 'Account created. Now sign in with your email and password.');
       return true;
     }
-  } finally { if (btn && document.body.contains(btn)) btn.disabled = false; }
+  } finally { if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = label; } }
 }
 const flagBig = '<svg class="flag" width="114" height="60" viewBox="0 0 57 30" aria-hidden="true"><use href="#flagart"/></svg>';
 function denied() { return '<div class="empty"><h2>You don\'t have access to this</h2><p>Learners can only see their own records, and team leads can only see their own team.</p></div>'; }
@@ -1575,7 +1678,7 @@ function vPeople() {
   const cs = S.cat.cohorts;
   let o = '<div class="spread"><h1>People</h1><button data-a="assignOpen">Assign a course</button></div>' + (ui.assignOpen ? assignPanel('') : '') + '<p class="meta">People create an account (name, email, password) and then sign in. Anyone you add here gets an invite code so their account joins the record you set up. Approve self sign-ups here when Settings requires it. Only names, work email, role and cohort are stored. Never record SSNs, DoD ID numbers, medical or VA disability information here.</p><div class="scroll"><table class="stk ppl"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Cohort</th><th>Team (team leads)</th><th>Status</th><th>Sign-in</th><th></th></tr></thead><tbody>';
   o += users().map((u) => { const k = 'data-u="' + h(u.id) + '"'; return '<tr><td><input aria-label="Name" ' + k + ' data-uk="name" value="' + h(u.name) + '"></td><td><input aria-label="Email" type="email" ' + k + ' data-uk="email" value="' + h(u.email) + '"></td><td><select aria-label="Role" ' + k + ' data-uk="role">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '"' + (v === u.role ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td><td><select aria-label="Cohort" ' + k + ' data-uk="cohort"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '"' + (g.id === u.cohort ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></td><td>' + (u.role === 'manager' ? cs.map((g) => '<label class="check"><input type="checkbox" ' + k + ' data-team="' + h(g.id) + '"' + ((u.team || []).includes(g.id) ? ' checked' : '') + '> ' + h(g.name) + '</label>').join('') : '<span class="meta">n/a</span>') + '</td><td><label class="check"><input type="checkbox" ' + k + ' data-uk="active"' + (u.active ? ' checked' : '') + '> Active</label></td><td>' + (u.pending ? '<b>Waiting for approval</b><br><button class="sm" data-a="approveU" ' + k + '>Approve</button>' : u.acct ? '<span class="ok">Account set up</span>' + (u.pwSet ? '' : '<br><span class="meta">no password yet</span>') + (u.resetCode ? '<br><span class="meta">reset code ' + h(u.resetCode) + '</span>' : '') + '<br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="resetPw" ' + k + '>Reset password</button><button class="sm plain" data-a="unlink" ' + k + (u.id === actor() ? ' disabled' : '') + '>Disconnect</button></span>' : 'Invite code <b style="letter-spacing:.08em">' + h(u.invite || 'none') + '</b><br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="invite" ' + k + '>Email invite</button><button class="sm plain" data-a="newCode" ' + k + '>New code</button></span>') + '</td><td>' + (ui.confirm === u.id ? '<button class="sm danger" data-a="delU" ' + k + '>Confirm delete</button>' : '<span class="row" style="gap:6px"><button class="sm" data-a="assignTo" ' + k + (u.active && !u.pending ? '' : ' disabled') + '>Assign courses</button><button class="sm plain" data-a="learner" ' + k + '>Progress</button><button class="sm plain" data-a="askDel" ' + k + (u.id === actor() ? ' disabled' : '') + '>Delete</button></span>') + '</td></tr>'; }).join('');
-  o += '</tbody></table></div><form id="addU" class="panel soft" style="margin-top:16px"><h3>Add a person</h3><div class="fields"><div class="field"><label for="nu-n">Full name</label><input id="nu-n" required></div><div class="field"><label for="nu-e">Work email</label><input id="nu-e" type="email" required></div><div class="field"><label for="nu-r">Role</label><select id="nu-r">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select></div><div class="field"><label for="nu-c">Cohort</label><select id="nu-c"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '">' + h(g.name) + '</option>').join('') + '</select></div></div><button type="submit">Add person</button></form>';
+  o += '</tbody></table></div><form id="addU" class="panel soft" style="margin-top:16px"><h3>Add a person</h3><div class="fields"><div class="field"><label for="nu-n">Full name</label><input id="nu-n" required></div><div class="field"><label for="nu-e">Email</label><input id="nu-e" type="email" required></div><div class="field"><label for="nu-r">Role</label><select id="nu-r">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select></div><div class="field"><label for="nu-c">Cohort</label><select id="nu-c"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '">' + h(g.name) + '</option>').join('') + '</select></div></div><button type="submit">Add person</button></form>';
   o += '<h2>Cohorts and groups</h2><ul class="lessons">' + cs.map((g) => '<li style="padding:6px 0"><b>' + h(g.name) + '</b> <span class="meta">' + h(g.desc) + ' · ' + users().filter((u) => u.cohort === g.id).length + ' people</span></li>').join('') + '</ul><form id="addG" class="row" style="margin-top:8px"><input id="ng-n" placeholder="New cohort name" aria-label="New cohort name" style="flex:1;max-width:360px"><button type="submit">Add cohort</button></form>';
   return o;
 }
@@ -1628,6 +1731,7 @@ document.addEventListener('click', async (ev) => {
   const u = me();
   switch (a) {
     case 'go': return go(t.dataset.v);
+    case 'pdfFs': { const v = $('#viewer'); if (!v) return; if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen().catch(() => toast('Full screen is not available in this browser.')); return; }
     case 'onbCancel': { const u = me(); try { localStorage.removeItem(onbKey(u.id)); } catch {} ui.onbRedraw = true; render(); toast('Changes discarded.'); return; }
     case 'endPreview': ui.preview = ''; ui.view = ''; return render();
     case 'invite': { const x = U(t.dataset.u); if (!x.invite) x.invite = code6(); saveCat(); inviteMail(x); adminLog('Sent invite to ' + x.name); render(); return toast('Invite for ' + x.name + ' is in the Email outbox.'); }
@@ -1755,27 +1859,40 @@ async function aiDraft(d) {
   }
   ui.aiBusy = false; render();
 }
+async function submitQuiz(f) {
+  const e = getE(); const l = findLesson(Cc(e.cid), ui.lid); const qz = l.quiz;
+  const dq = ui.qd && ui.qd.lid === l.id ? ui.qd : drawQuiz(l); const qs = dq.qs.map((id) => qz.qs.find((q) => q.id === id)).filter(Boolean);
+  const answers = {}; for (const q of qs) answers[q.id] = [...f.querySelectorAll('input[name="q-' + CSS.escape(q.id) + '"]:checked')].map((x) => +x.value).sort();
+  const unanswered = qs.filter((q) => !answers[q.id].length).length;
+  if (unanswered && !dq.expired) { toast('Answer every question first (' + unanswered + ' left).'); return; }
+  let score, passed, res = {}, key = null;
+  const btn = f.querySelector('button[type=submit]');
+  if (qs.some((q) => !Array.isArray(q.correct)) && mode === 'live' && sb) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+    const { data, error } = await sb.rpc('lms_quiz', { p_eid: e.id, p_lid: l.id, p_answers: answers, p_qids: qs.map((q) => q.id), p_at: nowTs(), p_expired: !!dq.expired, p_record: !ui.practice });
+    if (error || !data) { if (btn) { btn.disabled = false; btn.textContent = 'Submit'; } toast('Could not submit your quiz. Check your connection and try again.'); return; }
+    score = data.score; passed = data.passed; res = data.res || {}; key = data.key || {};
+    if (!ui.practice && data.attempt) e.attempts.push(data.attempt);
+  } else {
+    let ok = 0; for (const q of qs) { res[q.id] = JSON.stringify(answers[q.id]) === JSON.stringify(q.correct.slice().sort()); if (res[q.id]) ok++; }
+    score = Math.round(100 * ok / qs.length); passed = score >= qz.pass;
+    if (!ui.practice) e.attempts.push({ lid: l.id, score, passed, answers, at: nowTs(), ...(dq.expired ? { timedOut: true } : {}) });
+  }
+  if (!ui.practice) {
+    logEv(e, 'quiz_attempt', l.id, 'Scored ' + score + '%, ' + (passed ? 'passed' : 'not passed') + (dq.expired ? ', time ran out' : ''));
+    if (passed) markDone(e, l); else saveEnr(e);
+  }
+  ui.quiz = { eid: e.id, lid: l.id, score, passed, res, key, qids: dq.qs }; ui.qd = null; ui.practice = false;
+  render(); window.scrollTo(0, 0);
+}
+document.addEventListener('fullscreenchange', () => { if ($('#pdfc')) drawPage(); });
 document.addEventListener('submit', (ev) => {
   ev.preventDefault();
   const f = ev.target; const u = me();
   if (['signin', 'create', 'reset'].includes(f.id)) { authSubmit(f); return; }
   if (f.id === 'onb') { saveOnboarding(f, u); return; }
   if (f.classList.contains('ms')) { const x = me(); const pr = x && PR(x.id); if (!pr) return; const sid = f.dataset.s; const note = (f.querySelector('textarea')?.value || '').trim().slice(0, 1000); pr.ms = pr.ms || {}; pr.ms[sid] = { state: 'submitted', at: nowTs(), note }; savePath(pr); const st = pathById(pr.path)?.steps.find((y) => y.id === sid); for (const a of notifyList()) mail('Milestone submitted', a.email, x.name + ' marked a milestone done', x.name + ' marked "' + (st?.title || sid) + '" as done and is waiting for your review.' + (note ? '\n\nNote: ' + note : '')); toast('Sent to your admin for review.'); render(); return; }
-  if (f.id === 'quiz') {
-    const e = getE(); const l = findLesson(Cc(e.cid), ui.lid); const qz = l.quiz;
-    const dq = ui.qd && ui.qd.lid === l.id ? ui.qd : drawQuiz(l); const qs = dq.qs.map((id) => qz.qs.find((q) => q.id === id)).filter(Boolean);
-    const answers = {}; const res = {}; let ok = 0;
-    for (const q of qs) { const picked = [...f.querySelectorAll('input[name="q-' + CSS.escape(q.id) + '"]:checked')].map((x) => +x.value).sort(); answers[q.id] = picked; res[q.id] = JSON.stringify(picked) === JSON.stringify(q.correct.slice().sort()); if (res[q.id]) ok++; }
-    const unanswered = qs.filter((q) => !answers[q.id].length).length;
-    if (unanswered && !dq.expired) { toast('Answer every question first (' + unanswered + ' left).'); return; }
-    const score = Math.round(100 * ok / qs.length), passed = score >= qz.pass;
-    if (!ui.practice) {
-      e.attempts.push({ lid: l.id, score, passed, answers, at: nowTs(), ...(dq.expired ? { timedOut: true } : {}) });
-      logEv(e, 'quiz_attempt', l.id, 'Scored ' + score + '%, ' + (passed ? 'passed' : 'not passed') + (dq.expired ? ', time ran out' : ''));
-      if (passed) markDone(e, l); else saveEnr(e);
-    }
-    ui.quiz = { eid: e.id, lid: l.id, score, passed, res, qids: dq.qs }; ui.qd = null; ui.practice = false;
-    render(); window.scrollTo(0, 0);
+  if (f.id === 'quiz') { submitQuiz(f); return;
   } else if (f.id === 'ack') {
     const e = getE(); const l = findLesson(Cc(e.cid), ui.lid);
     const name = $('#ack-name').value.trim().replace(/\s+/g, ' ');
@@ -1808,10 +1925,10 @@ document.addEventListener('submit', (ev) => {
     link(x, 'invite code'); ui.view = ''; render(); toast('Welcome, ' + first(x) + '. Your account is connected.');
   }
 });
-function onbDirty() { onbSaveDraft(); const b = $('#ob-save'); if (b && !b.classList.contains('on')) { b.classList.add('on'); $('#ob-save-msg').innerHTML = '<b>You have unsaved changes.</b> Save your profile to keep them.'; } }
-document.addEventListener('input', (ev) => { if (ev.target.closest && ev.target.closest('#onb')) onbDirty(); });
+function onbDirty(ev) { onbSaveDraft(); const el = ev && ev.target && (ev.target.closest('fieldset') || ev.target); if (el && el.classList.contains('miss')) { el.classList.remove('miss'); el.removeAttribute('aria-invalid'); } const b = $('#ob-save'); if (b && !b.classList.contains('on')) { b.classList.add('on'); $('#ob-save-msg').innerHTML = '<b>You have unsaved changes.</b> Save your profile to keep them.'; } }
+document.addEventListener('input', (ev) => { if (ev.target.closest && ev.target.closest('#onb')) onbDirty(ev); });
 document.addEventListener('change', async (ev) => {
-  if (ev.target.closest && ev.target.closest('#onb')) onbDirty();
+  if (ev.target.closest && ev.target.closest('#onb')) onbDirty(ev);
   const t = ev.target; const d = t.dataset;
   if (t.id === 'persona') { if (mode === 'practice') { ui.me = t.value; try { localStorage.setItem('wtp-me', t.value); } catch (e) {} } else ui.preview = t.value; ui.view = ''; ui.quiz = null; ui.edit = null; ui.jobsRan = false; autoJobs(); render(); return; }
   if (d.f !== undefined) { ui.f[d.f] = t.value; ui.focus = t.id; render(); return; }
@@ -1819,7 +1936,7 @@ document.addEventListener('change', async (ev) => {
   if (t.id === 'kc-c') { ui.kcC = t.value; return render(); }
   if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
   if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
-  if (t.id === 'ob-service' || t.id === 'ob-grade') { const lim = sbLimit($('#ob-service').value, $('#ob-grade').value); $('#ob-lim').innerHTML = lim !== null ? '<b>Your SkillBridge limit: ' + h(limitText(lim)) + '.</b> Confirm with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.'; return; }
+  if (['ob-service', 'ob-grade', 'ob-start', 'ob-sep', 'ob-leave'].includes(t.id) || t.name === 'startUnsure') { onbLimUpdate(); return; }
   if (d.tk !== undefined) { const x = me(); if (!x || !PR(x.id)) return; setTask(x.id, d.tk, t.checked, false); return render(); }
   if (d.pd !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr) return; pr.dates = { ...(pr.dates || {}), [d.pd]: t.value }; savePath(pr); return render(); }
   if (d.tn !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr || !pr.ms?.[d.tn]) return; pr.ms[d.tn] = { ...pr.ms[d.tn], note: t.value.trim().slice(0, 500) }; savePath(pr); toast('Note saved.'); return; }
@@ -1880,35 +1997,60 @@ document.addEventListener('change', async (ev) => {
 /* ---------- boot ---------- */
 let remoteEnr = {};
 function practice() { const s = buildSeed(today()); S = { cat: s.cat, docs: {}, enr: s.enr, outbox: s.outbox, log: s.log, paths: {} }; mode = 'practice'; autoJobs(); if (!deepLink()) render(); }
-function makeDb(sb) {
-  const listeners = []; let tmr = null;
-  const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => listeners.forEach((f) => f()), 250); };
+function makeDb(sb, isAdmin) {
+  const byPath = {}, byColl = {}, all = []; let tmr = null; const due = new Set();
+  const flush = () => { const fs = [...due]; due.clear(); fs.forEach((f) => f()); };
+  const queue = (fs) => { fs.forEach((f) => due.add(f)); clearTimeout(tmr); tmr = setTimeout(flush, 300); };
   const snap = (id, row) => ({ id, exists: !!row, data: () => row ? row.data : undefined, metadata: { fromCache: false } });
+  const catPath = isAdmin ? 'lms/catalog' : 'lms/public', CK = 'wtp-cat-cache-' + catPath;
+  async function getCatalog() {
+    let cached = null; try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+    const { data: meta, error: e1 } = await sb.from('kv').select('updated_at').eq('path', catPath).maybeSingle();
+    if (e1) throw e1;
+    if (!meta) return snap('catalog', null);
+    if (cached && cached.at === meta.updated_at && cached.data) return snap('catalog', { data: cached.data });
+    const { data, error } = await sb.from('kv').select('data,updated_at').eq('path', catPath).maybeSingle();
+    if (error) throw error;
+    try { localStorage.setItem(CK, JSON.stringify({ at: data.updated_at, data: data.data })); } catch (e) { try { localStorage.removeItem(CK); } catch (x) {} }
+    return snap('catalog', data);
+  }
   async function getDoc(path) {
-    if (path === 'lms/catalog') {
-      const { data, error } = await sb.from('kv').select('path,data').in('path', ['lms/catalog', 'lms/public']);
-      if (error) throw error;
-      return snap('catalog', data.find((r) => r.path === 'lms/catalog') || data.find((r) => r.path === 'lms/public'));
-    }
+    if (path === 'lms/catalog') return getCatalog();
     const { data, error } = await sb.from('kv').select('data').eq('path', path).maybeSingle();
     if (error) throw error; return snap(path.split('/').pop(), data);
   }
-  sb.channel('kv-all').on('postgres_changes', { event: '*', schema: 'public', table: 'kv' }, fire).subscribe();
-  setInterval(fire, 60000);
+  const onChange = (pl) => {
+    const path = (pl && (pl.new && pl.new.path || pl.old && pl.old.path)) || '';
+    if (!path) return queue(all);
+    if (path === 'lms/catalog' || path === 'lms/public') { if (path === catPath && byPath['lms/catalog']) queue(byPath['lms/catalog']); return; }
+    if (byPath[path]) return queue(byPath[path]);
+    const coll = path.split('/')[0];
+    if (byColl[coll]) queue(byColl[coll].map((c) => () => c.one(path, pl.eventType === 'DELETE')));
+  };
+  sb.channel('kv-all').on('postgres_changes', { event: '*', schema: 'public', table: 'kv' }, onChange).subscribe();
+  setInterval(() => queue(all), 300000);
   return {
     doc(path) {
       return {
         get: () => getDoc(path),
         async set(body) { const { error } = await sb.from('kv').upsert({ path, data: body, updated_at: new Date().toISOString() }); if (error) throw error; },
         async delete() { const { error } = await sb.from('kv').delete().eq('path', path); if (error) throw error; },
-        onSnapshot(cb, onErr) { const run = () => getDoc(path).then(cb, onErr || (() => {})); run(); listeners.push(run); }
+        onSnapshot(cb, onErr) { const run = () => getDoc(path).then(cb, onErr || (() => {})); run(); (byPath[path] = byPath[path] || []).push(run); all.push(run); }
       };
     },
     collection(name) {
       return {
         onSnapshot(cb, onErr) {
-          const run = async () => { const { data, error } = await sb.from('kv').select('path,data').eq('coll', name); if (error) return onErr && onErr(error); cb({ docs: data.map((r) => ({ id: r.path.slice(name.length + 1), data: () => r.data })) }); };
-          run(); listeners.push(run);
+          let rows = {};
+          const emit = () => cb({ docs: Object.entries(rows).map(([id, d]) => ({ id, data: () => d })) });
+          const run = async () => { const { data, error } = await sb.from('kv').select('path,data').eq('coll', name); if (error) return onErr && onErr(error); rows = {}; data.forEach((r) => { rows[r.path.slice(name.length + 1)] = r.data; }); emit(); };
+          const one = async (path, gone) => {
+            const id = path.slice(name.length + 1);
+            if (gone) { delete rows[id]; return emit(); }
+            const { data, error } = await sb.from('kv').select('data').eq('path', path).maybeSingle(); if (error) return;
+            if (data) rows[id] = data.data; else delete rows[id]; emit();
+          };
+          run(); all.push(run); (byColl[name] = byColl[name] || []).push({ one });
         }
       };
     }
@@ -1926,7 +2068,7 @@ const makeAssets = (sb) => ({
 });
 async function boot() {
   let lib = null;
-  try { lib = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'); } catch (e) {}
+  try { lib = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm'); } catch (e) {}
   if (!lib) return practice();
   sb = lib.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
   let session = null;
@@ -1934,20 +2076,26 @@ async function boot() {
   acct = session?.user?.id || null; myEmail = session?.user?.email || null;
   try { const { data } = await sb.rpc('lms_status'); status0 = data || null; } catch (e) {}
   if (!acct || !status0?.me || status0.me.pending || !status0.me.active) { mode = 'live'; S.cat = null; renderAuthOnly(); return; }
-  db = makeDb(sb); assets = makeAssets(sb); ui.authed = true;
+  db = makeDb(sb, status0.me.role === 'admin'); assets = makeAssets(sb); ui.authed = true;
   let got = false;
   const timer = setTimeout(() => { if (!got) { mode = 'offline'; render(); } }, 10000);
   db.doc('lms/catalog').onSnapshot((snap) => {
     got = true; clearTimeout(timer);
     if (!snap.exists) { mode = 'empty'; render(); return; }
-    S.cat = clone(snap.data()); if (mode !== 'live') { mode = 'live'; autoJobs(); render(); } else { if (signed() && !ui.jobsRan) autoJobs(); softRender(); }
+    S.cat = clone(snap.data()); mergeMe(); if (mode !== 'live') { mode = 'live'; autoJobs(); render(); } else { if (signed() && !ui.jobsRan) autoJobs(); softRender(); }
     selfAssign();
   }, () => { clearTimeout(timer); mode = 'offline'; render(); });
   db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; ui.enrLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { if (!deepLink()) softRender(); selfAssign(); } }, () => {});
   db.collection('paths').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { const v = clone(x.data()); if (v && (v.path || v.profile)) m[x.id] = v; }); ui.pathsLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('paths/')) m[k.slice(6)] = pend[k]; S.paths = m; if (mode === 'live') softRender(); }, () => {});
   db.collection('docs').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); S.docs = m; if (mode === 'live') softRender(); }, () => {});
+  if (status0.me.role === 'learner') return;
   db.doc('lms/outbox').onSnapshot((snap) => { if (snap.exists) { S.outbox = clone(snap.data()).items || []; markFeedSeen('lms/outbox', S.outbox); if (mode === 'live') softRender(); } }, () => {});
   db.doc('lms/adminlog').onSnapshot((snap) => { if (snap.exists) { S.log = clone(snap.data()).items || []; markFeedSeen('lms/adminlog', S.log); if (mode === 'live') softRender(); } }, () => {});
+}
+function mergeMe() {
+  if (!S.cat || !status0 || !status0.me) return; const m = status0.me; S.cat.users = S.cat.users || [];
+  const i = S.cat.users.findIndex((u) => u.id === m.id);
+  if (i >= 0) { if (!S.cat.users[i].acct) S.cat.users[i] = { ...S.cat.users[i], ...m }; } else S.cat.users.push(m);
 }
 function renderAuthOnly() { $('#nav').innerHTML = ''; $('#who').innerHTML = ''; const m = $('#main'); m.innerHTML = vAuth(); const f = m.querySelector('input'); if (f && !f.value) f.focus(); }
 boot();
