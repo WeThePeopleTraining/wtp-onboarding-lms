@@ -1056,10 +1056,9 @@ const sampleChip = (c) => c.sample ? ' <span class="chip">Sample content</span>'
 
 const selfOk = () => (S.cat?.settings?.selfEnroll || 'yes') !== 'no';
 function vCatalog(u) {
-  const mineSb = u.role === 'learner' && enrs().find((x) => x.uid === u.id && SB_CIDS.includes(x.cid));
-  const pub = S.cat.courses.filter((c) => c.status === 'published' && !live(c).every((m) => !m.lessons.length) && !(mineSb && SB_CIDS.includes(c.id) && c.id !== mineSb.cid));
+  const pub = S.cat.courses.filter((c) => c.status === 'published' && !live(c).every((m) => !m.lessons.length) && sbFits(u, c.id));
   const groups = {}; for (const c of pub) (groups[c.track || 'Courses'] = groups[c.track || 'Courses'] || []).push(c);
-  let o = '<h1>Browse courses</h1><p class="meta">' + (selfOk() ? 'Start any course below. Courses your admin assigned also appear under My learning.' : 'These are the published courses. Ask your onboarding admin to assign the ones you need.') + '</p>';
+  let o = '<h1>Browse courses</h1><p class="meta">' + (selfOk() ? 'Start any course below. Courses your admin assigned also appear under My learning.' + (u.role === 'learner' ? ' You see the SkillBridge course that matches the day limit in your profile.' : '') : 'These are the published courses. Ask your onboarding admin to assign the ones you need.') + '</p>';
   for (const [g, list] of Object.entries(groups)) {
     o += (Object.keys(groups).length > 1 ? '<h2>' + h(g) + '</h2>' : '') + '<div class="grid" style="margin-top:12px">' + list.map((c) => {
       const e = enrs().find((x) => x.uid === u.id && x.cid === c.id), nL = allLessons(c).length, nQ = allLessons(c).filter((l) => l.type === 'quiz').length;
@@ -1255,6 +1254,12 @@ const ABC = 'ABCDEFGH';
 const SB_CIDS = ['tr180', 'tr120', 'tr90'];
 const sbCid = (lim) => lim === null || lim === undefined ? 'tr180' : lim <= 90 ? 'tr90' : lim <= 120 ? 'tr120' : 'tr180';
 const sbTitle = (lim) => 'SkillBridge ' + { tr90: '90', tr120: '120', tr180: '180' }[sbCid(lim)] + '-Day';
+const sbFits = (x, cid) => {
+  if (!SB_CIDS.includes(cid) || !x || x.role !== 'learner') return true;
+  if (enrs().some((e) => e.uid === x.id && e.cid === cid)) return true;
+  const pf = PF(x.id) || {}, lim = sbLimit(pf.service, pf.grade);
+  return lim === null ? false : sbCid(lim) === cid;
+};
 const qText = (t) => String(t || '').replace(/^\s*\[[A-Za-z]{1,4}\d+(?:\.\d+)*[a-z]?\]\s*/, '');
 const kcSolved = (r) => !!(r && (r.ok || r.solved));
 function kcOrder(uid, ck) {
@@ -1362,6 +1367,7 @@ function deepLink() {
     const c = Cc(m[2]);
     if (!c || c.status === 'archived') { toast('That course is not available.'); return true; }
     let e = enrs().find((y) => y.uid === x.id && y.cid === c.id);
+    if (!e && !sbFits(x, c.id)) { toast('That SkillBridge course does not match the day limit in your profile.'); return true; }
     if (!e && c.status === 'published') { assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); e = enrs().find((y) => y.uid === x.id && y.cid === c.id); }
     if (!e) { toast(c.status === 'draft' ? 'That course is not published yet.' : 'You do not have that course.'); return true; }
     ui.eid = e.id; ui.lid = m[3] && findLesson(c, m[3]) ? m[3] : (nextLesson(e)?.id || ''); ui.justDone = ''; go('lesson'); return true;
@@ -1785,7 +1791,7 @@ document.addEventListener('click', async (ev) => {
     case 'learner': ui.learner = t.dataset.u; return go('learner');
     case 'assignOpen': ui.assignOpen = true; render(); $('#as-c')?.focus(); return;
     case 'assignTo': { ui.learner = t.dataset.u; go('learner'); ui.assignOpen = true; render(); $('#as-c')?.focus(); return; }
-    case 'enroll': { const c = Cc(t.dataset.c), x = me(); if (!c || !x || !selfOk()) return; if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
+    case 'enroll': { const c = Cc(t.dataset.c), x = me(); if (!c || !x || !selfOk()) return; if (!sbFits(x, c.id)) return toast('That SkillBridge course does not match the day limit in your profile.'); if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
     case 'assignClose': ui.assignOpen = false; return render();
     case 'clearF': ui.f = { course: '', cohort: '', role: '', status: '', dateOn: 'assigned', from: '', to: '' }; return render();
     case 'csv': case 'copyCsv': { const rows = reportRows(); const txt = csvOf([RCOLS, ...rows.map(rowVals)]); if (a === 'copyCsv') { try { await navigator.clipboard.writeText(txt); toast('Copied ' + rows.length + ' rows.'); } catch (e) { toast('Copy was blocked by the browser.'); } return; } await save('onboarding-report-' + today() + '.csv', txt, txt); return; }
