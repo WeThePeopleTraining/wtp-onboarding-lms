@@ -616,7 +616,7 @@ function limWarn(pf) {
 }
 function onbLimUpdate() {
   const f = $('#onb'); if (!f || !$('#ob-lim')) return; const pf = onbRead(f), lim = sbLimit(pf.service, pf.grade), w = limWarn(pf);
-  $('#ob-lim').innerHTML = (lim !== null ? '<b>Your SkillBridge limit: ' + h(limitText(lim)) + '.</b> Your course: ' + sbTitle(lim) + '. Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (w ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(w) + '</div>' : '');
+  $('#ob-lim').innerHTML = (lim !== null ? '<b>Your SkillBridge limit: ' + h(limitText(lim)) + '.</b> Recommended course: ' + sbTitle(lim) + ' (every course stays open to you). Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (w ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(w) + '</div>' : '');
 }
 function pfMissing(pf) {
   if (!pf) return ['everything'];
@@ -641,7 +641,7 @@ function onbForm(u, pf, editing) {
   o += '<h2>Why are you enrolling?</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Choose everything that applies. Your answers decide which tasks appear on your dashboard.</legend><div style="display:grid;gap:6px">' + REASONS.map(([v, t]) => '<label class="check"><input type="checkbox" name="reasons" value="' + v + '"' + ((pf.reasons || []).includes(v) ? ' checked' : '') + '> ' + h(t) + '</label>').join('') + '</div></fieldset>';
   o += '<h2>Your service</h2><div class="fields">' + sel('service', 'Service', SERVICES, pf.service, true) + sel('grade', 'Pay grade', GRADES, pf.grade, true) + sel('sepType', 'Separation type', SEPTYPES, pf.sepType, true) + '</div>';
   const lw = limWarn(pf);
-  o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Your course: ' + sbTitle(lim) + '. Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (lw ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(lw) + '</div>' : '') + '</div>';
+  o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Recommended course: ' + sbTitle(lim) + ' (every course stays open to you). Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (lw ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(lw) + '</div>' : '') + '</div>';
   o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep) + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
   o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20" data-optional') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
   o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest (if not listed)', 'text', pf.careerOther, ' maxlength="120" data-optional') + '</div>';
@@ -1058,12 +1058,12 @@ const selfOk = () => (S.cat?.settings?.selfEnroll || 'yes') !== 'no';
 function vCatalog(u) {
   const pub = S.cat.courses.filter((c) => c.status === 'published' && !live(c).every((m) => !m.lessons.length) && sbFits(u, c.id));
   const groups = {}; for (const c of pub) (groups[c.track || 'Courses'] = groups[c.track || 'Courses'] || []).push(c);
-  let o = '<h1>Browse courses</h1><p class="meta">' + (selfOk() ? 'Start any course below. Courses your admin assigned also appear under My learning.' + (u.role === 'learner' ? ' You see the SkillBridge course that matches the day limit in your profile.' : '') : 'These are the published courses. Ask your onboarding admin to assign the ones you need.') + '</p>';
+  let o = '<h1>Browse courses</h1><p class="meta">' + (selfOk() ? 'Start any course below. Courses your admin assigned also appear under My learning.' + (u.role === 'learner' ? ' Every course is open to you. The SkillBridge course marked Recommended matches the day limit in your profile.' : '') : 'These are the published courses. Ask your onboarding admin to assign the ones you need.') + '</p>';
   for (const [g, list] of Object.entries(groups)) {
     o += (Object.keys(groups).length > 1 ? '<h2>' + h(g) + '</h2>' : '') + '<div class="grid" style="margin-top:12px">' + list.map((c) => {
       const e = enrs().find((x) => x.uid === u.id && x.cid === c.id), nL = allLessons(c).length, nQ = allLessons(c).filter((l) => l.type === 'quiz').length;
       const btn = e ? '<button class="sm' + (e.completedAt ? ' ghost' : '') + '" data-a="openC" data-e="' + h(e.id) + '">' + (e.completedAt ? 'Review' : Object.keys(e.lp).length ? 'Continue' : 'Start course') + '<span class="sr"> ' + h(c.title) + '</span></button>' : selfOk() ? '<button class="sm" data-a="enroll" data-c="' + h(c.id) + '">Start course<span class="sr"> ' + h(c.title) + '</span></button>' : '';
-      return '<article class="panel"><div class="spread"><h3 style="margin:0">' + h(c.title) + '</h3>' + (e ? chip(status(e)) : '') + '</div><p style="margin:.5em 0">' + h(c.desc || '') + '</p><div class="spread"><span class="meta">' + live(c).length + ' modules · ' + nL + ' lessons' + (nQ ? ' · ' + nQ + ' quizzes' : '') + ' · about ' + c.mins + ' min' + (c.hours ? ' · ' + c.hours + ' program hours' : '') + '</span>' + btn + '</div></article>';
+      return '<article class="panel"><div class="spread"><h3 style="margin:0">' + h(c.title) + (sbRecommended(u, c.id) ? ' <span class="chip st-Completed">Recommended</span>' : '') + '</h3>' + (e ? chip(status(e)) : '') + '</div><p style="margin:.5em 0">' + h(c.desc || '') + '</p><div class="spread"><span class="meta">' + live(c).length + ' modules · ' + nL + ' lessons' + (nQ ? ' · ' + nQ + ' quizzes' : '') + ' · about ' + c.mins + ' min' + (c.hours ? ' · ' + c.hours + ' program hours' : '') + '</span>' + btn + '</div></article>';
     }).join('') + '</div>';
   }
   if (!pub.length) o += '<div class="empty">No published courses yet.</div>';
@@ -1254,9 +1254,9 @@ const ABC = 'ABCDEFGH';
 const SB_CIDS = ['tr180', 'tr120', 'tr90'];
 const sbCid = (lim) => lim === null || lim === undefined ? 'tr180' : lim <= 90 ? 'tr90' : lim <= 120 ? 'tr120' : 'tr180';
 const sbTitle = (lim) => 'SkillBridge ' + { tr90: '90', tr120: '120', tr180: '180' }[sbCid(lim)] + '-Day';
-const sbFits = (x, cid) => {
-  if (!SB_CIDS.includes(cid) || !x || x.role !== 'learner') return true;
-  if (enrs().some((e) => e.uid === x.id && e.cid === cid)) return true;
+const sbFits = () => true;
+const sbRecommended = (x, cid) => {
+  if (!SB_CIDS.includes(cid) || !x) return false;
   const pf = PF(x.id) || {}, lim = sbLimit(pf.service, pf.grade);
   return lim === null ? false : sbCid(lim) === cid;
 };
