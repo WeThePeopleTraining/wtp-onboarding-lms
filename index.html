@@ -146,7 +146,7 @@ tr.click{cursor:pointer}
 .pmain{min-height:60vh}
 .ptitle{margin-top:4px}
 .viewer{position:relative;background:#081525;border-radius:10px;overflow:hidden;min-height:240px;box-shadow:0 0 0 1px var(--line)}
-.viewer canvas{display:block;margin:0 auto}.viewer .plinks{position:absolute}.viewer .plinks a{position:absolute;display:block;border-radius:3px}.viewer .plinks a:hover,.viewer .plinks a:focus{background:rgba(255,255,255,.18);outline:2px solid #fff}.viewer .fsbtn{position:absolute;right:8px;bottom:8px;opacity:.85}.viewer:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}.viewer:fullscreen canvas{margin:auto}
+.viewer canvas{display:block;margin:0 auto}.viewer .plinks{position:absolute}.viewer .plinks a{position:absolute;display:block;border-radius:3px}.viewer .plinks a:hover,.viewer .plinks a:focus{background:rgba(255,255,255,.18);outline:2px solid #fff}.viewer .fsbtn{min-width:44px;padding:0 10px}.rotate-hint{display:none;margin:6px 0 0}@media(max-width:600px) and (orientation:portrait){.rotate-hint{display:block}}.viewer:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}.viewer:fullscreen canvas{margin:auto}
 .viewer:has(.vmsg:empty){min-height:0}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;pointer-events:none}
 .vmsg:empty{display:none}
@@ -456,20 +456,22 @@ function dueOne(uid, du) {
   const base = st.due.from === 'sep' ? dt.sep : st.due.from === 'mid' ? mid : st.due.from === 'chosen' ? isoDate(pr?.at) : dt.start;
   return base ? addDays(base, +st.due.days) : '';
 }
+/* A task that was already past due on the day the member joined is "Catch up", not "Overdue" (they were never late with us) */
+function lateOr(uid, d) { if (!d || d >= today()) return ''; const j = isoDate(PR(uid)?.at); return j && d < j ? 'catch' : 'late'; }
 function stepState(uid, st) {
   const ms = PR(uid)?.ms?.[st.id];
   if (st.kind === 'course' && stepCourses(st).length) {
     const es = enrOf(uid).filter((e) => (st.cids || []).includes(e.cid));
     if (es.some((e) => e.completedAt)) return 'done';
     if (es.some((e) => Object.keys(e.lp || {}).length || (e.attempts || []).length)) return 'active';
-    const d = dueOf(uid, st); return d && d < today() ? 'late' : '';
+    return lateOr(uid, dueOf(uid, st));
   }
   if (ms?.state === 'done') return 'done';
-  const d = dueOf(uid, st); if (d && d < today()) return 'late';
+  const lt = lateOr(uid, dueOf(uid, st)); if (lt) return lt;
   return st.kind === 'checkin' && ms?.state === 'booked' ? 'booked' : '';
 }
-const STEP_LABEL = { done: 'Done', active: 'In progress', late: 'Overdue', booked: 'Booked', '': 'To do' };
-const stepChip = (s) => '<span class="chip ' + ({ done: 'st-Completed', active: 'st-Inprogress', booked: 'st-Inprogress', late: 'st-Overdue', '': 'st-Notstarted' }[s]) + '">' + STEP_LABEL[s] + '</span>';
+const STEP_LABEL = { done: 'Done', active: 'In progress', late: 'Overdue', catch: 'Catch up', booked: 'Booked', '': 'To do' };
+const stepChip = (s) => '<span class="chip ' + ({ done: 'st-Completed', active: 'st-Inprogress', booked: 'st-Inprogress', late: 'st-Overdue', catch: 'ai', '': 'st-Notstarted' }[s]) + '">' + STEP_LABEL[s] + '</span>';
 function pathProgress(uid) {
   const pr = PR(uid); const p = pr && pathById(pr.path); if (!p) return null;
   const items = pathItems(uid), states = items.map((st) => stepState(uid, st));
@@ -615,13 +617,14 @@ function onbMarkMissing() {
   flag(f.querySelector('fieldset:has([name=careers])'), !(pf.careers || []).length && !String(pf.careerOther || '').trim());
   if (first) first.scrollIntoView({ block: 'center' });
 }
+const myLimit = (pf) => (pf && +pf.approved > 0) ? +pf.approved : sbLimit(pf?.service, pf?.grade);
 function limWarn(pf) {
-  const lim = sbLimit(pf.service, pf.grade); if (lim === null || !pf.start || !pf.sep || pf.startUnsure) return '';
+  const lim = myLimit(pf); if (lim === null || !pf.start || !pf.sep || pf.startUnsure) return '';
   const days = Math.round((new Date(pf.sep) - new Date(pf.start)) / 864e5) - (+pf.leave || 0);
-  return days > lim ? 'Your dates give ' + days + ' days of SkillBridge (start to separation, minus ' + (+pf.leave || 0) + ' days of terminal leave), more than your limit of ' + lim + ' days. Move your start date to ' + fmtD(addDays(pf.sep, -(lim + (+pf.leave || 0)))) + ' or later, or confirm an exception with your command.' : '';
+  return days > lim ? 'Your dates give ' + days + ' days of SkillBridge (start to separation, minus ' + (+pf.leave || 0) + ' days of terminal leave), more than your limit of ' + lim + ' days' + (+pf.approved > 0 ? ' (the limit you entered)' : ' (the usual limit for your service and pay grade; if your command approved more, enter it in "Days my command approved")') + '. Move your start date to ' + fmtD(addDays(pf.sep, -(lim + (+pf.leave || 0)))) + ' or later, or confirm an exception with your command.' : '';
 }
 function onbLimUpdate() {
-  const f = $('#onb'); if (!f || !$('#ob-lim')) return; const pf = onbRead(f), lim = sbLimit(pf.service, pf.grade), w = limWarn(pf);
+  const f = $('#onb'); if (!f || !$('#ob-lim')) return; const pf = onbRead(f), lim = myLimit(pf), w = limWarn(pf);
   $('#ob-lim').innerHTML = (lim !== null ? '<b>Your SkillBridge limit: ' + h(limitText(lim)) + '.</b> Recommended course: ' + sbTitle(lim) + ' (every course stays open to you). Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (w ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(w) + '</div>' : '');
 }
 function pfMissing(pf) {
@@ -641,14 +644,14 @@ function onbForm(u, pf, editing) {
   const dr = onbDraft(u.id); pf = dr ? { ...(pf || {}), ...Object.fromEntries(Object.entries(dr).filter(([, v]) => v !== '' && !(Array.isArray(v) && !v.length) && v !== false)) } : pf || {};
   const sel = (id, label, opts, val) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><select id="ob-' + id + '" name="' + id + '"><option value="">Choose</option>' + opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return '<option value="' + h(v) + '"' + (String(val || '') === v ? ' selected' : '') + '>' + h(t) + '</option>'; }).join('') + '</select></div>';
   const inp = (id, label, type, val, extra) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><input id="ob-' + id + '" name="' + id + '" type="' + type + '" value="' + h(val ?? '') + '"' + (extra || '') + '' + '></div>';
-  const lim = sbLimit(pf.service, pf.grade);
+  const lim = myLimit(pf);
   let o = '<form id="onb" data-u="' + h(u.id) + '" class="panel" style="margin-top:16px">';
   o += '<h2 style="margin-top:0">About you</h2><p class="meta">We never ask for your Social Security number, DoD ID or date of birth. Don’t enter them anywhere on this site.</p><div class="fields">' + inp('name', 'Name', 'text', u.name, ' disabled') + inp('email', 'Preferred email', 'email', pf.email || u.email, ' maxlength="120"') + inp('phone', 'Phone', 'tel', pf.phone, ' maxlength="30"') + '</div>';
   o += '<h2>Why are you enrolling?</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Choose everything that applies. Your answers decide which tasks appear on your dashboard.</legend><div style="display:grid;gap:6px">' + REASONS.map(([v, t]) => '<label class="check"><input type="checkbox" name="reasons" value="' + v + '"' + ((pf.reasons || []).includes(v) ? ' checked' : '') + '> ' + h(t) + '</label>').join('') + '</div></fieldset>';
   o += '<h2>Your service</h2><div class="fields">' + sel('service', 'Service', SERVICES, pf.service, true) + sel('grade', 'Pay grade', GRADES, pf.grade, true) + sel('sepType', 'Separation type', SEPTYPES, pf.sepType, true) + '</div>';
   const lw = limWarn(pf);
   o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Recommended course: ' + sbTitle(lim) + ' (every course stays open to you). Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (lw ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(lw) + '</div>' : '') + '</div>';
-  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep) + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
+  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep) + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('approved', 'Days my command approved (optional)', 'number', pf.approved, ' min="1" max="180"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
   o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20" data-optional') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
   o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest (if not listed)', 'text', pf.careerOther, ' maxlength="120" data-optional') + '</div>';
   o += '<h2>Transition status</h2><div class="fields">' + sel('tap', 'TAP initial counseling done?', [['yes', 'Yes'], ['no', 'Not yet']], pf.tap) + inp('tapDate', 'TAP counseling date (if done)', 'date', pf.tapDate, ' data-optional') + sel('claim', 'VA disability claim', [['filed', 'Filed'], ['not', 'Not filed yet'], ['declined', 'Decided not to file']], pf.claim) + inp('heard', 'How did you hear about We The People?', 'text', pf.heard, ' maxlength="120"') + '</div>';
@@ -665,13 +668,13 @@ function vProfile(u) {
 }
 function profilePanel(p) {
   const pf = PF(p.id); if (!pf || pf.skipped) return '';
-  const lim = sbLimit(pf.service, pf.grade), sep = SEPTYPES.find((x) => x[0] === pf.sepType);
-  const rows = [['Service', [pf.service, pf.grade].filter(Boolean).join(', ')], ['Separation', [sep && sep[1], pf.sep && fmtD(pf.sep)].filter(Boolean).join(' · ')], ['SkillBridge start', pf.startUnsure ? 'Not sure yet' : pf.start ? fmtD(pf.start) : ''], ['Enrolling to', (pf.reasons || []).map((r) => (REASONS.find((x) => x[0] === r) || [r, r])[1]).join('; ')], ['SkillBridge limit', limitText(lim)], ['Terminal leave', pf.leave ? pf.leave + ' days' : ''], ['Installation', [pf.base, pf.state].filter(Boolean).join(', ')], ['Dependents', pf.deps === 'yes' ? 'Yes' + (pf.depCount ? ', ' + pf.depCount : '') : pf.deps === 'no' ? 'No' : ''], ['Education', pf.edu], ['Career interests', [...(pf.careers || []), pf.careerOther].filter(Boolean).join(', ')], ['TAP counseling', pf.tap === 'yes' ? 'Done' + (pf.tapDate ? ' ' + fmtD(pf.tapDate) : '') : pf.tap === 'no' ? 'Not yet' : ''], ['VA claim', { filed: 'Filed', not: 'Not filed yet', declined: 'Decided not to file' }[pf.claim] || ''], ['Contact', [pf.email, pf.phone].filter(Boolean).join(' · ')], ['Heard about WTP', pf.heard], ['Updated', fmtT(pf.at)]].filter((r) => r[1]);
+  const lim = myLimit(pf), sep = SEPTYPES.find((x) => x[0] === pf.sepType);
+  const rows = [['Service', [pf.service, pf.grade].filter(Boolean).join(', ')], ['Separation', [sep && sep[1], pf.sep && fmtD(pf.sep)].filter(Boolean).join(' · ')], ['SkillBridge start', pf.startUnsure ? 'Not sure yet' : pf.start ? fmtD(pf.start) : ''], ['Enrolling to', (pf.reasons || []).map((r) => (REASONS.find((x) => x[0] === r) || [r, r])[1]).join('; ')], ['SkillBridge limit', limitText(lim) + (+pf.approved > 0 ? ' (approved by command)' : '')], ['Terminal leave', pf.leave ? pf.leave + ' days' : ''], ['Installation', [pf.base, pf.state].filter(Boolean).join(', ')], ['Dependents', pf.deps === 'yes' ? 'Yes' + (pf.depCount ? ', ' + pf.depCount : '') : pf.deps === 'no' ? 'No' : ''], ['Education', pf.edu], ['Career interests', [...(pf.careers || []), pf.careerOther].filter(Boolean).join(', ')], ['TAP counseling', pf.tap === 'yes' ? 'Done' + (pf.tapDate ? ' ' + fmtD(pf.tapDate) : '') : pf.tap === 'no' ? 'Not yet' : ''], ['VA claim', { filed: 'Filed', not: 'Not filed yet', declined: 'Decided not to file' }[pf.claim] || ''], ['Contact', [pf.email, pf.phone].filter(Boolean).join(' · ')], ['Heard about WTP', pf.heard], ['Updated', fmtT(pf.at)]].filter((r) => r[1]);
   return '<section class="panel soft" style="margin:16px 0"><h2 style="margin-top:0">Onboarding profile</h2><dl class="kv">' + rows.map(([k, v]) => '<dt>' + h(k) + '</dt><dd>' + h(v) + '</dd>').join('') + '</dl></section>';
 }
 function onbRead(f) {
   const fd = new FormData(f), g = (k) => String(fd.get(k) || '').trim();
-  return { service: g('service'), grade: g('grade'), sepType: g('sepType'), reasons: fd.getAll('reasons').map(String).filter((r) => REASONS.some((x) => x[0] === r)), sep: g('sep'), start: fd.get('startUnsure') ? '' : g('start'), startUnsure: !!fd.get('startUnsure'), leave: g('leave'), base: g('base').slice(0, 80), state: g('state').slice(0, 40), deps: g('deps'), depCount: g('deps') === 'yes' ? g('depCount') : '', edu: g('edu'), careers: fd.getAll('careers').map(String).filter((c) => CAREERS.includes(c)), careerOther: g('careerOther').slice(0, 120), tap: g('tap'), tapDate: g('tap') === 'yes' ? g('tapDate') : '', claim: g('claim'), heard: g('heard').slice(0, 120), email: g('email').slice(0, 120), phone: g('phone').slice(0, 30), at: nowTs() };
+  return { service: g('service'), grade: g('grade'), sepType: g('sepType'), reasons: fd.getAll('reasons').map(String).filter((r) => REASONS.some((x) => x[0] === r)), sep: g('sep'), start: fd.get('startUnsure') ? '' : g('start'), startUnsure: !!fd.get('startUnsure'), leave: g('leave'), approved: g('approved'), base: g('base').slice(0, 80), state: g('state').slice(0, 40), deps: g('deps'), depCount: g('deps') === 'yes' ? g('depCount') : '', edu: g('edu'), careers: fd.getAll('careers').map(String).filter((c) => CAREERS.includes(c)), careerOther: g('careerOther').slice(0, 120), tap: g('tap'), tapDate: g('tap') === 'yes' ? g('tapDate') : '', claim: g('claim'), heard: g('heard').slice(0, 120), email: g('email').slice(0, 120), phone: g('phone').slice(0, 30), at: nowTs() };
 }
 const onbKey = (uid) => 'wtp-onb-draft-' + uid;
 function onbDraft(uid) { try { return JSON.parse(localStorage.getItem(onbKey(uid)) || 'null'); } catch { return null; } }
@@ -690,7 +693,7 @@ function saveOnboarding(f, u) {
   if (!complete) { toast('Saved. Still needed: ' + miss.join(', ') + '.'); ui.onbRedraw = true; render(); onbMarkMissing(); return; }
   if (limWarn(pf)) toast('Saved. Check your dates: they go past your SkillBridge day limit.');
   if (first0 && u.role === 'learner') {
-    const lim = sbLimit(pf.service, pf.grade), cid = onlyVb ? 'vb' : sbCid(lim), c = Cc(cid);
+    const lim = myLimit(pf), cid = onlyVb ? 'vb' : sbCid(lim), c = Cc(cid);
     if (c && c.status === 'published' && !enrOf(u.id).some((e) => e.cid === cid || (cid !== 'vb' && SB_CIDS.includes(e.cid)))) assign(cid, [u.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 120 ? 180 : lim > 90 ? 120 : 90));
     for (const a of notifyList()) mail('Onboarding', a.email, u.name + ' completed their profile', u.name + ' (' + pf.service + ', ' + pf.grade + ') completed their profile. Separation date ' + fmtD(pf.sep) + '. SkillBridge limit: ' + limitText(lim) + '.');
     adminLog(u.name + ' completed their profile');
@@ -711,6 +714,8 @@ try { ui.me = localStorage.getItem('wtp-me') || ''; } catch (e) {}
 const pend = {}; const busy = {};
 const sentFeed = { 'lms/outbox': new Set(), 'lms/adminlog': new Set() };
 function markFeedSeen(path, items) { for (const x of items || []) sentFeed[path].add(JSON.stringify(x)); }
+const retries = {};
+addEventListener('beforeunload', (ev) => { if (Object.keys(retries).some((k) => retries[k])) { ev.preventDefault(); ev.returnValue = ''; } });
 function put(path, data) {
   if (!db || !canWrite) return;
   if (sentFeed[path] && signed()?.role !== 'admin') {
@@ -728,8 +733,15 @@ function put(path, data) {
       try { await db.doc(path).set(body); } catch (e) {
         if (e && e.code === '42501') toast('You don\'t have permission to change that.');
         else if (e && e.code === 'quota_exceeded') toast('Storage is full: ' + (e.message || ''));
-        else toast('Could not save. Check your connection.');
+        else {
+          if (pend[path] === undefined) pend[path] = body;
+          retries[path] = (retries[path] || 0) + 1;
+          if (retries[path] === 1) toast('Not saved yet. Retrying when your connection is back…');
+          await new Promise((r) => { const t = setTimeout(r, Math.min(30000, 2000 * 2 ** (retries[path] - 1))); addEventListener('online', () => { clearTimeout(t); r(); }, { once: true }); });
+          continue;
+        }
       }
+      if (retries[path]) { retries[path] = 0; toast('Saved.'); }
     }
     busy[path] = false;
   })();
@@ -972,7 +984,7 @@ async function save(filename, data, copyText) {
   if (copyText) { try { await navigator.clipboard.writeText(copyText); toast('Downloads are not available here, so the data was copied to your clipboard.'); return; } catch (e) {} }
   toast('This browser blocked the download.');
 }
-function csvOf(rows) { return rows.map((r) => r.map((v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
+function csvOf(rows) { return rows.map((r) => r.map((v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?%?$/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
 function reportRows() {
   const f = ui.f;
   return enrs().filter((e) => {
@@ -1180,7 +1192,7 @@ function vLesson(u) {
   else if (l.type === 'ack') body += ackView(e, l, u);
   else {
     if (l.type === 'document' && hasPdf(l)) {
-      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdflinks" class="plinks"></div><div id="pdfmsg" class="vmsg">Loading…</div><button type="button" class="sm plain fsbtn" data-a="pdfFs" title="Full screen (Esc to exit)">⛶ Full screen</button></div><div id="kc" class="kc" hidden aria-live="polite"></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span id="pgn" class="num" aria-live="polite"></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
+      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdflinks" class="plinks"></div><div id="pdfmsg" class="vmsg">Loading…</div></div><p class="rotate-hint meta">Tip: turn your phone sideways or tap Full screen to read the slides.</p><div id="kc" class="kc" hidden aria-live="polite"></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span class="row" style="gap:8px"><span id="pgn" class="num" aria-live="polite"></span><button type="button" class="sm plain fsbtn" data-a="pdfFs" title="Full screen (Esc to exit)">⛶<span class="sr"> Full screen</span></button></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
       if (l.body && !l.gen) body += '<div class="body">' + para(l.body) + '</div>';
     } else if (isVid(l)) {
       body += '<video id="vid" controls playsinline preload="metadata" src="' + h(l.asset.url) + '"></video>' + (l.body ? '<details class="panel soft" style="margin-top:12px"><summary><b>Transcript</b></summary><div class="body">' + para(l.body) + '</div></details>' : '');
@@ -1262,7 +1274,7 @@ const sbTitle = (lim) => 'SkillBridge ' + { tr90: '90', tr120: '120', tr180: '18
 const sbFits = () => true;
 const sbRecommended = (x, cid) => {
   if (!SB_CIDS.includes(cid) || !x) return false;
-  const pf = PF(x.id) || {}, lim = sbLimit(pf.service, pf.grade);
+  const pf = PF(x.id) || {}, lim = myLimit(pf);
   return lim === null ? false : sbCid(lim) === cid;
 };
 const qText = (t) => String(t || '').replace(/^\s*\[[A-Za-z]{1,4}\d+(?:\.\d+)*[a-z]?\]\s*/, '');
@@ -1359,7 +1371,7 @@ function deepLink() {
     const deck = m[1], has = (c) => c && allLessons(c).find((l) => l.deck === deck);
     let e = enrs().find((y) => y.uid === x.id && SB_CIDS.includes(y.cid) && has(Cc(y.cid)));
     if (!e) {
-      const pf = PF(x.id) || {}, lim = sbLimit(pf.service, pf.grade), cid = sbCid(lim), c = Cc(cid);
+      const pf = PF(x.id) || {}, lim = myLimit(pf), cid = sbCid(lim), c = Cc(cid);
       if (!has(c)) { toast('That lesson is not available.'); return true; }
       e = enrs().find((y) => y.uid === x.id && y.cid === cid);
       if (!e && c.status === 'published') { assign(cid, [x.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 120 ? 180 : lim > 90 ? 120 : 90)); e = enrs().find((y) => y.uid === x.id && y.cid === cid); }
@@ -1499,7 +1511,8 @@ function vCerts(u) {
 }
 /* ----- sign in and create account (Supabase accounts) ----- */
 const linkedUser = () => users().find((u) => u.acct && u.acct === acct);
-async function endSession() { ui.authed = false; ui.preview = ''; ui.view = ''; try { await sb.auth.signOut(); } catch (e) {} location.reload(); }
+function clearLocal() { try { for (const k of Object.keys(localStorage)) if (/^wtp-(cat-cache|onb-draft)-/.test(k)) localStorage.removeItem(k); } catch (e) {} }
+async function endSession() { clearLocal(); ui.authed = false; ui.preview = ''; ui.view = ''; try { await sb.auth.signOut(); } catch (e) {} location.reload(); }
 function autoAssignNew(x) {
   const due = (c) => addDays(today(), +c.autoDueDays || 14);
   for (const c of S.cat.courses.filter((c) => c.status === 'published' && c.autoAssign)) if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], due(c));
@@ -1745,7 +1758,7 @@ document.addEventListener('click', async (ev) => {
   const u = me();
   switch (a) {
     case 'go': return go(t.dataset.v);
-    case 'pdfFs': { const v = $('#viewer'); if (!v) return; if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen().catch(() => toast('Full screen is not available in this browser.')); return; }
+    case 'pdfFs': { const v = $('#viewer'); if (!v) return; if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen().then(() => { try { screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {} }).catch(() => toast('Full screen is not available in this browser.')); return; }
     case 'onbCancel': { const u = me(); try { localStorage.removeItem(onbKey(u.id)); } catch {} ui.onbRedraw = true; render(); toast('Changes discarded.'); return; }
     case 'endPreview': ui.preview = ''; ui.view = ''; return render();
     case 'invite': { const x = U(t.dataset.u); if (!x.invite) x.invite = code6(); saveCat(); inviteMail(x); adminLog('Sent invite to ' + x.name); render(); return toast('Invite for ' + x.name + ' is in the Email outbox.'); }
@@ -1950,7 +1963,7 @@ document.addEventListener('change', async (ev) => {
   if (t.id === 'kc-c') { ui.kcC = t.value; return render(); }
   if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
   if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
-  if (['ob-service', 'ob-grade', 'ob-start', 'ob-sep', 'ob-leave'].includes(t.id) || t.name === 'startUnsure') { onbLimUpdate(); return; }
+  if (['ob-service', 'ob-grade', 'ob-start', 'ob-sep', 'ob-leave', 'ob-approved'].includes(t.id) || t.name === 'startUnsure') { onbLimUpdate(); return; }
   if (d.tk !== undefined) { const x = me(); if (!x || !PR(x.id)) return; setTask(x.id, d.tk, t.checked, false); return render(); }
   if (d.pd !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr) return; pr.dates = { ...(pr.dates || {}), [d.pd]: t.value }; savePath(pr); return render(); }
   if (d.tn !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr || !pr.ms?.[d.tn]) return; pr.ms[d.tn] = { ...pr.ms[d.tn], note: t.value.trim().slice(0, 500) }; savePath(pr); toast('Note saved.'); return; }
@@ -2025,7 +2038,7 @@ function makeDb(sb, isAdmin) {
     if (cached && cached.at === meta.updated_at && cached.data) return snap('catalog', { data: cached.data });
     const { data, error } = await sb.from('kv').select('data,updated_at').eq('path', catPath).maybeSingle();
     if (error) throw error;
-    try { localStorage.setItem(CK, JSON.stringify({ at: data.updated_at, data: data.data })); } catch (e) { try { localStorage.removeItem(CK); } catch (x) {} }
+    try { if (catPath === 'lms/public') localStorage.setItem(CK, JSON.stringify({ at: data.updated_at, data: data.data })); else localStorage.removeItem(CK); } catch (e) { try { localStorage.removeItem(CK); } catch (x) {} }
     return snap('catalog', data);
   }
   async function getDoc(path) {
