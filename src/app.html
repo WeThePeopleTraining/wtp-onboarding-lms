@@ -3,85 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>We The People Onboarding</title>
+<title>We The People Advisor Group · Onboarding</title>
+<meta name="theme-color" content="#13243A">
+<link rel="icon" type="image/svg+xml" href="brand/wtp-icon.svg">
+<link rel="apple-touch-icon" href="brand/wtp-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <style>
-/* VOICE work: a calm training record for people moving from service to civilian work
-   IDEA the training jacket: every course a ribbon of progress, every action a dated entry
-   PICTURE the learner's ribbon rack of courses; the admin's stacked completion bars
-   COLOUR the US flag: Old Glory blue #0A3161 band and fills, Old Glory red #B31942 stripes and overdue, white ground
-   TYPE Public Sans (the US federal design system face) 800 for titles, 400/600 for text
-   LAYOUT blue header band with role switcher, tabs, then the working view; one column under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1522);--ink:light-dark(#0f1b2d,#e7ecf4);--mute:light-dark(#4d5b6e,#a3b0c2);--line:light-dark(#d8dee8,#2a3649);--soft:light-dark(#f1f4f9,#141f30);--blue:light-dark(#0a3161,#7fa3e6);--band:light-dark(#0a3161,#08254a);--blue2:light-dark(#a8bbdb,#34548c);--red:light-dark(#b31942,#ff7390);--redbg:light-dark(#fdebee,#3a1520);--slate:light-dark(#c9d1dc,#3a475b);--card:light-dark(#ffffff,#111b2a)}
+/* VOICE a trusted senior NCO: calm, direct, specific, on the member's side (We The People Advisor Group brand kit, Dec 2026)
+   COLOUR ink #081525, navy #13243A (primary), gold #C6A15B (accents on dark), dark gold #92713B (gold on light), burgundy #8B2834 (overdue/alerts only), slate #526174, mist #A8B6C5, cream #F7F5F0
+   TYPE Georgia for headlines (one gold italic accent word), Inter for everything else
+   LOGO the WtP script monogram only; the US flag is never part of the logo */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#081525);--ink:light-dark(#081525,#f2efe8);--mute:light-dark(#526174,#a8b6c5);--line:light-dark(#e2ddd2,#24344d);--soft:light-dark(#efebe2,#0f1e33);--blue:light-dark(#13243a,#c6a15b);--band:light-dark(#13243a,#0b192c);--blue2:light-dark(#a8b6c5,#3a4d68);--red:light-dark(#8b2834,#e3828c);--redbg:light-dark(#f6e8ea,#331a20);--slate:light-dark(#d9d3c6,#2a3a52);--card:light-dark(#ffffff,#0f1e33);--gold:#c6a15b;--gold2:light-dark(#92713b,#d9b97a);--onblue:light-dark(#fff,#081525)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(28px,4vw,40px);font-weight:800}
-h2{font-size:22px;font-weight:800;margin-top:1.4em}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,40px);font-weight:400}
+h1 em,h2 em,.signin h2 em{font-style:italic;color:var(--gold2)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:400;margin-top:1.4em}
 h3{font-size:17px;font-weight:700}
 p{margin:.4em 0 .9em;max-width:70ch}
 a{color:var(--blue)}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:light-dark(#fff,#08254a);font-weight:600;cursor:pointer}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--onblue);font-weight:700;cursor:pointer}
 button.ghost{background:transparent;color:var(--blue)}
 button.plain{background:transparent;border-color:var(--line);color:var(--ink)}
 button.danger{background:var(--red);border-color:var(--red)}
 button.sm{min-height:36px;padding:0 12px;font-size:14px}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--mute);border-radius:8px;background:var(--card);width:100%}
 textarea{min-height:110px;resize:vertical}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--blue);flex:none;margin:0}
 label{font-weight:600;font-size:15px}
 .band{padding:0 max(4vw,16px)}
-header{background:var(--band);color:#fff}
+header{background:var(--band);color:#fff;border-bottom:3px solid var(--gold)}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:16px 8px;max-width:1240px;margin:auto}
 .brand{display:flex;gap:12px;align-items:center}
-.brand b{font-size:20px;font-weight:800;letter-spacing:-.01em}
-.brand span{display:block;font-size:14px;opacity:.85}
+.brand b{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:400;letter-spacing:0;display:block;line-height:1.1}
+.brand svg.mark{color:var(--gold);flex:none}
+.brand span{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:3px}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .who label{color:#fff;font-weight:400;font-size:14px}
-.who select{background:#fff;color:#0f1b2d;border:0;width:auto;max-width:280px}
-header .stripes{height:14px;margin:0 calc(-1 * max(4vw,16px));background:repeating-linear-gradient(180deg,#b31942 0 2px,#fff 2px 4px)}
+.who select{background:#f7f5f0;color:#081525;border:0;width:auto;max-width:280px}
+header .stripes{display:none}
 .who .me{font-size:14px;text-align:right;line-height:1.3}
 .who .me b{display:block;font-size:16px}
 .signin{max-width:560px;margin:24px auto;text-align:left}
-.signin .flag{display:block;margin-bottom:20px}
+.signin .flag{display:block;margin:0 0 18px;color:var(--blue)}
+.signin .eyebrow,.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.disclaim{font-size:12px;color:var(--mute);max-width:70ch;margin:10px auto 0;text-align:center}
+footer.band{border-top:1px solid var(--line);padding-block:18px 28px;margin-top:24px}
 nav{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:auto}
-nav button{background:transparent;border:0;border-bottom:4px solid transparent;border-radius:0;color:#fff;opacity:.85;flex:none;padding:0 14px}
-nav button[aria-current=page]{opacity:1;border-bottom-color:#b31942}
+nav button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;color:#fff;opacity:.8;font-weight:600;flex:none;padding:0 14px}
+nav button[aria-current=page]{opacity:1;border-bottom-color:var(--gold);color:var(--gold)}
 main{max-width:1240px;margin:auto;padding:24px 0 64px}
-.note{background:var(--soft);border-left:4px solid var(--blue);padding:10px 14px;font-size:14px;color:var(--mute);margin-bottom:20px;border-radius:0 8px 8px 0}
+.miss{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+.savebar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:20px -4px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}.savebar.on{border:2px solid var(--red);background:var(--redbg);box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+.note{background:var(--soft);border-left:4px solid var(--gold);padding:10px 14px;font-size:14px;color:var(--mute);margin-bottom:20px;border-radius:0 8px 8px 0}
 .note b{color:var(--ink)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .spread{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.panel{border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgb(8 21 37/.05);padding:18px;background:var(--card)}
 .soft{background:var(--soft);border:0}
 .chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
-.st-Completed{background:var(--blue);color:#fff;border-color:var(--blue)}
+.st-Completed{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
 .st-Inprogress{background:var(--blue2);color:light-dark(#0f1b2d,#fff);border-color:transparent}
 .st-Overdue{background:var(--red);color:#fff;border-color:var(--red)}
 .st-Notstarted{background:var(--soft)}
-.ai{background:#ffe9a8;color:#3d2c00;border-color:#e5c35a}
+.ai{background:light-dark(#f3e8d2,#3a2f1a);color:light-dark(#5c4520,#f0d9a8);border-color:var(--gold)}
 .ribbon{height:14px;border-radius:3px;background:var(--slate);overflow:hidden;display:flex;margin:10px 0 6px}
-.ribbon i{display:block;height:100%;background:var(--blue)}
+.ribbon i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue) calc(100% - 4px),var(--gold) calc(100% - 4px))}
 .ribbon.over i{background:var(--red)}
 .meta{font-size:14px;color:var(--mute)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:8px 0 8px}
-.kpi{padding:14px 16px;border-radius:12px;background:var(--soft)}
-.kpi b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
+.kpi{padding:14px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold)}
+.kpi b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,40px);font-weight:400;line-height:1.1}
 .kpi.alert b{color:var(--red)}
 .kpi span{font-size:14px;color:var(--mute)}
 .bars{display:grid;gap:10px}
 .bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center}
 .stack{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--soft)}
 .stack i{display:block;height:100%}
-.k1{background:var(--blue)}.k2{background:var(--blue2)}.k3{background:var(--slate)}.k4{background:var(--red)}
+.k1{background:var(--blue)}.k2{background:var(--gold)}.k3{background:var(--slate)}.k4{background:var(--red)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .scroll{overflow-x:auto}
@@ -97,7 +105,7 @@ tr.click{cursor:pointer}
 .lessons{list-style:none;margin:0;padding:0}
 .lessons li button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 8px;border-radius:8px;cursor:pointer}
 .lessons li button:hover{background:var(--soft)}
-.lessons li button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.lessons li button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .lessons li button[aria-current=true]{background:var(--soft);font-weight:700}
 .lessons li button:disabled{opacity:.5;cursor:not-allowed}
 .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
@@ -115,13 +123,13 @@ tr.click{cursor:pointer}
 .fields{align-items:end;display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0 12px}
 .check{display:flex;gap:10px;align-items:center;font-weight:400}
 .ed{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-.ed.draft{border:2px dashed #d9a400}
+.ed.draft{border:2px dashed var(--gold)}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) 9em auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .mail{border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
 .mail summary{padding:12px 14px;cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:center;list-style:none}
 .mail pre{white-space:pre-wrap;font:inherit;margin:0;padding:0 14px 14px;color:var(--mute)}
-.cert{border:10px double var(--blue);padding:32px;text-align:center;border-radius:4px;background:var(--card)}
-.cert b{display:block;font-size:30px;font-weight:800;margin:8px 0}
+.cert{border:10px double var(--gold);padding:32px;text-align:center;border-radius:4px;background:var(--card)}
+.cert b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:400;margin:8px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:9;max-width:min(92vw,560px);font-size:15px}
 .timeline{list-style:none;padding:0;margin:0;font-size:15px}
 .timeline li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -130,31 +138,35 @@ tr.click{cursor:pointer}
 
 [data-mode=player] nav,[data-mode=player] header .stripes{display:none}
 [data-mode=player] main{max-width:1440px;padding-top:16px}
-.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid var(--red)}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid var(--gold)}
 .player{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:32px;align-items:start}
 .player.noside{grid-template-columns:minmax(0,1fr)}
 .pside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:16px;background:var(--soft);border-radius:12px}
 .ptop{font-size:15px;margin-bottom:4px}
 .pmain{min-height:60vh}
 .ptitle{margin-top:4px}
-.viewer{position:relative;background:#0f1b2d;border-radius:10px;overflow:hidden;min-height:240px;box-shadow:0 0 0 1px var(--line)}
-.viewer canvas{display:block}
+.viewer{position:relative;background:#081525;border-radius:10px;overflow:hidden;min-height:240px;box-shadow:0 0 0 1px var(--line)}
+.viewer canvas{display:block;margin:0 auto}.viewer .plinks{position:absolute}.viewer .plinks a{position:absolute;display:block;border-radius:3px}.viewer .plinks a:hover,.viewer .plinks a:focus{background:rgba(255,255,255,.18);outline:2px solid #fff}.viewer .fsbtn{min-width:44px;padding:0 10px}.rotate-hint{display:none;margin:6px 0 0}@media(max-width:600px) and (orientation:portrait){.rotate-hint{display:block}}.viewer:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}.viewer:fullscreen canvas{margin:auto}
 .viewer:has(.vmsg:empty){min-height:0}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;pointer-events:none}
 .vmsg:empty{display:none}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;box-shadow:0 0 0 1px var(--line)}.kc .kq{font-size:20px;font-weight:700;margin:6px 0 16px;color:var(--ink)}.kc .kopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.kc .kopt{display:flex;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;background:var(--soft);color:var(--ink);border:2px solid var(--line);font-weight:500}.kc .kopt:hover:not(:disabled){border-color:var(--blue)}.kc .kopt b{color:var(--red)}.kc .kopt.right{border-color:#1f7a4d;background:light-dark(#e7f5ee,#12301f)}.kc .kopt.wrong{border-color:var(--red);background:var(--redbg)}.kc .kopt:disabled{cursor:default;opacity:1}.kc .kfb{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft)}.kc .kfb.good{border-left:4px solid #1f7a4d}.kc .kfb.bad2{border-left:4px solid var(--red)}
+.lb{list-style:none;margin:0;padding:0}.lb li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lb li:last-child{border-bottom:0}.lb li.me{font-weight:700}.lb .rk{width:28px;text-align:center}.lb .num{margin-left:auto}.lbbox{margin-top:16px}
+.tasks{list-style:none;margin:0;padding:0}.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.task .tbox{width:24px;height:24px;flex:none;margin-top:2px}.task .tbox.auto{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:6px;font-size:14px;color:var(--blue)}.task.done .tbox.auto{background:var(--blue);border-color:var(--blue);color:#fff}.task .tbody{flex:1}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 video{display:block;width:100%;max-height:72vh;border-radius:10px;background:#000}
 .gate{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:24px 0 8px;padding:14px 16px;background:var(--soft);border-radius:10px}
 .pnav{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.bigbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--blue);color:light-dark(#fff,#08254a);font-weight:700;text-decoration:none}
+.bigbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--blue);color:var(--onblue);font-weight:700;text-decoration:none}
 .dot.lock{border-style:dashed}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}.timer.low{color:var(--red)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 18px}
 .tabs button{background:transparent;color:var(--ink);border:0;border-bottom:3px solid transparent;border-radius:0;padding:0 14px}
-.tabs button[aria-selected=true]{border-bottom-color:var(--red);font-weight:800}
+.tabs button[aria-selected=true]{border-bottom-color:var(--gold);font-weight:700}
 .linkbtn{all:unset;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:15px}
 .linkbtn.light{color:#fff;font-size:14px}
-.linkbtn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.linkbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input.code{text-transform:uppercase;letter-spacing:.1em;max-width:14em}
 .orow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-bottom:6px}
 @media(max-width:860px){.player{grid-template-columns:minmax(0,1fr)}.pside{position:static;max-height:none;order:2}.pmain{order:1;min-height:0}}
@@ -166,19 +178,20 @@ input.code{text-transform:uppercase;letter-spacing:.1em;max-width:14em}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t&&t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="st" d="M0,-1.6L.94,1.3L-1.52,-.5H1.52L-.94,1.3Z" fill="#fff"/><symbol id="flagart" viewBox="0 0 57 30"><rect width="57" height="30" fill="#fff"/><g fill="#b31942"><rect y="0" width="57" height="2.31"/><rect y="4.62" width="57" height="2.31"/><rect y="9.23" width="57" height="2.31"/><rect y="13.85" width="57" height="2.31"/><rect y="18.46" width="57" height="2.31"/><rect y="23.08" width="57" height="2.31"/><rect y="27.69" width="57" height="2.31"/></g><rect width="22.8" height="16.15" fill="#0a3161"/><use href="#st" x="3.8" y="3.2"/><use href="#st" x="11.4" y="3.2"/><use href="#st" x="19" y="3.2"/><use href="#st" x="7.6" y="8.1"/><use href="#st" x="15.2" y="8.1"/><use href="#st" x="3.8" y="13"/><use href="#st" x="11.4" y="13"/><use href="#st" x="19" y="13"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="wtpmark" viewBox="181 137 2865 1045" fill="currentColor"><path fill-rule="evenodd" d="M490.1,1155.5C449.3,1151.4 418.2,1144.5 389.2,1132.9C257.9,1080.6 190.5,956.9 208.6,801.5C217.8,722.5 263.9,616.3 324.8,534.0C462.1,348.5 701.9,201.4 903.0,179.3C1056.5,162.5 1176.2,236.4 1123.6,315.5C1102.3,347.4 1048.5,373.1 1019.4,365.1C1008.9,362.3 1009.8,358.9 1024.8,345.7C1074.2,302.4 1090.4,271.4 1079.1,242.0C1060.3,192.8 943.4,179.8 830.0,214.1C680.4,259.5 510.1,397.7 411.3,553.8C407.0,560.5 399.7,572.0 395.1,579.3C347.2,654.8 304.8,760.1 292.1,835.3C262.9,1007.0 335.3,1120.0 485.0,1136.4C532.6,1141.6 558.8,1141.1 602.0,1133.9C748.4,1109.5 892.3,1017.5 997.6,880.9C1002.4,874.6 1008.5,866.8 1011.1,863.5C1013.6,860.2 1020.7,850.1 1026.7,841.0C1067.2,779.9 1078.4,760.0 1120.9,674.5C1147.3,621.3 1154.3,608.1 1177.8,568.0C1184.6,556.2 1206.9,523.0 1215.0,512.4C1218.4,508.1 1224.8,499.6 1229.4,493.5C1294.0,408.1 1377.1,333.9 1464.5,283.5C1473.8,278.1 1483.1,272.7 1485.1,271.4C1490.0,268.4 1514.8,256.0 1541.5,243.3C1715.6,160.4 1899.1,154.9 1969.7,230.4C2002.4,265.3 1993.9,313.8 1949.9,344.0C1924.2,361.6 1881.8,371.6 1871.3,362.6C1867.0,358.9 1868.5,356.7 1885.9,340.7C1918.8,310.3 1934.1,288.1 1937.2,266.0C1949.1,181.6 1757.3,169.4 1608.0,245.0C1498.7,300.4 1416.2,371.0 1336.0,478.0C1303.7,521.0 1282.0,557.4 1240.3,638.5C1230.6,657.1 1221.7,674.0 1220.5,676.0C1219.2,678.0 1214.7,686.1 1210.5,694.1C1161.1,786.3 1096.8,872.1 1027.2,938.3C872.9,1085.4 658.3,1172.2 490.1,1155.5Z"/><path fill-rule="evenodd" d="M1414.4,1156.0C1303.0,1145.2 1226.8,1102.2 1189.3,1029.0C1164.6,980.8 1171.0,953.7 1220.9,893.7C1235.2,876.5 1240.2,880.0 1237.3,905.0C1224.9,1009.0 1266.5,1092.7 1344.9,1121.5C1435.8,1154.9 1545.0,1141.3 1664.5,1081.8C1688.6,1069.7 1733.5,1040.4 1760.5,1019.1C1866.8,935.1 1939.0,835.7 2019.9,661.5C2057.1,581.5 2094.7,518.0 2132.4,471.4C2134.6,468.6 2141.9,459.6 2148.4,451.4C2208.0,376.7 2303.0,297.3 2385.5,253.2C2393.2,249.1 2404.0,243.4 2409.5,240.5C2419.4,235.2 2439.6,226.1 2472.5,212.0C2555.0,176.6 2662.3,156.1 2733.5,162.0C2833.8,170.4 2900.0,221.6 2885.1,279.1C2875.5,316.3 2829.9,348.6 2783.9,350.7C2758.5,351.9 2755.6,346.6 2773.2,331.4C2850.6,265.0 2854.9,212.9 2784.9,190.0C2702.9,163.2 2564.9,188.3 2463.0,248.5C2372.0,302.2 2300.3,367.6 2236.1,455.3C2222.5,473.9 2214.2,486.2 2194.6,517.0C2183.4,534.7 2162.0,574.3 2142.3,614.0C2119.7,659.4 2089.8,716.3 2083.2,726.5C2080.7,730.4 2074.0,741.4 2068.2,751.0C2062.4,760.6 2055.2,772.1 2052.0,776.5C2048.9,780.9 2043.7,788.8 2040.5,794.0C1988.3,879.4 1895.0,973.1 1797.0,1038.7C1674.7,1120.6 1524.4,1166.7 1414.4,1156.0Z"/><path fill-rule="evenodd" d="M2361.9,1157.9C2249.2,1152.3 2154.1,1109.9 2103.9,1042.8C2082.4,1014.0 2071.6,978.5 2077.5,956.1C2083.4,933.6 2120.9,879.0 2130.5,879.0C2136.4,879.0 2136.5,879.6 2136.5,918.8C2136.6,958.1 2136.7,959.8 2143.6,985.9C2174.7,1104.9 2304.0,1158.3 2485.0,1126.9C2653.9,1097.5 2804.3,1002.1 2923.0,849.1C2952.1,811.6 2962.2,797.0 2985.3,759.5C3007.6,723.4 3010.1,720.7 3017.9,724.0C3027.2,727.8 3024.6,737.8 3002.7,781.0C2933.9,916.8 2816.1,1028.6 2675.5,1091.5C2582.7,1133.1 2500.4,1153.5 2408.0,1158.0C2385.6,1159.1 2384.7,1159.1 2361.9,1157.9Z"/><path fill-rule="evenodd" d="M663.2,805.1C657.9,803.7 652.3,799.4 649.3,794.3C645.3,787.5 644.5,761.1 648.0,751.5C652.5,739.3 652.5,739.1 650.7,737.3C647.8,734.4 629.7,744.3 618.9,754.6C611.3,761.9 608.7,763.6 595.6,770.1C587.4,774.2 578.7,779.3 575.8,781.8C569.0,787.6 552.7,795.7 544.2,797.5C540.5,798.2 534.5,800.3 531.0,801.9C522.7,805.8 494.1,806.6 486.5,803.1C475.3,798.0 467.0,779.8 470.9,768.5C472.0,765.2 473.2,758.7 473.5,754.1C474.4,743.8 489.0,712.6 497.4,703.1C499.9,700.2 503.3,695.3 504.9,692.1C506.5,689.0 510.1,683.7 512.8,680.4C515.5,677.2 519.2,671.6 520.9,668.1C522.9,664.2 527.3,658.4 532.6,652.9C538.4,646.7 542.1,641.8 544.5,636.8C547.9,630.0 551.3,626.4 595.8,582.2C652.3,526.2 649.7,528.2 659.8,532.6C662.4,533.8 668.1,534.5 679.0,535.0C694.9,535.7 698.1,536.4 700.0,540.1C702.7,545.0 700.7,547.5 673.0,575.5C649.1,599.6 645.9,603.3 642.5,610.0C639.0,617.0 635.6,620.6 591.9,664.2C548.6,707.4 544.8,711.4 541.4,718.2C538.5,723.9 535.1,728.2 525.5,738.0C513.3,750.5 504.2,764.6 501.6,775.2C499.6,783.8 515.5,786.8 529.3,780.3C533.0,778.5 538.5,776.6 541.5,776.1C548.0,774.9 551.2,773.3 557.0,768.5C559.5,766.4 568.0,761.5 576.0,757.5C584.4,753.3 592.8,748.2 595.9,745.5C598.9,743.0 604.5,739.3 608.4,737.3C613.9,734.6 618.2,731.1 627.0,722.4C635.9,713.7 640.5,710.0 647.2,706.3C660.9,698.7 734.6,625.6 741.0,613.3C745.0,605.5 747.1,603.2 782.3,568.4C826.6,524.6 825.7,525.2 838.0,531.1C843.6,533.8 846.1,534.3 855.8,535.0C873.1,536.1 876.8,540.4 869.6,550.6C867.6,553.3 864.4,558.6 862.4,562.5C859.1,568.7 852.6,575.6 807.4,621.0C759.5,669.2 756.0,673.0 752.5,680.0C749.1,686.8 746.0,690.3 721.0,715.5C697.6,739.1 692.7,744.5 690.0,750.0C688.2,753.6 684.8,758.8 682.5,761.5C669.7,776.6 674.9,785.0 696.3,783.8C706.5,783.2 779.6,748.3 791.6,738.3C795.0,735.5 801.0,731.5 805.0,729.5C810.9,726.5 815.1,723.0 828.5,710.0C842.0,696.7 845.8,693.6 851.6,690.8C861.9,685.9 875.5,672.5 881.1,661.7C884.6,654.9 887.4,651.4 897.4,641.5C917.9,621.2 928.9,596.4 929.0,570.5C929.0,560.3 929.2,559.0 932.1,553.0C933.7,549.5 935.8,543.5 936.6,539.7C938.3,531.5 938.8,530.5 943.7,525.8C970.3,500.2 1008.6,528.2 992.6,561.6C990.8,565.5 988.9,570.7 988.5,573.1C987.5,579.5 984.9,584.9 980.1,590.4C977.8,593.0 974.3,598.4 972.3,602.4C969.4,608.2 965.9,612.4 953.0,625.5C940.2,638.5 936.6,642.9 933.4,648.9C927.9,659.6 912.1,675.4 902.5,679.9C887.3,687.0 874.8,710.9 882.4,718.5C890.8,726.9 917.2,720.9 933.4,706.9C936.6,704.2 942.2,700.6 945.8,698.9C951.5,696.3 955.2,693.1 976.4,672.1C996.6,652.1 1001.3,648.0 1004.9,646.9C1014.7,644.0 1018.3,651.7 1011.1,660.6C1002.8,671.0 963.6,707.7 957.3,711.0C954.0,712.7 948.6,716.4 945.3,719.1C931.6,730.3 903.9,742.5 892.0,742.5C879.3,742.5 878.5,742.1 866.5,731.0C853.7,719.1 852.4,719.2 838.4,731.5C833.2,736.2 826.1,741.4 822.7,743.2C819.3,744.9 814.0,748.4 810.9,750.9C806.9,754.3 791.6,762.5 755.4,780.5C705.5,805.5 705.5,805.5 686.0,805.7C675.3,805.8 665.0,805.5 663.2,805.1Z"/><path fill-rule="evenodd" d="M1452.4,887.0C1421.5,882.8 1419.5,831.4 1448.6,792.6C1451.1,789.3 1454.1,784.8 1455.2,782.6C1456.3,780.4 1459.4,775.7 1462.1,772.2C1464.8,768.7 1468.0,763.9 1469.2,761.7C1470.3,759.4 1473.2,755.0 1475.5,752.0C1477.8,749.0 1481.0,744.2 1482.5,741.4C1484.0,738.5 1488.5,732.6 1492.6,728.1C1496.6,723.6 1500.9,718.1 1502.1,715.7C1503.3,713.4 1506.3,708.8 1508.7,705.5C1511.2,702.2 1514.1,697.7 1515.2,695.5C1516.4,693.3 1519.2,689.0 1521.5,686.0C1523.8,683.0 1527.0,678.2 1528.5,675.4C1530.0,672.5 1532.9,668.1 1535.0,665.6C1537.1,663.1 1540.5,658.1 1542.4,654.6C1544.4,651.0 1548.9,645.0 1552.4,641.2C1555.9,637.4 1560.4,631.4 1562.5,627.9C1564.5,624.4 1569.1,618.2 1572.7,614.3C1576.3,610.3 1580.4,604.8 1581.9,602.1C1583.3,599.4 1586.9,593.9 1589.8,589.8C1615.6,553.9 1616.8,548.1 1599.1,546.1C1587.4,544.8 1583.4,540.5 1588.8,535.0C1591.5,532.4 1591.8,532.3 1608.0,531.6C1630.3,530.7 1634.9,528.3 1643.1,513.0C1644.7,510.0 1649.2,504.0 1653.0,499.7C1656.9,495.4 1661.1,489.8 1662.4,487.2C1663.7,484.6 1666.9,479.8 1669.5,476.5C1672.1,473.2 1675.3,468.3 1676.7,465.5C1678.1,462.8 1681.8,457.8 1685.0,454.5C1688.1,451.2 1692.6,445.6 1694.8,442.0C1700.9,432.2 1701.6,432.0 1727.8,432.0C1759.6,432.0 1763.5,435.4 1749.7,450.8C1746.8,454.1 1742.9,459.6 1741.1,462.9C1739.3,466.3 1734.8,472.3 1731.1,476.4C1727.3,480.4 1722.6,486.7 1720.5,490.4C1718.4,494.1 1713.6,500.5 1709.8,504.7C1698.8,516.5 1695.3,526.2 1700.7,529.7C1703.2,531.3 1707.5,531.5 1748.3,532.0C1797.1,532.5 1797.0,532.5 1797.0,538.7C1797.0,545.4 1796.7,545.4 1739.0,546.0C1686.5,546.5 1686.5,546.5 1681.8,548.8C1675.4,551.9 1666.3,561.3 1661.5,569.7C1659.3,573.4 1654.5,579.8 1650.8,583.9C1647.1,588.0 1642.6,593.8 1640.9,596.9C1639.2,600.0 1635.6,605.4 1633.0,609.0C1630.4,612.6 1627.3,617.4 1626.1,619.7C1625.0,622.0 1620.9,627.2 1617.1,631.4C1613.2,635.5 1609.0,641.1 1607.6,643.8C1606.2,646.6 1602.0,652.2 1598.3,656.5C1594.6,660.7 1589.7,667.2 1587.5,671.0C1585.3,674.9 1580.5,681.3 1576.8,685.4C1573.1,689.5 1568.4,695.7 1566.4,699.1C1564.3,702.6 1559.8,708.6 1556.2,712.5C1552.7,716.3 1548.8,721.5 1547.5,724.0C1546.2,726.5 1542.9,731.6 1540.0,735.5C1537.1,739.4 1533.7,744.6 1532.5,747.1C1531.2,749.7 1527.2,754.9 1523.7,758.7C1520.2,762.6 1515.8,768.4 1514.0,771.8C1512.2,775.1 1507.4,781.6 1503.3,786.1C1499.2,790.7 1495.0,796.0 1494.0,798.0C1493.0,799.9 1490.1,804.3 1487.6,807.7C1485.1,811.2 1480.2,819.3 1476.9,825.7C1473.5,832.2 1469.0,839.8 1467.0,842.5C1461.5,849.8 1460.8,851.7 1460.7,857.9C1460.6,872.6 1473.7,880.1 1488.0,873.4C1491.0,872.0 1496.4,870.2 1499.9,869.4C1508.1,867.5 1532.0,855.5 1539.1,849.7C1542.1,847.3 1547.0,844.0 1550.0,842.5C1553.5,840.7 1559.7,835.7 1567.0,828.5C1575.3,820.4 1580.3,816.4 1585.0,814.0C1594.3,809.4 1610.2,793.2 1615.5,783.0C1618.9,776.5 1622.2,772.8 1639.1,756.0C1649.9,745.3 1659.9,734.6 1661.4,732.3C1666.3,724.9 1674.0,724.3 1676.4,731.1C1678.0,735.6 1676.2,738.9 1667.0,748.4C1661.3,754.3 1656.5,760.4 1653.8,765.3C1647.6,776.4 1590.5,833.8 1579.0,840.5C1574.9,842.9 1568.3,847.7 1564.5,851.2C1560.7,854.7 1554.5,859.3 1550.9,861.3C1547.3,863.3 1543.7,865.6 1543.0,866.5C1540.7,869.3 1533.7,872.8 1528.2,873.9C1525.3,874.5 1517.4,877.7 1510.7,880.9C1498.6,886.8 1472.1,889.6 1452.4,887.0Z"/><path fill-rule="evenodd" d="M2365.5,864.4C2362.2,863.0 2355.9,860.8 2351.5,859.6C2331.0,854.0 2319.3,843.8 2314.5,827.6C2312.2,820.0 2313.7,816.4 2322.8,806.8C2336.9,792.0 2341.6,790.4 2353.9,796.6C2370.0,804.6 2368.2,814.9 2347.9,830.5C2341.5,835.5 2342.4,839.3 2351.2,844.7C2356.9,848.3 2356.9,848.3 2377.6,848.2C2398.3,848.2 2398.3,848.2 2415.9,839.4C2433.5,830.5 2433.5,830.5 2463.1,801.0C2489.4,774.8 2493.1,770.7 2496.4,764.2C2498.5,760.2 2503.4,753.2 2507.4,748.7C2511.4,744.2 2516.3,737.5 2518.3,733.8C2520.7,729.5 2525.7,723.4 2532.3,716.7C2539.2,709.7 2543.7,704.1 2546.0,699.9C2547.8,696.4 2551.0,691.3 2553.2,688.6C2558.3,682.1 2558.4,677.9 2553.5,671.8C2541.7,657.3 2543.3,636.9 2556.7,630.2C2576.2,620.4 2586.4,619.9 2588.6,628.5C2590.4,635.9 2604.1,625.9 2611.0,612.0C2615.0,603.9 2706.7,513.5 2715.9,508.5C2724.2,504.0 2740.7,489.2 2741.6,485.4C2742.5,481.9 2739.8,479.4 2733.7,477.9C2730.8,477.3 2726.2,475.6 2723.5,474.1C2719.0,471.8 2717.1,471.5 2703.0,471.0C2687.5,470.4 2687.5,470.4 2680.0,466.4C2671.3,461.9 2646.4,460.4 2639.5,464.1C2625.9,471.4 2627.6,471.0 2609.4,471.0C2592.8,471.1 2592.4,471.1 2585.5,474.1C2580.6,476.2 2575.9,477.4 2570.0,478.0C2565.3,478.4 2559.7,479.6 2557.5,480.5C2555.3,481.5 2550.3,483.1 2546.3,484.1C2542.4,485.1 2537.0,487.0 2534.3,488.3C2531.7,489.7 2527.2,491.2 2524.5,491.8C2516.7,493.5 2489.3,507.1 2481.9,513.0C2478.4,515.9 2473.2,519.3 2470.5,520.7C2467.8,522.1 2463.7,524.7 2461.5,526.4C2459.3,528.2 2454.6,531.2 2451.0,533.0C2436.1,540.7 2413.6,565.9 2403.6,585.8C2393.1,606.9 2391.0,635.0 2398.6,652.3C2406.0,669.2 2423.7,676.0 2439.9,668.2C2443.5,666.5 2448.8,664.6 2451.7,664.0C2454.7,663.3 2459.0,661.4 2461.7,659.5C2470.1,653.5 2473.4,651.4 2479.3,647.9C2488.3,642.7 2533.8,596.4 2537.8,588.5C2539.4,585.2 2542.9,579.8 2545.5,576.5C2554.0,565.5 2572.6,526.9 2573.4,518.1C2574.3,509.2 2575.5,506.3 2579.1,504.4C2589.8,498.9 2595.7,511.6 2589.0,525.7C2586.1,531.7 2585.7,533.8 2585.1,544.5C2584.3,557.5 2569.3,592.3 2557.8,607.5C2555.3,610.8 2551.7,616.6 2549.7,620.5C2545.4,629.1 2524.4,649.4 2514.2,654.8C2510.8,656.6 2505.8,660.0 2503.2,662.2C2497.6,667.1 2482.7,674.3 2475.1,675.9C2472.1,676.6 2466.9,678.3 2463.6,679.8C2457.5,682.5 2457.5,682.5 2435.5,682.2C2409.6,681.9 2409.0,681.7 2401.3,673.7C2398.0,670.3 2392.1,664.6 2388.1,661.1C2376.8,651.1 2376.5,650.2 2376.5,627.2C2376.5,607.9 2376.5,607.9 2389.0,583.2C2402.8,556.0 2420.9,534.0 2437.0,525.0C2440.4,523.1 2446.4,519.1 2450.3,516.2C2454.3,513.2 2459.3,509.9 2461.5,508.8C2463.7,507.7 2468.3,504.6 2471.7,502.0C2480.3,495.5 2506.2,482.4 2514.2,480.5C2517.8,479.7 2522.7,478.1 2525.2,477.0C2527.7,475.9 2532.1,474.5 2535.1,473.9C2538.1,473.3 2543.7,471.4 2547.7,469.9C2551.6,468.3 2556.0,467.0 2557.3,467.0C2558.7,467.0 2562.9,465.3 2566.7,463.3C2573.1,459.8 2574.1,459.6 2585.5,459.0C2596.1,458.4 2598.2,458.0 2603.0,455.5C2611.9,450.8 2700.9,450.7 2711.5,455.3C2716.4,457.4 2720.9,458.5 2726.5,459.0C2732.1,459.5 2736.0,460.4 2739.5,462.2C2745.2,465.1 2759.3,469.1 2766.2,469.7C2770.2,470.1 2772.2,469.5 2780.7,465.5C2786.1,462.9 2794.1,459.7 2798.5,458.5C2802.9,457.2 2808.5,455.5 2810.9,454.5C2816.0,452.6 2819.1,453.1 2822.0,456.2C2826.9,461.5 2822.8,469.0 2813.9,470.9C2791.7,475.7 2789.3,483.0 2804.6,499.1C2823.1,518.5 2825.5,525.2 2825.5,557.1C2825.5,592.8 2819.2,606.7 2788.7,637.6C2772.8,653.7 2767.5,658.5 2762.0,661.5C2758.2,663.6 2753.0,667.0 2750.3,669.2C2744.3,674.3 2730.2,681.4 2722.3,683.4C2719.0,684.3 2713.9,686.0 2710.9,687.4C2707.9,688.7 2703.1,690.2 2700.2,690.9C2697.3,691.5 2692.3,693.1 2689.1,694.5C2683.2,696.9 2683.2,696.9 2649.3,696.4C2601.5,695.5 2598.4,696.1 2591.0,706.7C2589.1,709.5 2584.6,714.9 2581.0,718.7C2577.4,722.5 2572.7,728.9 2570.5,732.9C2564.7,743.6 2495.8,813.0 2486.1,818.0C2482.4,819.9 2476.1,824.6 2471.8,828.7C2459.7,839.9 2420.8,859.0 2408.0,860.0C2401.7,860.5 2397.9,861.4 2393.5,863.4C2384.5,867.7 2373.7,868.0 2365.5,864.4ZM2664.6,683.1C2669.0,681.0 2675.0,678.7 2677.8,678.1C2680.7,677.5 2691.2,673.0 2701.2,668.2C2711.3,663.3 2721.8,658.2 2724.5,657.0C2728.1,655.3 2734.0,650.1 2745.1,639.1C2761.8,622.4 2774.1,602.4 2778.6,584.8C2779.5,581.3 2781.4,575.8 2782.9,572.5C2788.2,560.3 2786.8,528.9 2780.3,515.8C2771.9,499.0 2765.8,495.5 2755.9,501.9C2747.1,507.6 2701.6,554.8 2698.0,561.9C2695.8,566.4 2691.6,571.6 2684.6,578.9C2678.1,585.8 2672.8,592.3 2669.8,597.5C2667.3,601.9 2662.3,608.6 2658.7,612.5C2655.2,616.4 2650.8,622.2 2649.0,625.5C2647.2,628.8 2643.7,633.9 2641.3,636.9C2638.9,639.8 2635.6,644.9 2633.9,648.0C2632.2,651.2 2627.8,657.1 2624.1,661.2C2614.1,672.0 2611.1,680.2 2615.8,684.2C2621.1,689.0 2654.1,688.2 2664.6,683.1ZM2575.4,657.9C2580.3,654.0 2589.2,634.0 2586.0,634.0C2582.1,634.0 2570.3,643.7 2567.4,649.2C2563.4,656.8 2569.0,662.9 2575.4,657.9Z"/></symbol></defs></svg>
 <header class="band">
   <div class="top">
-    <div class="brand"><svg width="54" height="29" viewBox="0 0 57 30" aria-hidden="true"><use href="#flagart"/></svg><div><b>We The People</b><span>Onboarding and training</span></div></div>
+    <div class="brand"><svg class="mark" width="110" height="40" viewBox="181 137 2865 1045" role="img" aria-label="We The People monogram"><use href="#wtpmark"/></svg><div><b>We The People</b><span>Advisor Group · Onboarding</span></div></div>
     <div class="who" id="who"></div>
   </div>
   <nav id="nav" aria-label="Sections"></nav>
   <div class="stripes" aria-hidden="true"></div>
 </header>
 <div class="band"><main id="main"><p>Loading the onboarding system…</p></main></div>
+<footer class="band"><p class="disclaim">We The People Advisor Group is not a government agency and is not affiliated with or endorsed by the Department of War. We are not an official SkillBridge provider; we help members find authorized host employers.</p></footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script>/*SEED*/</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -197,8 +210,293 @@ const ROLE = { learner: 'Learner', manager: 'Team lead', admin: 'Admin' };
 const TYPE = { content: 'Reading', document: 'Document', video: 'Video', link: 'Link', quiz: 'Quiz', ack: 'Acknowledgment' };
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+/* ---------- learning paths (learner picks one after creating an account) ---------- */
+const DEFAULT_PATHS = [
+  { id: 'sbgen', title: 'SkillBridge', desc: 'Use your SkillBridge period to transition from service with a clear plan and a real career that supports your family.', steps: [{"id": "rs-vb", "kind": "course", "title": "Complete the Veteran Benefits course", "phase": "VA benefits checklist", "cids": ["vb"], "lists": ["benefits"]}, {"id": "rs-vso", "kind": "task", "title": "Meet a free accredited VSO to review your benefits", "phase": "VA benefits checklist", "due": {"from": "sep", "days": -120}, "hint": "VB 9.1. Accredited help is free; never pay to file a claim.", "lists": ["benefits"]}, {"id": "rs-school", "kind": "task", "title": "Choose your school or program and check your GI Bill or VR&E eligibility", "phase": "Education checklist", "due": {"from": "sep", "days": -90}, "hint": "VB 4.1 and 4.2. Use the GI Bill Comparison Tool on VA.gov.", "lists": ["education"]}, {"id": "rs-biz", "kind": "task", "title": "Take SBA Boots to Business and write a one-page business idea", "phase": "Business checklist", "due": {"from": "sep", "days": -120}, "hint": "Boots to Business is a TAP two-day track.", "lists": ["business"]}, {"id": "rs-money", "kind": "task", "title": "Meet a financial counselor (free on base) about your pay, TSP and retirement", "phase": "Money checklist", "due": {"from": "sep", "days": -90}, "hint": "Lesson 5.2. Personal financial counselors on your installation are free.", "lists": ["money"]}, {"id": "rs-health", "kind": "task", "title": "Compare your health coverage options for day one after service", "phase": "Health and insurance checklist", "due": {"from": "sep", "days": -75}, "hint": "Lesson 4.2: employer plan, TRICARE retiree or TAMP, CHCBP, VA health care.", "lists": ["health"]}, {"id": "tp-init", "kind": "task", "title": "TAP: individualized initial counseling and start your ITP", "phase": "Transition plan", "due": {"from": "sep", "days": -365}, "hint": "No later than 365 days before separation.", "when": {"sepType": ["separating", "medical", "involuntary", "reserve"]}}, {"id": "tp-init-ret", "kind": "task", "title": "TAP: individualized initial counseling and start your ITP (retirees)", "phase": "Transition plan", "due": {"from": "sep", "days": -730}, "hint": "Retirees start 2 years out.", "when": {"sepType": ["retiring"]}}, {"id": "tp-presep", "kind": "task", "title": "TAP: pre-separation counseling", "phase": "Transition plan", "due": {"from": "sep", "days": -365}, "hint": "Your benefits, entitlements and resources. No later than 365 days out."}, {"id": "tp-tday", "kind": "task", "title": "TAP: Transition Day (Managing Your Transition, MOC Crosswalk, Financial Planning)", "phase": "Transition plan", "due": {"from": "sep", "days": -300}, "hint": "After counseling."}, {"id": "tp-vadol", "kind": "task", "title": "TAP: VA Benefits and Services and DOL Employment Fundamentals", "phase": "Transition plan", "due": {"from": "sep", "days": -270}, "hint": "One day each."}, {"id": "tp-track", "kind": "task", "title": "TAP: complete at least one two-day track", "phase": "Transition plan", "due": {"from": "sep", "days": -180}, "hint": "DOL Employment, DOL Vocational, Education, or SBA Boots to Business."}, {"id": "sb-capstone", "kind": "task", "title": "TAP: Capstone (Career Readiness Standards verified)", "phase": "Transition plan", "due": {"from": "start", "days": -30, "or": {"from": "sep", "days": -90}}, "hint": "Finish Capstone before your SkillBridge starts (the Army and others require it), and no later than 90 days before separation. Your commander or designee verifies it.", "verify": true}, {"id": "tp-health", "kind": "task", "title": "Separation health assessment and copies of medical and dental records", "phase": "Transition plan", "due": {"from": "sep", "days": -90}, "hint": "Lesson 1.3 and 4.2."}, {"id": "tp-edu", "kind": "task", "title": "Decide on GI Bill or VR&E (transfer GI Bill to family only while still serving)", "phase": "Transition plan", "due": {"from": "sep", "days": -60}, "hint": "VB 4.1 and 4.2."}, {"id": "tp-records", "kind": "task", "title": "Secure copies of your key papers", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "Orders, evaluations, training records, medical records. Never upload them here."}, {"id": "tp-ides", "kind": "task", "title": "Medical (IDES): work with your PEBLO and a free accredited VSO on your proposed rating", "phase": "Transition plan", "due": {"from": "sep", "days": -180}, "hint": "IDES gives you a proposed VA rating before you leave.", "when": {"sepType": ["medical"]}}, {"id": "tp-tamp", "kind": "task", "title": "Involuntary: check your eligibility for 180 days of transitional TRICARE (TAMP)", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "Start TAP as soon as you know your date.", "when": {"sepType": ["involuntary"]}}, {"id": "tp-reserve", "kind": "task", "title": "Guard or Reserve: check TAMP and TRICARE Reserve Select", "phase": "Transition plan", "due": {"from": "sep", "days": -30}, "hint": "TAP starts as soon as possible if you have under 365 days.", "when": {"sepType": ["reserve"]}}, {"id": "sbc-1", "kind": "task", "title": "Confirm eligibility, your SkillBridge day limit and your separation date", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -150, "or": {"from": "sep", "days": -300}}, "hint": "Lesson 1.1. Your installation SkillBridge or TAP office helps. Start 9 to 12 months out.", "lists": ["skillbridge"]}, {"id": "sbc-3", "kind": "task", "title": "Take SkillBridge Preparation Training if your service requires it", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -60}, "hint": "Ask your TAP or SkillBridge office.", "lists": ["skillbridge"]}, {"id": "sbc-4", "kind": "task", "title": "Find an approved host organization on skillbridge.mil", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -90}, "hint": "Start 6 to 9 months out. Use WTP employer sessions. Never pay a fee or sign a non-compete.", "lists": ["skillbridge"]}, {"id": "sbc-5", "kind": "task", "title": "Agree a written training plan with your host", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -45}, "hint": "Hours, location, skills and the hiring conversation, in writing.", "lists": ["skillbridge"]}, {"id": "sbc-6", "kind": "task", "title": "Submit your SkillBridge request", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -30}, "hint": "DD Form 3215 or your service system (Army IPPS-A; Navy MyNavyEducation at least 3 weeks before start).", "lists": ["skillbridge"]}, {"id": "sb-approval", "kind": "task", "title": "Get written commander approval (DD Form 3215 signed or your service system)", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -14}, "hint": "Lesson 3.6. Show your coach the approval; do not upload signed forms.", "verify": true, "lists": ["skillbridge"]}, {"id": "sbc-8", "kind": "task", "title": "Plan out-processing, leave and terminal leave around your dates", "phase": "SkillBridge checklist", "due": {"from": "start", "days": -7}, "hint": "You and your unit. Do not start training before written approval.", "lists": ["skillbridge"]}, {"id": "sb-orders", "kind": "task", "title": "Confirm your orders or approved separation date", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Use the date on your orders or the date your command approved."}, {"id": "sb-timeline", "kind": "task", "title": "Set your timeline and leave plan (SkillBridge start and separation dates)", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.3. Enter both dates on your dashboard."}, {"id": "sb-number", "kind": "task", "title": "Set your family number and 12-month budget", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 7}, "hint": "Lesson 1.4."}, {"id": "sb-command", "kind": "task", "title": "Brief your supervisor and first sergeant on your SkillBridge plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 21}, "hint": "Lesson 2.3. Bring orders, leave balance, proposed dates and a turnover plan.", "lists": ["skillbridge"]}, {"id": "sb-roles", "kind": "task", "title": "Pick two target roles", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 28}, "hint": "Lessons 3.1 and 3.2.", "lists": ["career", "skillbridge"]}, {"id": "sb-creds", "kind": "task", "title": "Write your credential plan", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 35}, "hint": "Lesson 3.3.", "lists": ["career", "skillbridge"]}, {"id": "sb-resume", "kind": "task", "title": "Get your resume approved", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Lesson 3.4.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-session", "kind": "task", "title": "Attend at least one WTP employer session", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "Module 3. Sessions are listed on your dashboard. Get your supervisor's OK for sessions during duty hours.", "lists": ["career", "skillbridge"]}, {"id": "ci-a", "kind": "checkin", "title": "Phase A check-in with your WTP representative", "phase": "Phase A: Before SkillBridge", "due": {"from": "chosen", "days": 42}, "hint": "After Lesson 3.5, before your SkillBridge packet goes to your command."}, {"id": "sb-claim", "kind": "task", "title": "VA claim: filed, not filed, or declined", "phase": "Phase A: Before SkillBridge", "due": {"from": "sep", "days": -90}, "hint": "Lesson 2.4. The pre-discharge (BDD) window is 180 to 90 days before separation. Record only the status and date."}, {"id": "sb-log", "kind": "task", "title": "Keep your weekly training log", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 7}, "hint": "Lesson 4.1. Update it every week until your last SkillBridge day.", "lists": ["skillbridge"]}, {"id": "sb-mock", "kind": "task", "title": "Complete a recorded mock interview and get it reviewed", "phase": "Phase B: During SkillBridge", "due": {"from": "start", "days": 21}, "hint": "Lesson 4.3.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-hiring", "kind": "task", "title": "Hold the hiring conversation with your host and start a 20-employer backup list", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "Lesson 4.2.", "lists": ["skillbridge"]}, {"id": "ci-b", "kind": "checkin", "title": "Phase B check-in with your WTP representative", "phase": "Phase B: During SkillBridge", "due": {"from": "mid", "days": 0}, "hint": "About halfway through SkillBridge."}, {"id": "sb-offer", "kind": "task", "title": "Accept a written full-time offer", "phase": "Phase B: During SkillBridge", "due": {"from": "sep", "days": -60}, "hint": "Lesson 4.4.", "verify": true, "lists": ["career", "skillbridge"]}, {"id": "sb-health", "kind": "task", "title": "Set your health coverage plan (no gap)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.1."}, {"id": "sb-insurance", "kind": "task", "title": "Update beneficiaries and set your life insurance plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.2. Education only; WTP does not sell or recommend insurers."}, {"id": "sb-pay", "kind": "task", "title": "Set your final pay and TSP plan (retirees: SBP election)", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.3."}, {"id": "sb-move", "kind": "task", "title": "Book your final move", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -60}, "hint": "Lesson 5.5."}, {"id": "ci-c", "kind": "checkin", "title": "Phase C check-in with your WTP representative", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -30}, "hint": "About 30 days before separation."}, {"id": "sb-dd214", "kind": "task", "title": "Review your DD214 worksheet", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.4."}, {"id": "sb-plan90", "kind": "task", "title": "Write your 30-60-90 day plan", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -14}, "hint": "Lesson 5.6.", "lists": ["career", "skillbridge"]}, {"id": "sb-present", "kind": "task", "title": "Record your transition presentation and get it reviewed", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -7}, "hint": "Lesson 5.7.", "verify": true}, {"id": "sb-course", "kind": "course", "title": "Complete your SkillBridge course in the LMS", "phase": "Phase C: Final out", "due": {"from": "sep", "days": -45}, "hint": "Done automatically when the LMS records the course complete.", "cids": ["tr180", "tr120", "tr90"]}] },
+  { id: 'vb', title: 'Veterans Benefits', desc: 'Learn the benefits you have earned and build a plan with a consultant.', steps: [
+    { id: 'course', kind: 'course', title: 'Complete the Veteran Benefits course', cids: ['vb'] },
+    { id: 'apply', kind: 'task', title: 'Apply what you learned: write your benefits action plan', hint: 'Paste or summarize your action plan.' },
+    { id: 'consult', kind: 'task', title: 'Work with a consultant', hint: 'Add the date of your consultant meeting.' }] },
+];
+const pathsDef = () => (S.cat?.settings?.paths?.length ? S.cat.settings.paths : DEFAULT_PATHS);
+const pathById = (id) => pathsDef().find((p) => p.id === id);
+const PR = (uid) => (S.paths || {})[uid] || null;
+const savePath = (p) => { S.paths = S.paths || {}; S.paths[p.uid] = p; put('paths/' + p.uid, p); };
+const stepCourses = (st) => (st.cids || []).map(Cc).filter((c) => c && c.status === 'published');
+/* ----- path tasks: learners tick tasks, courses complete from the LMS, admins verify and post employer sessions ----- */
+const isoDate = (d) => String(d || '').slice(0, 10);
+function pathSessions(pid) { return (S.cat?.settings?.sessions || []).filter((x) => x && x.id && (!x.paths || !x.paths.length || x.paths.includes(pid))).sort((a, b) => String(a.at).localeCompare(String(b.at))); }
+function pathItems(uid) {
+  const pr = PR(uid); const p = pr && pathById(pr.path); if (!p) return [];
+  const ss = pathSessions(p.id).map((x) => ({ id: 'ses:' + x.id, kind: 'session', title: 'Attend: ' + (x.employer || 'Employer session'), phase: x.phase || 'Employer sessions', ses: x, hint: [fmtT(x.at), x.where].filter(Boolean).join(' · ') }));
+  const pf = pr.profile || {}; const ok = (st) => !st.when || Object.entries(st.when).every(([k, v]) => { const want = Array.isArray(v) ? v : [v], have = pf[k]; if (have === undefined || have === '' || (Array.isArray(have) && !have.length)) return true; return Array.isArray(have) ? have.some((x) => want.includes(x)) : want.includes(have); });
+  const act = activeLists(uid); const inList = (st) => !st.lists || !st.lists.length || st.lists.some((l) => act.includes(l));
+  return p.steps.filter((st) => ok(st) && inList(st)).concat(ss);
+}
+const hintText = (t) => String(t || '').replace(/^\s*(?:Lessons?|VB|SB)\s*\d+\.\d+(?:\s*(?:,|and|-|to)\s*\d+\.\d+)*\.?\s*/i, '');
+function dueOf(uid, st) {
+  if (st.kind === 'session') return isoDate(st.ses.at);
+  if (st.kind === 'course') { const e = enrOf(uid).find((x) => (st.cids || []).includes(x.cid)); if (e && e.due) return e.due; }
+  if (!st.due || !(+st.due.days || st.due.days === 0)) return '';
+  const one = dueOne(uid, st.due), alt = st.due.or ? dueOne(uid, st.due.or) : '';
+  return one && alt ? (one < alt ? one : alt) : one || alt;
+}
+function dueOne(uid, du) {
+  if (!du || !(+du.days || du.days === 0)) return '';
+  const st = { due: du };
+  const pr = PR(uid), dt = pr?.dates || {};
+  const mid = dt.start && dt.sep ? addDays(dt.start, Math.round((new Date(dt.sep) - new Date(dt.start)) / 864e5 / 2)) : '';
+  const base = st.due.from === 'sep' ? dt.sep : st.due.from === 'mid' ? mid : st.due.from === 'chosen' ? isoDate(pr?.at) : dt.start;
+  return base ? addDays(base, +st.due.days) : '';
+}
+/* A task that was already past due on the day the member joined is "Catch up", not "Overdue" (they were never late with us) */
+function lateOr(uid, d) { if (!d || d >= today()) return ''; const j = isoDate(PR(uid)?.at); return j && d < j ? 'catch' : 'late'; }
+function stepState(uid, st) {
+  const ms = PR(uid)?.ms?.[st.id];
+  if (st.kind === 'course' && stepCourses(st).length) {
+    const es = enrOf(uid).filter((e) => (st.cids || []).includes(e.cid));
+    if (es.some((e) => e.completedAt)) return 'done';
+    if (es.some((e) => Object.keys(e.lp || {}).length || (e.attempts || []).length)) return 'active';
+    return lateOr(uid, dueOf(uid, st));
+  }
+  if (ms?.state === 'done') return 'done';
+  const lt = lateOr(uid, dueOf(uid, st)); if (lt) return lt;
+  return st.kind === 'checkin' && ms?.state === 'booked' ? 'booked' : '';
+}
+const STEP_LABEL = { done: 'Done', active: 'In progress', late: 'Overdue', catch: 'Catch up', booked: 'Booked', '': 'To do' };
+const stepChip = (s) => '<span class="chip ' + ({ done: 'st-Completed', active: 'st-Inprogress', booked: 'st-Inprogress', late: 'st-Overdue', catch: 'ai', '': 'st-Notstarted' }[s]) + '">' + STEP_LABEL[s] + '</span>';
+function pathProgress(uid) {
+  const pr = PR(uid); const p = pr && pathById(pr.path); if (!p) return null;
+  const items = pathItems(uid), states = items.map((st) => stepState(uid, st));
+  const cur = states.findIndex((s) => s !== 'done');
+  return { p, items, states, done: states.filter((s) => s === 'done').length, cur, late: states.filter((s) => s === 'late').length, missed: items.filter((st, i) => st.kind === 'checkin' && states[i] === 'late').length };
+}
+function phaseGroups(items, uid) { const g = []; items.forEach((st, i) => { const k = st.phase || ''; let last = g.find((x) => x.k === k); if (!last) g.push((last = { k, rows: [] })); last.rows.push(i); }); if (uid) for (const x of g) x.rows.sort((a, b) => String(dueOf(uid, items[a]) || '9999').localeCompare(String(dueOf(uid, items[b]) || '9999')) || a - b); return g; }
+function vPathChooser(u) {
+  return '<h1>Welcome, ' + h(first(u)) + '. Choose your path</h1><p class="meta">Pick the route that fits your goal. Your courses and tasks follow from it, and your admin can change it later.</p><div class="grid" style="margin-top:16px">' + pathsDef().map((p) =>
+    '<article class="panel"><h3 style="margin-top:0">' + h(p.title) + '</h3><p>' + h(p.desc || '') + '</p><ol class="meta" style="padding-left:1.2em">' + p.steps.slice(0, 8).map((s) => '<li>' + h(s.title) + '</li>').join('') + (p.steps.length > 8 ? '<li>and ' + (p.steps.length - 8) + ' more</li>' : '') + '</ol><button data-a="pickPath" data-p="' + h(p.id) + '">Choose this path<span class="sr"> ' + h(p.title) + '</span></button></article>').join('') + '</div>';
+}
+function pathTracker(u) {
+  const g = pathProgress(u.id); if (!g) return '';
+  const pr = PR(u.id), dt = pr.dates || {};
+  const needDates = g.items.some((st) => st.due && st.due.from !== 'chosen');
+  let o = '<section class="panel" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Your tasks: ' + h(g.p.title) + '</h2><span class="meta">' + g.done + ' of ' + g.items.length + ' done' + (g.late ? ' · <span class="bad">' + g.late + ' overdue</span>' : '') + '</span></div>';
+  if (pr.profile) o += '<p style="margin:6px 0 0"><button class="sm plain" data-a="go" data-v="profile">Edit my profile</button></p>';
+  o += clPicker(u.id, false);
+  o += '<p class="meta" style="margin:6px 0 0">Tick a task when you have done it, and untick it if you need to. Courses tick themselves when you finish them in the course player.</p>';
+  if (needDates) o += '<div class="fields" style="margin-top:10px"><div class="field"><label for="pd-start">SkillBridge start date</label><input type="date" id="pd-start" data-pd="start" value="' + h(dt.start || '') + '"></div><div class="field"><label for="pd-sep">Separation date</label><input type="date" id="pd-sep" data-pd="sep" value="' + h(dt.sep || '') + '"></div></div>' + (!dt.start && !dt.sep ? '<p class="meta" style="margin:0">Add your dates so your task due dates can be worked out.</p>' : '');
+  for (const grp of phaseGroups(g.items, u.id)) {
+    if (grp.k) o += '<h3 style="margin:18px 0 4px">' + h(grp.k) + '</h3>';
+    o += '<ul class="tasks">';
+    for (const i of grp.rows) {
+      const st = g.items[i], s = g.states[i], ms = pr.ms?.[st.id] || {}, due = dueOf(u.id, st), auto = st.kind === 'course';
+      o += '<li class="task' + (s === 'done' ? ' done' : '') + '">';
+      const ci = st.kind === 'checkin';
+      if (auto || ci) o += '<span class="tbox auto" aria-hidden="true">' + (s === 'done' ? '✓' : '') + '</span>';
+      else o += '<input type="checkbox" class="tbox" id="tk-' + h(st.id) + '" data-tk="' + h(st.id) + '"' + (s === 'done' ? ' checked' : '') + (ms.verified ? ' disabled title="Verified by your coach"' : '') + '>';
+      o += '<div class="tbody"><label' + (auto || ci ? '' : ' for="tk-' + h(st.id) + '"') + '><b>' + h(st.title) + '</b></label> ' + stepChip(s) + (ms.verified ? ' <span class="chip st-Completed">Verified by coach</span>' : st.verify && s === 'done' ? ' <span class="chip st-Inprogress">Coach will verify</span>' : '');
+      const meta = [due ? (st.kind === 'session' ? '' : (ci ? 'Meet by ' : 'Due ') + fmtD(due)) : '', hintText(st.hint), ms.state === 'done' && ms.at ? (ci ? 'Completed ' : 'Ticked ') + fmtT(ms.at) : ''].filter(Boolean);
+      if (meta.length) o += '<div class="meta">' + meta.map(h).join(' · ') + '</div>';
+      if (st.kind === 'session' && st.ses.where) { const w = safeUrl(st.ses.where); if (w) o += '<div><a href="' + h(w) + '" target="_blank" rel="noopener">Join link</a></div>'; }
+      if (auto && s !== 'done') {
+        const has = enrOf(u.id).filter((e) => (st.cids || []).includes(e.cid) && Cc(e.cid).status !== 'archived');
+        if (has.length) o += '<div class="row" style="margin-top:6px">' + has.map((e) => '<button class="sm" data-a="openC" data-e="' + h(e.id) + '">Open ' + h(Cc(e.cid).title) + '</button>').join('') + '</div>';
+        else if (stepCourses(st).length) o += '<div class="row" style="margin-top:6px">' + stepCourses(st).map((c) => '<button class="sm" data-a="pathCourse" data-c="' + h(c.id) + '">Start ' + h(c.title) + '</button>').join('') + '</div>';
+        else o += '<div class="meta">Your admin will open this course for you.</div>';
+      }
+      if (ci) o += s === 'done' ? (ms.repNote ? '<div class="meta">Your representative noted: ' + h(ms.repNote) + '</div>' : '') : '<div class="row" style="margin-top:6px"><label class="meta" for="bk-' + h(st.id) + '">Meeting date (once booked)</label><input type="date" id="bk-' + h(st.id) + '" data-bk="' + h(st.id) + '" value="' + h(ms.bookedFor || '') + '" style="width:auto"><span class="meta">Your WTP representative marks it complete after you meet.</span></div>';
+      if (!auto && !ci && s === 'done' && !ms.verified) o += '<div class="field" style="margin:6px 0 0"><label for="tn-' + h(st.id) + '" class="sr">Note for your coach</label><input id="tn-' + h(st.id) + '" data-tn="' + h(st.id) + '" maxlength="500" placeholder="Optional note for your coach" value="' + h(ms.note || '') + '"></div>';
+      o += '</div></li>';
+    }
+    o += '</ul>';
+  }
+  return o + '</section>';
+}
+function clPicker(uid, admin) {
+  const pr = PR(uid); if (!pr) return '';
+  const used = new Set(pathById(pr.path)?.steps.flatMap((st) => st.lists || []) || []);
+  const reasons = (pr.profile || {}).reasons || [], added = pr.lists || [];
+  const keys = Object.keys(CHECKLISTS).filter((k) => used.has(k));
+  if (!keys.length) return '';
+  return '<div class="panel soft" style="margin:12px 0"><b>Checklists</b> <span class="meta">' + (admin ? 'Add or remove checklists for this member.' : 'Add a checklist to put its tasks on your list. Checklists from your onboarding answers are already on.') + '</span><div class="row" style="flex-wrap:wrap;margin-top:8px">' + keys.map((k) => reasons.includes(k) ? '<span class="chip st-Completed" title="On because of your profile answers. Change them in My profile.">✓ ' + h(CHECKLISTS[k]) + ' <small>(from your profile)</small></span>' : added.includes(k) ? '<button class="sm" data-a="clDel" data-l="' + k + '" data-u="' + h(uid) + '" title="Remove this checklist">✓ ' + h(CHECKLISTS[k]) + ' · Remove</button>' : '<button class="sm plain" data-a="clAdd" data-l="' + k + '" data-u="' + h(uid) + '">+ ' + h(CHECKLISTS[k]) + '</button>').join('') + '</div></div>';
+}
+function pathAdminPanel(p) {
+  const pr = PR(p.id), g = pathProgress(p.id);
+  let o = '<section class="panel soft" style="margin:16px 0"><div class="spread"><h2 style="margin:0">Path and tasks</h2><div class="field" style="margin:0"><label for="lp-path" class="sr">Path</label><select id="lp-path" data-u="' + h(p.id) + '"><option value="">Not chosen yet</option>' + pathsDef().map((x) => '<option value="' + h(x.id) + '"' + (pr?.path === x.id ? ' selected' : '') + '>' + h(x.title) + '</option>').join('') + '</select></div></div>';
+  if (!g) return o + '<p class="meta">' + h(first(p)) + ' has not chosen a path yet.</p></section>';
+  const dt = pr.dates || {};
+  o += clPicker(p.id, true);
+  o += '<p class="meta">Chosen ' + fmtT(pr.at) + ' · ' + g.done + ' of ' + g.items.length + ' done' + (g.late ? ' · <span class="bad">' + g.late + ' overdue</span>' : '') + ' · SkillBridge start ' + (dt.start ? fmtD(dt.start) : 'not set') + ' · separation ' + (dt.sep ? fmtD(dt.sep) : 'not set') + '</p><div class="scroll"><table class="stk"><thead><tr><th>Task</th><th>Status</th><th>Due</th><th>Marked</th><th>Note</th><th>Coach</th></tr></thead><tbody>';
+  g.items.forEach((st, i) => {
+    const s = g.states[i], ms = pr.ms?.[st.id] || {}, auto = st.kind === 'course';
+    const act = auto ? '<span class="meta">From course completion</span>' : st.kind === 'checkin' ? (s === 'done' ? '<button class="sm plain" data-a="tkClr" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Reopen</button>' : '<button class="sm" data-a="tkSet" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Mark complete</button>') + '<input data-rn="' + h(p.id) + '|' + h(st.id) + '" aria-label="Representative note" placeholder="Note" value="' + h(ms.repNote || '') + '" style="margin-top:4px">' : (ms.verified ? '<span class="chip st-Completed">Verified</span> <button class="sm plain" data-a="tkUnver" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Undo</button>' : (s === 'done' ? '<button class="sm" data-a="tkVer" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">Verify</button> ' : '') + '<button class="sm plain" data-a="' + (s === 'done' ? 'tkClr' : 'tkSet') + '" data-u="' + h(p.id) + '" data-s="' + h(st.id) + '">' + (s === 'done' ? 'Untick' : 'Tick') + '</button>');
+    o += '<tr><td>' + (st.phase ? '<span class="meta">' + h(st.phase) + '</span><br>' : '') + h(st.title) + (st.verify ? ' <span class="meta">(needs proof)</span>' : '') + '</td><td>' + stepChip(s) + '</td><td>' + (dueOf(p.id, st) ? fmtD(dueOf(p.id, st)) : '') + '</td><td>' + (ms.state === 'done' && ms.at ? fmtT(ms.at) + (ms.by && ms.by !== p.id ? '<br><span class="meta">by ' + h(U(ms.by)?.name || 'admin') + '</span>' : '') : '') + (ms.vAt ? '<br><span class="meta">verified ' + fmtT(ms.vAt) + '</span>' : '') + (ms.bookedFor && ms.state !== 'done' ? '<br><span class="meta">booked for ' + fmtD(ms.bookedFor) + '</span>' : '') + '</td><td>' + h(ms.note || '') + '</td><td>' + act + '</td></tr>';
+  });
+  return o + '</tbody></table></div></section>';
+}
+function setTask(uid, sid, on, byAdmin) {
+  const pr = PR(uid); if (!pr) return; pr.ms = pr.ms || {};
+  const old = pr.ms[sid] || {};
+  if (old.verified && !byAdmin) return;
+  pr.ms[sid] = on ? { ...old, state: 'done', at: nowTs(), by: actor() } : { ...old, state: '', at: nowTs(), by: actor(), verified: byAdmin ? false : old.verified, vAt: byAdmin ? '' : old.vAt, vBy: byAdmin ? '' : old.vBy };
+  savePath(pr);
+}
+function pathsDash() {
+  const rows = users().filter((u) => u.active && u.role === 'learner').map((u) => [u, pathProgress(u.id)]);
+  if (!rows.length) return '';
+  const late = rows.filter((r) => r[1]?.late).length, missed = rows.filter((r) => r[1]?.missed).length;
+  const toVerify = rows.reduce((n, [u, g]) => n + (g ? g.items.filter((st, i) => st.verify && g.states[i] === 'done' && !PR(u.id).ms?.[st.id]?.verified).length : 0), 0);
+  let o = '<h2>Paths and tasks</h2><p class="meta">' + rows.filter((r) => r[1]).length + ' of ' + rows.length + ' learners have chosen a path' + (late ? ' · <span class="bad">' + plural(late, 'learner has', 'learners have') + ' overdue tasks</span>' : '') + (missed ? ' · <span class="bad"><b>' + plural(missed, 'learner has', 'learners have') + ' missed a check-in</b></span>' : '') + (toVerify ? ' · <b>' + plural(toVerify, 'task needs', 'tasks need') + ' your verification</b>' : '') + '</p><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Path</th><th class="num">Done</th><th class="num">Overdue</th><th>Next task</th></tr></thead><tbody>' + rows.map(([u, g]) => '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(u.id) + '"><td><b>' + h(u.name) + '</b></td><td>' + (g ? h(g.p.title) : '<span class="meta">Not chosen</span>') + '</td><td class="num">' + (g ? g.done + ' / ' + g.items.length : '') + '</td><td class="num' + (g?.late ? ' bad' : '') + '">' + (g ? g.late : '') + (g?.missed ? ' <span class="chip st-Overdue">Missed check-in</span>' : '') + '</td><td>' + (g ? (g.cur < 0 ? 'All done' : h(g.items[g.cur].title)) : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  const ses = (S.cat.settings.sessions || []).filter((x) => x && x.id);
+  if (ses.length) o += '<h2>Employer sessions</h2><div class="scroll"><table class="stk"><thead><tr><th>When</th><th>Employer</th><th>Where</th><th class="num">Attended</th><th>Who</th></tr></thead><tbody>' + ses.slice().sort((a, b) => String(a.at).localeCompare(String(b.at))).map((x) => { const att = rows.filter(([u]) => PR(u.id)?.ms?.['ses:' + x.id]?.state === 'done').map(([u]) => u.name); return '<tr><td>' + fmtT(x.at) + '</td><td>' + h(x.employer || '') + '</td><td>' + h(x.where || '') + '</td><td class="num">' + att.length + '</td><td>' + h(att.join(', ')) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  return o;
+}
+function pathsEditor() {
+  const ps = pathsDef(), ses = S.cat.settings.sessions || [];
+  const FROM = [['start', 'after SkillBridge start'], ['mid', 'from the SkillBridge midpoint'], ['sep', 'from separation date'], ['chosen', 'after choosing the path']];
+  let o = '<h2>Learning paths and tasks</h2><p class="meta">New learners pick one of these after creating an account. Course tasks tick themselves when the learner finishes a listed course. Other tasks are ticked by the learner. Check-ins are booked by the learner and marked complete by a WTP representative; a missed check-in is flagged on the Dashboard. Turn on "Needs proof" for tasks a coach should verify. Use a negative number of days to set a due date before the separation date.</p>' + ps.map((p, pi) =>
+    '<details class="panel" style="margin-top:10px"><summary><b>' + h(p.title) + '</b> <span class="meta">' + p.steps.length + ' tasks</span></summary><div class="fields" style="margin-top:10px"><div class="field"><label for="pp-' + pi + '-t">Path name</label><input id="pp-' + pi + '-t" data-pp="' + pi + '.title" value="' + h(p.title) + '"></div><div class="field"><label for="pp-' + pi + '-d">Description</label><input id="pp-' + pi + '-d" data-pp="' + pi + '.desc" value="' + h(p.desc || '') + '"></div></div><ol>' + p.steps.map((s, si) =>
+      '<li style="margin:10px 0"><div class="row">' + (s.kind === 'checkin' ? '<span class="chip st-Inprogress">Check-in</span>' : '') + '<label class="sr" for="pp-' + pi + '-' + si + '">Task</label><input id="pp-' + pi + '-' + si + '" data-pp="' + pi + '.' + si + '.title" value="' + h(s.title) + '" style="flex:1"><button type="button" class="sm plain" data-a="ppDel" data-p="' + pi + '" data-s="' + si + '">Remove</button></div>' +
+      '<div class="row" style="margin-top:4px;flex-wrap:wrap"><label class="meta">Phase <input data-pp="' + pi + '.' + si + '.phase" value="' + h(s.phase || '') + '" style="width:14em"></label>' + (s.kind === 'course' ? '' : '<label class="meta">Due <input type="number" data-ppx="' + pi + '.' + si + '.days" value="' + h(s.due && s.due.days !== undefined ? s.due.days : '') + '" style="width:5em"> days</label><select data-ppx="' + pi + '.' + si + '.from" aria-label="Due date counted from">' + FROM.map(([v, t]) => '<option value="' + v + '"' + ((s.due?.from || 'start') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>' + (s.kind === 'checkin' ? '' : '<label class="check meta"><input type="checkbox" data-ppx="' + pi + '.' + si + '.verify"' + (s.verify ? ' checked' : '') + '> Needs proof</label>') + '<label class="meta" style="flex:1">Hint <input data-pp="' + pi + '.' + si + '.hint" value="' + h(s.hint || '') + '" style="width:100%"></label>') + '</div>' +
+      (s.kind === 'course' ? '<div class="meta" style="margin-top:4px">Courses that complete this task: ' + S.cat.courses.filter((c) => c.status !== 'archived').map((c) => '<label class="check" style="display:inline-flex;margin-right:12px"><input type="checkbox" data-ppc="' + pi + '.' + si + '" value="' + h(c.id) + '"' + ((s.cids || []).includes(c.id) ? ' checked' : '') + '> ' + h(c.title) + '</label>').join('') + '</div>' : '') + '</li>').join('') + '</ol><div class="row"><button type="button" class="sm plain" data-a="ppAdd" data-p="' + pi + '">Add a task</button><button type="button" class="sm plain" data-a="ppAddC" data-p="' + pi + '">Add a course task</button><button type="button" class="sm plain" data-a="ppAddK" data-p="' + pi + '">Add a check-in</button></div></details>').join('') + '<p style="margin-top:10px"><button type="button" class="sm plain" data-a="ppNew">Add a path</button></p>';
+  o += '<h2>Employer sessions</h2><p class="meta">Sessions you post here appear as tasks that learners on the chosen paths can tick as attended. Attendance shows on the Dashboard.</p>' + ses.map((x, i) =>
+    '<div class="panel" style="margin-top:10px"><div class="fields"><div class="field"><label for="se-' + i + '-e">Employer</label><input id="se-' + i + '-e" data-ses="' + i + '.employer" value="' + h(x.employer || '') + '"></div><div class="field"><label for="se-' + i + '-a">Date and time</label><input type="datetime-local" id="se-' + i + '-a" data-ses="' + i + '.at" value="' + h(String(x.at || '').slice(0, 16)) + '"></div><div class="field"><label for="se-' + i + '-w">Join link or location</label><input id="se-' + i + '-w" data-ses="' + i + '.where" value="' + h(x.where || '') + '"></div><div class="field"><label for="se-' + i + '-p">Phase heading</label><input id="se-' + i + '-p" data-ses="' + i + '.phase" value="' + h(x.phase || '') + '" placeholder="Employer sessions"></div><div class="field"><label for="se-' + i + '-pa">Show to</label><select id="se-' + i + '-pa" data-ses="' + i + '.paths"><option value="">Every path</option>' + ps.map((p) => '<option value="' + h(p.id) + '"' + ((x.paths || [])[0] === p.id ? ' selected' : '') + '>' + h(p.title) + ' only</option>').join('') + '</select></div></div><button type="button" class="sm plain" data-a="sesDel" data-i="' + i + '">Remove session</button></div>').join('') + '<p style="margin-top:10px"><button type="button" class="sm plain" data-a="sesAdd">Post an employer session</button></p>';
+  return o;
+}
+const editPaths = () => { if (!S.cat.settings.paths?.length) S.cat.settings.paths = clone(DEFAULT_PATHS); return S.cat.settings.paths; };
+function choosePath(uid, pid, byAdmin) {
+  const x = U(uid), p = pathById(pid); if (!x || !p) return;
+  const old = PR(uid);
+  const pr = { uid, path: pid, at: nowTs(), by: actor(), ms: old?.path === pid ? old.ms || {} : {}, dates: old?.dates || {}, profile: old?.profile || null };
+  savePath(pr);
+  if (!byAdmin) for (const a of notifyList()) mail('Path chosen', a.email, x.name + ' chose the ' + p.title + ' path', x.name + ' chose the "' + p.title + '" learning path on ' + fmtT(pr.at) + '.');
+  adminLog((byAdmin ? 'Set the learning path of ' + x.name : x.name + ' chose the learning path') + ' "' + p.title + '"');
+  const st = p.steps.find((s) => s.kind === 'course'); const cs = st ? stepCourses(st) : [];
+  if (cs.length === 1 && !enrOf(uid).some((e) => e.cid === cs[0].id)) assign(cs[0].id, [uid], addDays(today(), +cs[0].autoDueDays || +S.cat.settings.selfDueDays || 30));
+}
+
+/* ----- learner onboarding form (first sign-in); stored on paths/<uid>.profile ----- */
+const SERVICES = ['Army', 'Navy', 'Marine Corps', 'Air Force', 'Space Force', 'Coast Guard'];
+const GRADES = [...Array.from({ length: 9 }, (_, i) => 'E-' + (i + 1)), ...Array.from({ length: 5 }, (_, i) => 'W-' + (i + 1)), ...Array.from({ length: 10 }, (_, i) => 'O-' + (i + 1))];
+const REASONS = [['skillbridge', 'Do a SkillBridge internship (or I am considering one)'], ['career', 'Find a civilian career that supports my family'], ['benefits', 'Get my VA benefits and disability claim right'], ['health', 'Set up health care and life insurance for after service'], ['money', 'Plan my money, pay and retirement'], ['education', 'Go to school or use my GI Bill'], ['business', 'Start my own business']];
+const CHECKLISTS = { skillbridge: 'SkillBridge checklist', career: 'Career checklist', benefits: 'VA benefits checklist', health: 'Health and insurance checklist', money: 'Money checklist', education: 'Education checklist', business: 'Business checklist' };
+const activeLists = (uid) => { const pr = PR(uid) || {}; return [...new Set([...((pr.profile || {}).reasons || []), ...(pr.lists || [])])]; };
+const SEPTYPES = [['separating', 'Separating (end of service)'], ['retiring', 'Retiring (Navy enlisted: Fleet Reserve)'], ['medical', 'Medical (IDES)'], ['involuntary', 'Involuntary separation'], ['reserve', 'Guard or Reserve leaving active duty']];
+const EDU = ['High school or GED', 'Some college', 'Associate degree', 'Bachelor’s degree', 'Master’s degree or higher'];
+const CAREERS = ['Logistics and supply chain', 'Project and program management', 'Information technology and cybersecurity', 'Skilled trades and maintenance', 'Healthcare', 'Law enforcement and security', 'Government and federal service', 'Business, sales and finance', 'Engineering and manufacturing', 'Education and training', 'Aviation', 'Entrepreneurship'];
+/* SkillBridge day limits (AR 600-81 Mar 2026; MARADMIN 280/24; DAF update 31 Mar 2026; SPFI 36-2672; NAVADMIN 064/23; ALCOAST 202/26) */
+function sbLimit(svc, gr) {
+  if (!svc || !gr) return null;
+  const t = gr[0], n = +gr.slice(2);
+  if (svc === 'Coast Guard') return 180;
+  if (svc === 'Navy') return t === 'E' && n <= 5 ? 180 : t === 'O' && n >= 5 ? 90 : 120;
+  if (svc === 'Marine Corps') return t === 'E' && n <= 5 ? 120 : 90;
+  if (svc === 'Army') { if (t === 'E') return n <= 5 ? 120 : n <= 7 ? 90 : 60; if (t === 'W') return n <= 3 ? 90 : 60; return n <= 3 ? 90 : 60; }
+  if (svc === 'Air Force') { if (t === 'E') return n <= 5 ? 120 : n <= 7 ? 90 : 60; if (t === 'W') return n <= 3 ? 90 : 60; if (n <= 3) return 120; if (n === 4) return 90; if (n === 5) return 60; return 0; }
+  if (svc === 'Space Force') { if (t === 'E') return n <= 8 ? 120 : 90; if (t === 'O') return n <= 4 ? 120 : 90; return 120; }
+  return null;
+}
+const limitText = (d) => d === null ? '' : d === 0 ? 'Exception to policy only' : 'Up to ' + d + ' days';
+const PF = (uid) => PR(uid)?.profile || null;
+const PF_REQ = [['email', 'preferred email'], ['phone', 'phone'], ['service', 'service'], ['grade', 'pay grade'], ['sepType', 'separation type'], ['sep', 'separation date'], ['leave', 'terminal leave days'], ['base', 'installation'], ['state', 'state'], ['deps', 'dependents'], ['edu', 'education'], ['tap', 'TAP counseling'], ['claim', 'VA claim status'], ['heard', 'how you heard about us']];
+function onbMarkMissing() {
+  const f = $('#onb'); if (!f) return; const pf = onbRead(f); let first = null;
+  const flag = (el, bad) => { if (!el) return; el.classList.toggle('miss', bad); if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); if (bad && !first) first = el; };
+  for (const [k] of PF_REQ) flag(f.querySelector('[name="' + k + '"]'), pf[k] === undefined || String(pf[k]).trim() === '');
+  flag(f.querySelector('[name="start"]'), !pf.start && !pf.startUnsure);
+  flag(f.querySelector('[name="depCount"]'), pf.deps === 'yes' && !String(pf.depCount || '').trim());
+  flag(f.querySelector('[name="tapDate"]'), pf.tap === 'yes' && !pf.tapDate);
+  flag(f.querySelector('fieldset:has([name=reasons])'), !(pf.reasons || []).length);
+  flag(f.querySelector('fieldset:has([name=careers])'), !(pf.careers || []).length && !String(pf.careerOther || '').trim());
+  if (first) first.scrollIntoView({ block: 'center' });
+}
+const myLimit = (pf) => (pf && +pf.approved > 0) ? +pf.approved : sbLimit(pf?.service, pf?.grade);
+function limWarn(pf) {
+  const lim = myLimit(pf); if (lim === null || !pf.start || !pf.sep || pf.startUnsure) return '';
+  const days = Math.round((new Date(pf.sep) - new Date(pf.start)) / 864e5) - (+pf.leave || 0);
+  return days > lim ? 'Your dates give ' + days + ' days of SkillBridge (start to separation, minus ' + (+pf.leave || 0) + ' days of terminal leave), more than your limit of ' + lim + ' days' + (+pf.approved > 0 ? ' (the limit you entered)' : ' (the usual limit for your service and pay grade; if your command approved more, enter it in "Days my command approved")') + '. Move your start date to ' + fmtD(addDays(pf.sep, -(lim + (+pf.leave || 0)))) + ' or later, or confirm an exception with your command.' : '';
+}
+function onbLimUpdate() {
+  const f = $('#onb'); if (!f || !$('#ob-lim')) return; const pf = onbRead(f), lim = myLimit(pf), w = limWarn(pf);
+  $('#ob-lim').innerHTML = (lim !== null ? '<b>Your SkillBridge limit: ' + h(limitText(lim)) + '.</b> Recommended course: ' + sbTitle(lim) + ' (every course stays open to you). Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (w ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(w) + '</div>' : '');
+}
+function pfMissing(pf) {
+  if (!pf) return ['everything'];
+  const m = [];
+  for (const [k, t] of PF_REQ) if (pf[k] === undefined || String(pf[k]).trim() === '') m.push(t);
+  if (false) for (const [k, t] of [['email', 'preferred email'], ['phone', 'phone'], ['service', 'service'], ['grade', 'pay grade'], ['sepType', 'separation type'],  ['sep', 'separation date'], ['leave', 'terminal leave days'], ['base', 'installation'], ['state', 'state'], ['deps', 'dependents'], ['edu', 'education'], ['tap', 'TAP counseling'], ['claim', 'VA claim status'], ['heard', 'how you heard about us']]) if (pf[k] === undefined || String(pf[k]).trim() === '') m.push(t);
+  if (!pf.start && !pf.startUnsure) m.push('SkillBridge start date (or tick "Not sure yet")');
+  if (pf.deps === 'yes' && !String(pf.depCount || '').trim()) m.push('number of dependents');
+  if (pf.tap === 'yes' && !pf.tapDate) m.push('TAP counseling date');
+  if (!(pf.reasons || []).length) m.push('why you are enrolling');
+  if (!(pf.careers || []).length && !String(pf.careerOther || '').trim()) m.push('at least one career interest');
+  return m;
+}
+const pfDone = (pf) => !pfMissing(pf).length;
+function onbForm(u, pf, editing) {
+  const dr = onbDraft(u.id); pf = dr ? { ...(pf || {}), ...Object.fromEntries(Object.entries(dr).filter(([, v]) => v !== '' && !(Array.isArray(v) && !v.length) && v !== false)) } : pf || {};
+  const sel = (id, label, opts, val) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><select id="ob-' + id + '" name="' + id + '"><option value="">Choose</option>' + opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return '<option value="' + h(v) + '"' + (String(val || '') === v ? ' selected' : '') + '>' + h(t) + '</option>'; }).join('') + '</select></div>';
+  const inp = (id, label, type, val, extra) => '<div class="field"><label for="ob-' + id + '">' + label + '</label><input id="ob-' + id + '" name="' + id + '" type="' + type + '" value="' + h(val ?? '') + '"' + (extra || '') + '' + '></div>';
+  const lim = myLimit(pf);
+  let o = '<form id="onb" data-u="' + h(u.id) + '" class="panel" style="margin-top:16px">';
+  o += '<h2 style="margin-top:0">About you</h2><p class="meta">We never ask for your Social Security number, DoD ID or date of birth. Don’t enter them anywhere on this site.</p><div class="fields">' + inp('name', 'Name', 'text', u.name, ' disabled') + inp('email', 'Preferred email', 'email', pf.email || u.email, ' maxlength="120"') + inp('phone', 'Phone', 'tel', pf.phone, ' maxlength="30"') + '</div>';
+  o += '<h2>Why are you enrolling?</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Choose everything that applies. Your answers decide which tasks appear on your dashboard.</legend><div style="display:grid;gap:6px">' + REASONS.map(([v, t]) => '<label class="check"><input type="checkbox" name="reasons" value="' + v + '"' + ((pf.reasons || []).includes(v) ? ' checked' : '') + '> ' + h(t) + '</label>').join('') + '</div></fieldset>';
+  o += '<h2>Your service</h2><div class="fields">' + sel('service', 'Service', SERVICES, pf.service, true) + sel('grade', 'Pay grade', GRADES, pf.grade, true) + sel('sepType', 'Separation type', SEPTYPES, pf.sepType, true) + '</div>';
+  const lw = limWarn(pf);
+  o += '<div id="ob-lim" class="note" style="margin:8px 0">' + (lim !== null ? '<b>Your SkillBridge limit: ' + limitText(lim) + '.</b> Recommended course: ' + sbTitle(lim) + ' (every course stays open to you). Confirm the limit with your installation transition office.' : 'Choose your service and pay grade to see your SkillBridge day limit.') + (lw ? '<div class="bad" style="margin-top:6px"><b>Check your dates.</b> ' + h(lw) + '</div>' : '') + '</div>';
+  o += '<div class="fields">' + inp('sep', 'Separation date', 'date', pf.sep) + inp('start', 'Planned SkillBridge start date', 'date', pf.start, ' data-optional') + '<div class="field"><label class="check" style="margin-top:28px"><input type="checkbox" name="startUnsure"' + (pf.startUnsure ? ' checked' : '') + '> Not sure yet</label></div>' + inp('leave', 'Planned terminal leave (days)', 'number', pf.leave, ' min="0" max="120"') + inp('approved', 'Days my command approved (optional)', 'number', pf.approved, ' min="1" max="180"') + inp('base', 'Installation', 'text', pf.base, ' maxlength="80"') + inp('state', 'State', 'text', pf.state, ' maxlength="40"') + '</div>';
+  o += '<h2>Family and education</h2><div class="fields">' + sel('deps', 'Dependents', [['no', 'No'], ['yes', 'Yes']], pf.deps) + inp('depCount', 'How many', 'number', pf.depCount, ' min="0" max="20" data-optional') + sel('edu', 'Highest education', EDU, pf.edu) + '</div>';
+  o += '<h2>Your next career</h2><fieldset class="field" style="border:0;padding:0;margin:0"><legend class="meta">Career fields you are interested in (choose any)</legend><div class="row" style="flex-wrap:wrap;gap:6px 18px">' + CAREERS.map((c) => '<label class="check"><input type="checkbox" name="careers" value="' + h(c) + '"' + ((pf.careers || []).includes(c) ? ' checked' : '') + '> ' + h(c) + '</label>').join('') + '</div></fieldset><div class="fields">' + inp('careerOther', 'Other career interest (if not listed)', 'text', pf.careerOther, ' maxlength="120" data-optional') + '</div>';
+  o += '<h2>Transition status</h2><div class="fields">' + sel('tap', 'TAP initial counseling done?', [['yes', 'Yes'], ['no', 'Not yet']], pf.tap) + inp('tapDate', 'TAP counseling date (if done)', 'date', pf.tapDate, ' data-optional') + sel('claim', 'VA disability claim', [['filed', 'Filed'], ['not', 'Not filed yet'], ['declined', 'Decided not to file']], pf.claim) + inp('heard', 'How did you hear about We The People?', 'text', pf.heard, ' maxlength="120"') + '</div>';
+  const dirty = !!onbDraft(u.id);
+  o += '<div id="ob-save" class="savebar' + (dirty ? ' on' : '') + '" role="status"><span id="ob-save-msg">' + (dirty ? '<b>You have unsaved changes.</b> Save your profile to keep them.' : PF(u.id) ? 'All changes saved.' : 'Fill in your profile, then save. You can save partway and come back.') + '</span><span class="row"><button type="submit">Save profile</button>' + (dirty && pfDone(PF(u.id)) ? '<button type="button" class="plain" data-a="onbCancel">Discard changes</button>' : '') + '</span></div></form>';
+  return o;
+}
+function vOnboard(u) { return vProfile(u); }
+function vProfile(u) {
+  const pf = PF(u.id), done = pfDone(pf), miss = pf ? pfMissing(pf) : [];
+  let o = '<h1>My profile</h1><p class="meta">Your profile sets your SkillBridge course, your SkillBridge day limit, your task due dates and the checklists on your dashboard. Update it anytime your plans change.</p>';
+  if (!done) o += '<div class="note"><b>Welcome, ' + h(first(u)) + '.</b> Fill in your profile to open the rest of the site. You can save as you go and come back.' + (pf && miss.length ? '<br>Still needed: ' + h(miss.join(', ')) + '.' : '') + '</div>';
+  return o + onbForm(u, pf, true);
+}
+function profilePanel(p) {
+  const pf = PF(p.id); if (!pf || pf.skipped) return '';
+  const lim = myLimit(pf), sep = SEPTYPES.find((x) => x[0] === pf.sepType);
+  const rows = [['Service', [pf.service, pf.grade].filter(Boolean).join(', ')], ['Separation', [sep && sep[1], pf.sep && fmtD(pf.sep)].filter(Boolean).join(' · ')], ['SkillBridge start', pf.startUnsure ? 'Not sure yet' : pf.start ? fmtD(pf.start) : ''], ['Enrolling to', (pf.reasons || []).map((r) => (REASONS.find((x) => x[0] === r) || [r, r])[1]).join('; ')], ['SkillBridge limit', limitText(lim) + (+pf.approved > 0 ? ' (approved by command)' : '')], ['Terminal leave', pf.leave ? pf.leave + ' days' : ''], ['Installation', [pf.base, pf.state].filter(Boolean).join(', ')], ['Dependents', pf.deps === 'yes' ? 'Yes' + (pf.depCount ? ', ' + pf.depCount : '') : pf.deps === 'no' ? 'No' : ''], ['Education', pf.edu], ['Career interests', [...(pf.careers || []), pf.careerOther].filter(Boolean).join(', ')], ['TAP counseling', pf.tap === 'yes' ? 'Done' + (pf.tapDate ? ' ' + fmtD(pf.tapDate) : '') : pf.tap === 'no' ? 'Not yet' : ''], ['VA claim', { filed: 'Filed', not: 'Not filed yet', declined: 'Decided not to file' }[pf.claim] || ''], ['Contact', [pf.email, pf.phone].filter(Boolean).join(' · ')], ['Heard about WTP', pf.heard], ['Updated', fmtT(pf.at)]].filter((r) => r[1]);
+  return '<section class="panel soft" style="margin:16px 0"><h2 style="margin-top:0">Onboarding profile</h2><dl class="kv">' + rows.map(([k, v]) => '<dt>' + h(k) + '</dt><dd>' + h(v) + '</dd>').join('') + '</dl></section>';
+}
+function onbRead(f) {
+  const fd = new FormData(f), g = (k) => String(fd.get(k) || '').trim();
+  return { service: g('service'), grade: g('grade'), sepType: g('sepType'), reasons: fd.getAll('reasons').map(String).filter((r) => REASONS.some((x) => x[0] === r)), sep: g('sep'), start: fd.get('startUnsure') ? '' : g('start'), startUnsure: !!fd.get('startUnsure'), leave: g('leave'), approved: g('approved'), base: g('base').slice(0, 80), state: g('state').slice(0, 40), deps: g('deps'), depCount: g('deps') === 'yes' ? g('depCount') : '', edu: g('edu'), careers: fd.getAll('careers').map(String).filter((c) => CAREERS.includes(c)), careerOther: g('careerOther').slice(0, 120), tap: g('tap'), tapDate: g('tap') === 'yes' ? g('tapDate') : '', claim: g('claim'), heard: g('heard').slice(0, 120), email: g('email').slice(0, 120), phone: g('phone').slice(0, 30), at: nowTs() };
+}
+const onbKey = (uid) => 'wtp-onb-draft-' + uid;
+function onbDraft(uid) { try { return JSON.parse(localStorage.getItem(onbKey(uid)) || 'null'); } catch { return null; } }
+function onbSaveDraft() { const f = $('#onb'); if (!f || !f.dataset.u) return; try { const d = onbRead(f); delete d.at; localStorage.setItem(onbKey(f.dataset.u), JSON.stringify(d)); } catch {} }
+function saveOnboarding(f, u) {
+  const pf = onbRead(f), miss = pfMissing(pf), complete = !miss.length;
+  const first0 = !pfDone(PF(u.id));
+  let pr = PR(u.id);
+  const onlyVb = pf.reasons.length && pf.reasons.every((r) => ['benefits', 'health', 'money'].includes(r)) && pathById('vb');
+  if (complete && u.role === 'learner' && (!pr || !pr.path) && pathById('sbgen')) { choosePath(u.id, onlyVb ? 'vb' : 'sbgen', false); pr = PR(u.id); }
+  if (!pr) pr = { uid: u.id, path: '', at: nowTs(), by: actor(), ms: {} };
+  pr.profile = pf; pr.dates = { ...(pr.dates || {}), sep: pf.sep || pr.dates?.sep || '', start: pf.start || pr.dates?.start || '' };
+  if (complete && pf.tap === 'yes') for (const sid of ['sb-orders', 'tp-init', 'tp-init-ret']) if (pathItems(u.id).some((x) => x.id === sid)) { pr.ms = pr.ms || {}; if (pr.ms[sid]?.state !== 'done') pr.ms[sid] = { ...(pr.ms[sid] || {}), state: 'done', at: nowTs(), by: actor(), note: 'TAP initial counseling done' + (pf.tapDate ? ' ' + pf.tapDate : '') + ' (from profile)' }; }
+  savePath(pr);
+  try { localStorage.removeItem(onbKey(u.id)); } catch {}
+  if (!complete) { toast('Saved. Still needed: ' + miss.join(', ') + '.'); ui.onbRedraw = true; render(); onbMarkMissing(); return; }
+  if (limWarn(pf)) toast('Saved. Check your dates: they go past your SkillBridge day limit.');
+  if (first0 && u.role === 'learner') {
+    const lim = myLimit(pf), cid = onlyVb ? 'vb' : sbCid(lim), c = Cc(cid);
+    if (c && c.status === 'published' && !enrOf(u.id).some((e) => e.cid === cid || (cid !== 'vb' && SB_CIDS.includes(e.cid)))) assign(cid, [u.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 120 ? 180 : lim > 90 ? 120 : 90));
+    for (const a of notifyList()) mail('Onboarding', a.email, u.name + ' completed their profile', u.name + ' (' + pf.service + ', ' + pf.grade + ') completed their profile. Separation date ' + fmtD(pf.sep) + '. SkillBridge limit: ' + limitText(lim) + '.');
+    adminLog(u.name + ' completed their profile');
+  }
+  if (first0) { toast('Profile saved. Your plan is ready.'); go('learn'); return; }
+  toast('Profile saved.'); ui.onbRedraw = true; render();
+}
+
 /* ---------- state ---------- */
-let S = { cat: null, docs: {}, enr: {}, outbox: [], log: [] };
+let S = { cat: null, docs: {}, enr: {}, outbox: [], log: [], paths: {} };
 let mode = 'loading'; // loading | live | practice | empty | offline
 const SB_URL = 'https://psmdruubwnnurgtqomry.supabase.co', SB_KEY = 'sb_publishable_iz0UN-aVszkXVT6HvvRdXw_PneFD1Ke';
 let db = null, dl = null, ai = null, assets = null, canWrite = true, acct = null, owner = false, myEmail = null, sb = null, status0 = null;
@@ -209,6 +507,8 @@ try { ui.me = localStorage.getItem('wtp-me') || ''; } catch (e) {}
 const pend = {}; const busy = {};
 const sentFeed = { 'lms/outbox': new Set(), 'lms/adminlog': new Set() };
 function markFeedSeen(path, items) { for (const x of items || []) sentFeed[path].add(JSON.stringify(x)); }
+const retries = {};
+addEventListener('beforeunload', (ev) => { if (Object.keys(retries).some((k) => retries[k])) { ev.preventDefault(); ev.returnValue = ''; } });
 function put(path, data) {
   if (!db || !canWrite) return;
   if (sentFeed[path] && signed()?.role !== 'admin') {
@@ -226,8 +526,15 @@ function put(path, data) {
       try { await db.doc(path).set(body); } catch (e) {
         if (e && e.code === '42501') toast('You don\'t have permission to change that.');
         else if (e && e.code === 'quota_exceeded') toast('Storage is full: ' + (e.message || ''));
-        else toast('Could not save. Check your connection.');
+        else {
+          if (pend[path] === undefined) pend[path] = body;
+          retries[path] = (retries[path] || 0) + 1;
+          if (retries[path] === 1) toast('Not saved yet. Retrying when your connection is back…');
+          await new Promise((r) => { const t = setTimeout(r, Math.min(30000, 2000 * 2 ** (retries[path] - 1))); addEventListener('online', () => { clearTimeout(t); r(); }, { once: true }); });
+          continue;
+        }
       }
+      if (retries[path]) { retries[path] = 0; toast('Saved.'); }
     }
     busy[path] = false;
   })();
@@ -423,6 +730,7 @@ function autoJobs() {
 
 /* ---------- document text extraction (loaded only when needed) ---------- */
 const JSD = 'https://cdn.jsdelivr.net/npm/';
+const JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const loadScript = (src) => new Promise((res, rej) => { if (document.querySelector('script[src="' + src + '"]')) return res(); const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
 async function extractText(file) {
   const n = file.name.toLowerCase();
@@ -447,13 +755,13 @@ function certPdf(e) {
   const u = U(e.uid), c = Cc(e.cid);
   const d = new J({ orientation: 'landscape', unit: 'pt', format: 'letter' });
   const W = 792, H = 612;
-  d.setDrawColor(22, 63, 128); d.setLineWidth(6); d.rect(28, 28, W - 56, H - 56); d.setLineWidth(1.5); d.rect(40, 40, W - 80, H - 80);
-  d.setFillColor(179, 18, 46); d.rect(W / 2 - 60, 70, 40, 8, 'F'); d.setFillColor(22, 63, 128); d.rect(W / 2 + 20, 70, 40, 8, 'F');
-  d.setTextColor(15, 27, 45); d.setFont('helvetica', 'normal'); d.setFontSize(16); d.text(S.cat.settings.org, W / 2, 120, { align: 'center' });
-  d.setFont('helvetica', 'bold'); d.setFontSize(36); d.text('Certificate of Completion', W / 2, 180, { align: 'center' });
+  d.setDrawColor(19, 36, 58); d.setLineWidth(6); d.rect(28, 28, W - 56, H - 56); d.setDrawColor(198, 161, 91); d.setLineWidth(1.5); d.rect(40, 40, W - 80, H - 80);
+  d.setFillColor(198, 161, 91); d.rect(W / 2 - 50, 72, 100, 3, 'F');
+  d.setTextColor(8, 21, 37); d.setFont('helvetica', 'normal'); d.setFontSize(16); d.text(S.cat.settings.org, W / 2, 120, { align: 'center' });
+  d.setFont('times', 'normal'); d.setFontSize(38); d.text('Certificate of Completion', W / 2, 180, { align: 'center' });
   d.setFont('helvetica', 'normal'); d.setFontSize(15); d.text('This certifies that', W / 2, 235, { align: 'center' });
-  d.setFont('helvetica', 'bold'); d.setFontSize(30); d.text(u.name, W / 2, 285, { align: 'center' });
-  d.setFont('helvetica', 'normal'); d.setFontSize(15); d.text('has completed the course', W / 2, 330, { align: 'center' });
+  d.setFont('times', 'italic'); d.setTextColor(146, 113, 59); d.setFontSize(32); d.text(u.name, W / 2, 285, { align: 'center' });
+  d.setTextColor(8, 21, 37); d.setFont('helvetica', 'normal'); d.setFontSize(15); d.text('has completed the course', W / 2, 330, { align: 'center' });
   d.setFont('helvetica', 'bold'); d.setFontSize(22); d.text(d.splitTextToSize(c.title, 600), W / 2, 370, { align: 'center' });
   d.setFont('helvetica', 'normal'); d.setFontSize(13);
   d.text('Completed ' + fmtD(e.completedAt) + '   ·   Course version ' + e.completedVer, W / 2, 450, { align: 'center' });
@@ -469,7 +777,7 @@ async function save(filename, data, copyText) {
   if (copyText) { try { await navigator.clipboard.writeText(copyText); toast('Downloads are not available here, so the data was copied to your clipboard.'); return; } catch (e) {} }
   toast('This browser blocked the download.');
 }
-function csvOf(rows) { return rows.map((r) => r.map((v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
+function csvOf(rows) { return rows.map((r) => r.map((v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?%?$/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
 function reportRows() {
   const f = ui.f;
   return enrs().filter((e) => {
@@ -507,12 +815,12 @@ function reportPdf(rows) {
 /* ---------- rendering ---------- */
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 4200); }
 function navFor(role) {
-  const L = [['learn', 'My learning'], ['certs', 'Certificates']];
-  if (role === 'manager') return [['learn', 'My learning'], ['team', 'My team'], ['certs', 'Certificates']];
-  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning']];
+  const L = [['learn', 'My learning'], ['catalog', 'Browse courses'], ['certs', 'Certificates'], ['profile', 'My profile']];
+  if (role === 'manager') return [['learn', 'My learning'], ['catalog', 'Browse courses'], ['team', 'My team'], ['certs', 'Certificates'], ['profile', 'My profile']];
+  if (role === 'admin') return [['dash', 'Dashboard'], ['reports', 'Reports'], ['checks', 'Knowledge checks'], ['courses', 'Courses'], ['people', 'People'], ['outbox', 'Email outbox'], ['settings', 'Settings'], ['guide', 'Admin guide'], ['learn', 'My learning'], ['catalog', 'Browse courses'], ['profile', 'My profile']];
   return L;
 }
-function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
+function allowed(view, role) { return ['course', 'lesson', 'learner', 'editor', 'profile', 'onboard'].includes(view) ? true : navFor(role).some((n) => n[0] === view); }
 let deferred = false;
 function render() {
   const m = $('#main');
@@ -531,9 +839,13 @@ function render() {
   $('#who').innerHTML = mode === 'practice' ? '<label for="persona">Viewing as</label><select id="persona">' + opts(u.id) + '</select>'
     : '<div class="me"><b>' + h(real.name) + '</b>' + ROLE[real.role] + ' · <button class="linkbtn light" data-a="signout">Sign out</button></div>' + (real.role === 'admin' ? '<label for="persona">Preview as</label><select id="persona"><option value="">Myself</option>' + opts(ui.preview) + '</select>' : '');
   if (!ui.view || !allowed(ui.view, u.role)) ui.view = navFor(u.role)[0][0];
+  if ((mode === 'practice' || ui.pathsLoaded) && !pfDone(PF(u.id)) && ui.view !== 'profile') { if (ui.view !== 'onboard' && ui.gateTold) toast('Finish your profile first. The rest of the site opens once it is complete.'); ui.gateTold = true; ui.view = 'profile'; }
+  if (ui.view === 'onboard') ui.view = 'profile';
+  if ((ui.view === 'onboard' || ui.view === 'profile') && $('#onb') && $('#onb').dataset.u === u.id && !ui.onbRedraw) { onbSaveDraft(); return; }
+  ui.onbRedraw = false;
   const top = { course: 'learn', lesson: 'learn', learner: u.role === 'admin' ? 'dash' : 'team', editor: 'courses' }[ui.view] || ui.view;
   $('#nav').innerHTML = navFor(u.role).map(([k, t]) => '<button data-a="go" data-v="' + k + '"' + (top === k ? ' aria-current="page"' : '') + '>' + t + '</button>').join('');
-  const V = { learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
+  const V = { onboard: vOnboard, profile: vProfile, catalog: vCatalog, learn: vLearn, course: vCourse, lesson: vLesson, certs: vCerts, team: vTeam, dash: vDash, learner: vLearner, reports: vReports, checks: vChecks, courses: vCourses, editor: vEditor, people: vPeople, outbox: vOutbox, settings: vSettings, guide: vGuide }[ui.view];
   const banner = (mode === 'practice' ? '<div class="note"><b>Practice copy.</b> Changes here are not saved and reset when the page reloads. Use "Viewing as" to try the admin, team lead and learner views. The training site could not be reached, so this is a local practice copy.</div>'
     : (!canWrite ? '<div class="note"><b>View-only access.</b> Your progress can\'t be saved. Ask your onboarding admin for Contributor access to this page.</div>' : '')
     + (ui.preview && u.id !== real.id ? '<div class="note"><b>Previewing as ' + h(u.name) + ' (' + ROLE[u.role] + ').</b> Anything you do here is recorded on their record. <button class="sm plain" data-a="endPreview">Back to my view</button></div>' : '')
@@ -544,6 +856,8 @@ function render() {
   deferred = false;
   if (player) mountLesson();
   if (ui.focus) { const f = document.getElementById(ui.focus); if (f) f.focus(); ui.focus = ''; }
+  syncRoute();
+  if (!window.jspdf && !ui.jspdfAsk) { ui.jspdfAsk = true; setTimeout(() => loadScript(JSPDF_URL).then(() => { if (['certs', 'learner'].includes(ui.view)) render(); }).catch(() => {}), ['certs', 'lesson'].includes(ui.view) ? 0 : 3000); }
 }
 const isText = (el) => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'radio', 'date', 'file'].includes(el.type)));
 function softRender() { if (ui.view === 'lesson' || (mode !== 'practice' && !signed())) { deferred = true; return; } const a = document.activeElement; if (a && $('#main').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { deferred = true; return; } render(); }
@@ -551,21 +865,38 @@ document.addEventListener('focusout', () => setTimeout(() => { if (deferred && u
 const ribbon = (e) => '<div class="ribbon' + (status(e) === 'Overdue' ? ' over' : '') + '" role="progressbar" aria-label="Progress" aria-valuenow="' + pct(e) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct(e) + '%"></i></div>';
 const sampleChip = (c) => c.sample ? ' <span class="chip">Sample content</span>' : '';
 
+const selfOk = () => (S.cat?.settings?.selfEnroll || 'yes') !== 'no';
+function vCatalog(u) {
+  const pub = S.cat.courses.filter((c) => c.status === 'published' && !live(c).every((m) => !m.lessons.length) && sbFits(u, c.id));
+  const groups = {}; for (const c of pub) (groups[c.track || 'Courses'] = groups[c.track || 'Courses'] || []).push(c);
+  let o = '<h1>Browse courses</h1><p class="meta">' + (selfOk() ? 'Start any course below. Courses your admin assigned also appear under My learning.' + (u.role === 'learner' ? ' Every course is open to you. The SkillBridge course marked Recommended matches the day limit in your profile.' : '') : 'These are the published courses. Ask your onboarding admin to assign the ones you need.') + '</p>';
+  for (const [g, list] of Object.entries(groups)) {
+    o += (Object.keys(groups).length > 1 ? '<h2>' + h(g) + '</h2>' : '') + '<div class="grid" style="margin-top:12px">' + list.map((c) => {
+      const e = enrs().find((x) => x.uid === u.id && x.cid === c.id), nL = allLessons(c).length, nQ = allLessons(c).filter((l) => l.type === 'quiz').length;
+      const btn = e ? '<button class="sm' + (e.completedAt ? ' ghost' : '') + '" data-a="openC" data-e="' + h(e.id) + '">' + (e.completedAt ? 'Review' : Object.keys(e.lp).length ? 'Continue' : 'Start course') + '<span class="sr"> ' + h(c.title) + '</span></button>' : selfOk() ? '<button class="sm" data-a="enroll" data-c="' + h(c.id) + '">Start course<span class="sr"> ' + h(c.title) + '</span></button>' : '';
+      return '<article class="panel"><div class="spread"><h3 style="margin:0">' + h(c.title) + (sbRecommended(u, c.id) ? ' <span class="chip st-Completed">Recommended</span>' : '') + '</h3>' + (e ? chip(status(e)) : '') + '</div><p style="margin:.5em 0">' + h(c.desc || '') + '</p><div class="spread"><span class="meta">' + live(c).length + ' modules · ' + nL + ' lessons' + (nQ ? ' · ' + nQ + ' quizzes' : '') + ' · about ' + c.mins + ' min' + (c.hours ? ' · ' + c.hours + ' program hours' : '') + '</span>' + btn + '</div></article>';
+    }).join('') + '</div>';
+  }
+  if (!pub.length) o += '<div class="empty">No published courses yet.</div>';
+  return o;
+}
 function vLearn(u) {
+  if (u.role === 'learner' && !PR(u.id)?.path && pathsDef().length) return vPathChooser(u);
   const list = enrOf(u.id).filter((e) => Cc(e.cid).status !== 'archived').sort((a, b) => (!!a.completedAt - !!b.completedAt) || String(a.due).localeCompare(String(b.due)));
   const open = list.filter((e) => !e.completedAt);
-  const cont = open.find((e) => Object.keys(e.lp).length) || open[0];
+  const cont = open.find((e) => Object.keys(e.lp).length) || open[0], started = cont && (Object.keys(cont.lp).length || cont.attempts.length);
   const s = stats(list);
   let o = '<div class="spread"><div><h1>Welcome, ' + h(first(u)) + '</h1><p class="meta">' + s.by.Completed + ' of ' + s.n + ' courses complete' + (s.by.Overdue ? ' · <span class="bad">' + s.by.Overdue + ' overdue</span>' : '') + '</p></div>';
-  if (cont) { const l = nextLesson(cont); o += '<button data-a="openL" data-e="' + h(cont.id) + '" data-l="' + h(l.id) + '">Continue where you left off: ' + h(Cc(cont.cid).title) + '</button>'; }
-  o += '</div>';
-  if (!list.length) return o + '<div class="empty">No courses assigned yet. Your onboarding admin will assign them.</div>';
+  if (cont) { const l = nextLesson(cont); o += '<button data-a="openL" data-e="' + h(cont.id) + '" data-l="' + h(l.id) + '">' + (started ? 'Continue where you left off: ' : 'Start ') + h(Cc(cont.cid).title) + '</button>'; }
+  o += '</div>' + (u.role === 'learner' ? pathTracker(u) : '');
+  if (!list.length) return o + '<div class="empty">No courses assigned yet. ' + (selfOk() ? '<button class="sm" data-a="go" data-v="catalog">Browse courses</button>' : 'Your onboarding admin will assign them.') + '</div>';
   o += '<div class="grid" style="margin-top:16px">' + list.map((e) => {
     const c = Cc(e.cid), st = status(e);
     return '<article class="panel"><div class="spread"><h3 style="margin:0">' + h(c.title) + '</h3>' + chip(st) + '</div>' + ribbon(e) +
       '<div class="spread"><span class="meta">' + pct(e) + '% · about ' + c.mins + ' min' + (e.completedAt ? ' · completed ' + fmtD(e.completedAt) : e.due ? ' · due ' + fmtD(e.due) : '') + '</span>' +
       '<button class="sm' + (e.completedAt ? ' ghost' : '') + '" data-a="openC" data-e="' + h(e.id) + '">' + (e.completedAt ? 'Review' : Object.keys(e.lp).length ? 'Continue' : 'Start') + '<span class="sr"> ' + h(c.title) + '</span></button></div></article>';
   }).join('') + '</div>';
+  if (lbOn()) { const bs = list.filter((e) => allLessons(Cc(e.cid)).some((l) => kcList(l).length || l.type === 'quiz')); if (bs.length) o += '<h2>Leaderboards</h2><div class="two">' + bs.map((e) => lbBox(e.cid, u.cohort || '', 'Top scorers: ' + Cc(e.cid).title + (u.cohort ? ' · ' + cohortName(u.cohort) : ''))).join('') + '</div>'; }
   return o;
 }
 function outline(e, c) {
@@ -580,9 +911,10 @@ function certBox(e) {
   return '<div class="panel soft" style="margin:16px 0"><div class="spread"><div><h3>Course complete</h3><p class="meta" style="margin:0">Completed ' + fmtT(e.completedAt) + ' · version ' + e.completedVer + ' · certificate ID ' + h(e.cert?.code) + '</p></div><div class="row"><button data-a="cert" data-e="' + h(e.id) + '">Download certificate (PDF)</button><button class="ghost" data-a="certView" data-e="' + h(e.id) + '">View</button></div></div>' + (ui.certView === e.id ? certHtml(e) : '') + '</div>';
 }
 function certHtml(e) { const u = U(e.uid), c = Cc(e.cid); return '<div class="cert" style="margin-top:16px"><div class="meta">' + h(S.cat.settings.org) + '</div><h2 style="margin:.4em 0">Certificate of completion</h2><div>This certifies that</div><b>' + h(u.name) + '</b><div>has completed</div><h3 style="margin:.5em 0">' + h(c.title) + '</h3><div class="meta">Completed ' + fmtD(e.completedAt) + ' · verification ID ' + h(e.cert.code) + '</div></div>'; }
+const linkify = (x) => h(x).replace(/https:\/\/[^\s<>"']+[^\s<>"'.,;:)]/g, (u) => { const raw = u.replace(/&amp;/g, '&'); return '<a href="' + u + '" target="_blank" rel="noopener"' + (/\.pptx?$/i.test(raw) ? ' download' : '') + '>' + (/\.pptx?$/i.test(raw) ? 'Download the PowerPoint' : u) + '</a>'; });
 function para(t) {
   const blocks = String(t || '').split(/\n\s*\n/);
-  return blocks.map((b) => { const ls = b.split('\n'); const head = ls.filter((x) => !/^\s*- /.test(x)); const items = ls.filter((x) => /^\s*- /.test(x)); return (head.length ? '<p>' + h(head.join(' ')) + '</p>' : '') + (items.length ? '<ul>' + items.map((x) => '<li>' + h(x.replace(/^\s*- /, '')) + '</li>').join('') + '</ul>' : ''); }).join('');
+  return blocks.map((b) => { const ls = b.split('\n'); const head = ls.filter((x) => !/^\s*- /.test(x)); const items = ls.filter((x) => /^\s*- /.test(x)); return (head.length ? '<p>' + linkify(head.join(' ')) + '</p>' : '') + (items.length ? '<ul>' + items.map((x) => '<li>' + linkify(x.replace(/^\s*- /, '')) + '</li>').join('') + '</ul>' : ''); }).join('');
 }
 const safeUrl = (u) => /^https:\/\//i.test(u || '') || /^\/_blob\/[\w-]+$/.test(u || '') ? u : '';
 const mediaUrl = (u) => safeUrl(u) || (/^blob:/.test(u || '') ? u : '');
@@ -598,12 +930,11 @@ function slidesPdf(l) {
   slides.forEach((s, i) => {
     if (i) d.addPage([960, 540], 'landscape');
     const lines = s.trim().split('\n'); const title = lines.shift() || '';
-    d.setFillColor(10, 49, 97); d.rect(0, 0, 960, 112, 'F');
-    for (let k = 0; k < 7; k++) { if (k % 2) d.setFillColor(255, 255, 255); else d.setFillColor(179, 25, 66); d.rect(0, 112 + k * 3, 960, 3, 'F'); }
+    d.setFillColor(19, 36, 58); d.rect(0, 0, 960, 112, 'F'); d.setFillColor(198, 161, 91); d.rect(0, 112, 960, 4, 'F');
     d.setTextColor(255, 255, 255); d.setFont('helvetica', 'bold'); d.setFontSize(34); d.text(d.splitTextToSize(title, 860)[0], 50, 72);
-    d.setTextColor(15, 27, 45); d.setFont('helvetica', 'normal'); d.setFontSize(24);
+    d.setTextColor(8, 21, 37); d.setFont('helvetica', 'normal'); d.setFontSize(24);
     let y = 196;
-    for (const ln of lines) { const bullet = /^- /.test(ln); const w = d.splitTextToSize(ln.replace(/^- /, ''), bullet ? 820 : 860); if (bullet) { d.setFillColor(179, 25, 66); d.circle(62, y - 8, 5, 'F'); } d.text(w, bullet ? 80 : 50, y); y += w.length * 32 + 14; }
+    for (const ln of lines) { const bullet = /^- /.test(ln); const w = d.splitTextToSize(ln.replace(/^- /, ''), bullet ? 820 : 860); if (bullet) { d.setFillColor(198, 161, 91); d.circle(62, y - 8, 5, 'F'); } d.text(w, bullet ? 80 : 50, y); y += w.length * 32 + 14; }
     d.setFontSize(12); d.setTextColor(90, 100, 115); d.text(S.cat.settings.org + '   ' + (i + 1) + ' / ' + slides.length, 50, 515);
   });
   return d.output('arraybuffer');
@@ -625,6 +956,8 @@ function gate(e, c, l) {
     else if (l.type === 'link') { if (!r.opened && safeUrl(l.url)) need.push('open the link'); }
     else if (!r.end) need.push('read to the end');
   }
+  const kcLeft = kcList(l).filter((ck) => !kcSolved(kcRec(e, l, ck))).length;
+  if (kcLeft) need.push('answer ' + (kcLeft === 1 ? 'the knowledge check' : (kcLeft === 2 ? 'both' : 'all ' + kcLeft) + ' knowledge checks') + ' correctly');
   if (k.minSecs && (r.secs || 0) < k.minSecs) need.push('spend at least ' + k.minSecs + ' seconds on this lesson (' + (k.minSecs - (r.secs || 0)) + ' left)');
   return need;
 }
@@ -652,7 +985,7 @@ function vLesson(u) {
   else if (l.type === 'ack') body += ackView(e, l, u);
   else {
     if (l.type === 'document' && hasPdf(l)) {
-      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdfmsg" class="vmsg">Loading…</div></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span id="pgn" class="num" aria-live="polite"></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
+      body += '<div class="viewer" id="viewer"><canvas id="pdfc" aria-label="Page of ' + h(l.title) + '"></canvas><div id="pdflinks" class="plinks"></div><div id="pdfmsg" class="vmsg">Loading…</div></div><p class="rotate-hint meta">Tip: turn your phone sideways or tap Full screen to read the slides.</p><div id="kc" class="kc" hidden aria-live="polite"></div><div class="pager"><button class="plain" data-a="pg" data-d="-1" id="pg-prev" disabled>Previous</button><span class="row" style="gap:8px"><span id="pgn" class="num" aria-live="polite"></span><button type="button" class="sm plain fsbtn" data-a="pdfFs" title="Full screen (Esc to exit)">⛶<span class="sr"> Full screen</span></button></span><button data-a="pg" data-d="1" id="pg-next" disabled>Next</button></div>';
       if (l.body && !l.gen) body += '<div class="body">' + para(l.body) + '</div>';
     } else if (isVid(l)) {
       body += '<video id="vid" controls playsinline preload="metadata" src="' + h(l.asset.url) + '"></video>' + (l.body ? '<details class="panel soft" style="margin-top:12px"><summary><b>Transcript</b></summary><div class="body">' + para(l.body) + '</div></details>' : '');
@@ -692,20 +1025,204 @@ async function mountPdf(l) {
 }
 async function drawPage() {
   const cv = $('#pdfc'), box = $('#viewer'); if (!cv || !box || !PDF.doc) return;
-  const pg = await PDF.doc.getPage(PDF.page);
-  const W = box.clientWidth, v1 = pg.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const vp = pg.getViewport({ scale: (W / v1.width) * dpr });
-  if (PDF.task) { try { PDF.task.cancel(); } catch (e) {} }
-  cv.width = vp.width; cv.height = vp.height; cv.style.width = W + 'px'; cv.style.height = Math.round(vp.height / dpr) + 'px';
-  PDF.task = pg.render({ canvasContext: cv.getContext('2d'), viewport: vp });
-  try { await PDF.task.promise; } catch (e) { return; }
+  const e = getE(), l = e && findLesson(Cc(e.cid), ui.lid), ck = l && kcAt(l, PDF.page), kc = $('#kc');
+  if (kc) { kc.hidden = !ck; box.hidden = !!ck; if (ck) kc.innerHTML = kcHtml(e, l, ck); }
+  if (!ck) {
+    const pg = await PDF.doc.getPage(PDF.page);
+    const fs = document.fullscreenElement === box, v1 = pg.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const fit = fs ? Math.min(box.clientWidth / v1.width, box.clientHeight / v1.height) : box.clientWidth / v1.width, W = Math.floor(v1.width * fit);
+    const vp = pg.getViewport({ scale: fit * dpr });
+    if (PDF.task) { try { PDF.task.cancel(); } catch (x) {} }
+    cv.width = vp.width; cv.height = vp.height; cv.style.width = W + 'px'; cv.style.height = Math.round(vp.height / dpr) + 'px';
+    PDF.task = pg.render({ canvasContext: cv.getContext('2d'), viewport: vp });
+    try { await PDF.task.promise; } catch (x) { return; }
+    const lk = $('#pdflinks');
+    if (lk) {
+      lk.innerHTML = ''; lk.style.width = W + 'px'; lk.style.height = cv.style.height; lk.style.left = cv.offsetLeft + 'px'; lk.style.top = cv.offsetTop + 'px';
+      try {
+        const an = await pg.getAnnotations();
+        for (const a of an) { const url = a.subtype === 'Link' && safeUrl(a.url || a.unsafeUrl || ''); if (!url) continue; const [x1, y1, x2, y2] = vp.convertToViewportRectangle(a.rect); const el = document.createElement('a'); el.href = url; el.target = '_blank'; el.rel = 'noopener'; el.title = url; el.setAttribute('aria-label', 'Open link: ' + url); Object.assign(el.style, { left: Math.min(x1, x2) / dpr + 'px', top: Math.min(y1, y2) / dpr + 'px', width: Math.abs(x2 - x1) / dpr + 'px', height: Math.abs(y2 - y1) / dpr + 'px' }); lk.appendChild(el); }
+      } catch (x) {}
+    }
+  }
   const m = $('#pdfmsg'); if (m) m.textContent = '';
   const lid = ui.lid, r = rv(lid); r.last = PDF.page;
-  if (PDF.page > (r.max || 0)) { r.max = PDF.page; persistRv(); }
   const n = PDF.doc.numPages;
+  let mx = Math.max(r.max || 0, PDF.page); while (l && mx < n && kcAnsPage(l, mx + 1)) mx++;
+  if (mx > (r.max || 0)) { r.max = mx; persistRv(); }
   $('#pgn').textContent = 'Page ' + PDF.page + ' of ' + n;
-  $('#pg-prev').disabled = PDF.page <= 1; $('#pg-next').disabled = PDF.page >= n;
+  $('#pg-prev').disabled = PDF.page <= 1; $('#pg-next').disabled = PDF.page >= n || !!(ck && !kcSolved(kcRec(e, l, ck)));
+  if (ck && !kcSolved(kcRec(e, l, ck))) $('#pg-next').title = 'Answer the question correctly to continue'; else $('#pg-next').removeAttribute('title');
   refreshGate();
+}
+/* ----- knowledge checks inside slide lessons ----- */
+const kcList = (l) => (l && l.type === 'document' && Array.isArray(l.checks) ? l.checks.filter((ck) => ck && ck.id && Array.isArray(ck.options)) : []);
+const kcAt = (l, page) => kcList(l).find((ck) => +ck.page === page);
+const kcAnsPage = (l, p) => kcList(l).some((ck) => ck.answerPage && +ck.answerPage === p);
+const kcRec = (e, l, ck) => e && e.lp[l.id] && e.lp[l.id].kc ? e.lp[l.id].kc[ck.id] : null;
+const ABC = 'ABCDEFGH';
+const SB_CIDS = ['tr180', 'tr120', 'tr90'];
+const sbCid = (lim) => lim === null || lim === undefined ? 'tr180' : lim <= 90 ? 'tr90' : lim <= 120 ? 'tr120' : 'tr180';
+const sbTitle = (lim) => 'SkillBridge ' + { tr90: '90', tr120: '120', tr180: '180' }[sbCid(lim)] + '-Day';
+const sbFits = () => true;
+const sbRecommended = (x, cid) => {
+  if (!SB_CIDS.includes(cid) || !x) return false;
+  const pf = PF(x.id) || {}, lim = myLimit(pf);
+  return lim === null ? false : sbCid(lim) === cid;
+};
+const qText = (t) => String(t || '').replace(/^\s*\[[A-Za-z]{1,4}\d+(?:\.\d+)*[a-z]?\]\s*/, '');
+const kcSolved = (r) => !!(r && (r.ok || r.solved));
+function kcOrder(uid, ck) {
+  const idx = ck.options.map((_, i) => i); let x = 0; for (const ch of String(uid) + '|' + ck.id) x = (x * 31 + ch.charCodeAt(0)) >>> 0;
+  for (let i = idx.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) >>> 0; const j = x % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+const kcKey = (e, ck) => e.id + '|' + ck.id;
+function kcHtml(e, l, ck) {
+  const rec = kcRec(e, l, ck), solved = kcSolved(rec), open = !!(ui.kcOpen && ui.kcOpen[kcKey(e, ck)]), retry = rec && !solved && !open, busy = ui.kcBusy === kcKey(e, ck);
+  const ans = ck.answer !== undefined ? +ck.answer : rec && solved ? rec.last ?? rec.pick : -1, why = ck.why || (ui.kcWhy && ui.kcWhy[kcKey(e, ck)]) || '';
+  let o = '<div class="meta">Knowledge check' + (kcList(l).length > 1 ? ' ' + (kcList(l).indexOf(ck) + 1) + ' of ' + kcList(l).length : '') + '</div><div class="kq">' + h(qText(ck.q)) + '</div><div class="kopts" role="group" aria-label="Answer choices">';
+  kcOrder(e.uid, ck).forEach((i, pos) => {
+    const cls = solved ? (i === ans ? ' right' : '') : retry && i === rec.last ? ' wrong' : '';
+    o += '<button class="kopt' + cls + '" data-a="kcPick" data-k="' + h(ck.id) + '" data-o="' + i + '"' + (solved || retry || busy ? ' disabled' : '') + '><b>' + ABC[pos] + '</b><span>' + h(ck.options[i]) + '</span></button>';
+  });
+  o += '</div>';
+  if (solved) o += '<div class="kfb good"><b>Correct.</b>' + (why ? ' ' + h(why) : '') + '</div>';
+  else if (retry) o += '<div class="kfb bad2"><b>Not quite.</b> Review the slides before this one if you need to, then try the question again. You need the right answer to continue.<div style="margin-top:10px"><button class="sm" data-a="kcRetry" data-k="' + h(ck.id) + '">Try again</button></div></div>';
+  else o += '<p class="meta" style="margin:14px 0 0">' + (busy ? 'Checking…' : rec ? 'Try again. Choose the right answer to continue.' : 'Choose an answer to continue. Your first answer is recorded.') + '</p>';
+  return o;
+}
+async function kcPick(kid, i) {
+  const e = getE(); if (!e) return; const l = findLesson(Cc(e.cid), ui.lid); const ck = kcList(l).find((x) => x.id === kid); if (!ck) return;
+  const old = kcRec(e, l, ck), key = kcKey(e, ck); ui.kcOpen = ui.kcOpen || {}; ui.kcWhy = ui.kcWhy || {};
+  if (kcSolved(old) || (old && !ui.kcOpen[key]) || ui.kcBusy) return;
+  const lp = e.lp[l.id] || (e.lp[l.id] = { done: false, started: nowTs() }); lp.kc = lp.kc || {};
+  let ok, rec;
+  if (ck.answer === undefined && mode === 'live' && sb) {
+    ui.kcBusy = key; drawPage();
+    const { data, error } = await sb.rpc('lms_check', { p_eid: e.id, p_lid: l.id, p_ckid: ck.id, p_pick: i, p_at: nowTs(), p_record: true });
+    ui.kcBusy = null;
+    if (error || !data) { toast('Could not check your answer. Check your connection and try again.'); drawPage(); return; }
+    ok = !!data.ok; rec = data.rec; if (data.why) ui.kcWhy[key] = data.why;
+  } else {
+    ok = i === +ck.answer;
+    rec = old ? { ...old, last: i, tries: (old.tries || 1) + 1, solved: ok, solvedAt: ok ? nowTs() : old.solvedAt || '' } : { pick: i, ok, at: nowTs(), page: +ck.page, last: i, tries: 1, solved: ok, solvedAt: ok ? nowTs() : '' };
+  }
+  delete rec.open; lp.kc[ck.id] = rec; ui.kcOpen[key] = false;
+  logEv(e, 'check_answered', l.id, (ok ? 'Correct' : 'Incorrect') + (rec.tries > 1 ? ' on try ' + rec.tries : '') + ': ' + String(ck.q).slice(0, 80));
+  saveEnr(e); drawPage();
+}
+function kcRetry(kid) {
+  const e = getE(); if (!e) return; const l = findLesson(Cc(e.cid), ui.lid); const ck = kcList(l).find((x) => x.id === kid); const r = kcRec(e, l, ck); if (!r || kcSolved(r)) return;
+  ui.kcOpen = ui.kcOpen || {}; ui.kcOpen[kcKey(e, ck)] = true; drawPage();
+}
+/* ----- leaderboards: points = 10 per knowledge check right first time + best score on each quiz ----- */
+const lbOn = () => String(S.cat?.settings?.leaderboard ?? 'true') !== 'false';
+const lbCache = {};
+function lbLocal(cid, cohort) {
+  const me0 = me();
+  return enrs().filter((e) => e.cid === cid && U(e.uid) && U(e.uid).active && U(e.uid).role === 'learner' && (!cohort || U(e.uid).cohort === cohort)).map((e) => {
+    let cr = 0; for (const lp of Object.values(e.lp || {})) for (const k of Object.values(lp.kc || {})) if (k.ok) cr++;
+    const best = {}; for (const a of e.attempts || []) best[a.lid] = Math.max(best[a.lid] || 0, +a.score || 0);
+    const qp = Math.round(Object.values(best).reduce((x, y) => x + y, 0)); const nm = U(e.uid).name.split(' ');
+    return { uid: e.uid, name: nm[0] + (nm[1] ? ' ' + nm[1][0] + '.' : ''), points: cr * 10 + qp, checks_right: cr, quiz_points: qp, is_me: me0 && e.uid === me0.id };
+  }).filter((r) => r.points > 0).sort((a, b) => b.points - a.points || (a.name < b.name ? -1 : 1));
+}
+function lbTable(rows, n) {
+  if (!rows || !rows.length) return '<p class="meta" style="margin:0">No scores yet. Answer knowledge checks and pass quizzes to get on the board.</p>';
+  const medal = ['🥇', '🥈', '🥉'];
+  return '<ol class="lb">' + rows.slice(0, n || 5).map((r, i) => '<li' + (r.is_me ? ' class="me"' : '') + '><span class="rk">' + (medal[i] || i + 1) + '</span><b>' + h(r.name) + (r.is_me ? ' (you)' : '') + '</b><span class="num">' + r.points + ' pts</span></li>').join('') + '</ol>';
+}
+function lbBox(cid, cohort, title) {
+  const key = cid + '|' + (cohort || ''), id = 'lb-' + key.replace(/[^\w-]/g, '_');
+  const c = lbCache[key];
+  if (mode !== 'live' || !sb) lbCache[key] = { rows: lbLocal(cid, cohort), at: Date.now() };
+  else if (!c || Date.now() - c.at > 60000) { lbCache[key] = { rows: c ? c.rows : null, at: Date.now() }; sb.rpc('lms_leaderboard', { p_cid: cid, p_cohort: cohort || null, p_limit: 5 }).then(({ data, error }) => { if (error) return; lbCache[key] = { rows: data || [], at: Date.now() }; const el = document.getElementById(id); if (el) el.innerHTML = lbTable(data || []); }); }
+  const rows = lbCache[key].rows;
+  return '<section class="panel soft lbbox"><h3 style="margin:0 0 8px">' + h(title) + '</h3><div id="' + id + '">' + (rows ? lbTable(rows) : '<p class="meta" style="margin:0">Loading…</p>') + '</div><p class="meta" style="margin:8px 0 0">10 points for each knowledge check right the first time, plus your best score on each quiz.</p></section>';
+}
+/* ----- deep links: #/course/<cid> and #/lesson/<cid>/<lid> (for QR codes in live sessions) ----- */
+function routeOf() {
+  const v = ui.view, e = ui.eid && S.enr[ui.eid];
+  if (v === 'lesson' && e) return '#/lesson/' + e.cid + '/' + (ui.lid || '');
+  if (v === 'learner' && ui.learner) return '#/learner/' + ui.learner;
+  if (v === 'editor') return '#/courses';
+  return '#/' + (v || 'learn');
+}
+function syncRoute() {
+  if (mode === 'live' && !ui.enrLoaded) return; if (mode !== 'live' && mode !== 'practice') return;
+  if (location.hash && location.hash !== ui.routed && location.hash !== ui.lastRoute) return; // a link waiting to be handled
+  const w = routeOf(); if (location.hash !== w) { if (ui.lastRoute) history.pushState(null, '', w); else history.replaceState(null, '', w); }
+  ui.lastRoute = w; ui.routed = w;
+}
+function deepLink() {
+  const hs = location.hash || ''; if (!hs || hs === ui.routed) return false;
+  const x = me(); if (!x || (mode === 'live' && !ui.enrLoaded)) return false;
+  ui.routed = hs;
+  let m = /^#\/l\/([\w.-]+)/.exec(hs);
+  if (m) {
+    const deck = m[1], has = (c) => c && allLessons(c).find((l) => l.deck === deck);
+    let e = enrs().find((y) => y.uid === x.id && SB_CIDS.includes(y.cid) && has(Cc(y.cid)));
+    if (!e) {
+      const pf = PF(x.id) || {}, lim = myLimit(pf), cid = sbCid(lim), c = Cc(cid);
+      if (!has(c)) { toast('That lesson is not available.'); return true; }
+      e = enrs().find((y) => y.uid === x.id && y.cid === cid);
+      if (!e && c.status === 'published') { assign(cid, [x.id], pf.sep && pf.sep > today() ? pf.sep : addDays(today(), lim > 120 ? 180 : lim > 90 ? 120 : 90)); e = enrs().find((y) => y.uid === x.id && y.cid === cid); }
+      if (!e) { toast('That course is not published yet.'); return true; }
+    }
+    ui.eid = e.id; ui.lid = has(Cc(e.cid)).id; ui.justDone = ''; go('lesson'); return true;
+  }
+  m = /^#\/(course|lesson)\/([\w.-]+)(?:\/([\w.-]+))?/.exec(hs);
+  if (m) {
+    const c = Cc(m[2]);
+    if (!c || c.status === 'archived') { toast('That course is not available.'); return true; }
+    let e = enrs().find((y) => y.uid === x.id && y.cid === c.id);
+    if (!e && !sbFits(x, c.id)) { toast('That SkillBridge course does not match the day limit in your profile.'); return true; }
+    if (!e && c.status === 'published') { assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); e = enrs().find((y) => y.uid === x.id && y.cid === c.id); }
+    if (!e) { toast(c.status === 'draft' ? 'That course is not published yet.' : 'You do not have that course.'); return true; }
+    ui.eid = e.id; ui.lid = m[3] && findLesson(c, m[3]) ? m[3] : (nextLesson(e)?.id || ''); ui.justDone = ''; go('lesson'); return true;
+  }
+  m = /^#\/learner\/([\w.-]+)$/.exec(hs);
+  if (m && U(m[1]) && allowed('learner', x.role)) { ui.learner = m[1]; go('learner'); return true; }
+  m = /^#\/(\w+)$/.exec(hs);
+  if (m && m[1] !== 'lesson' && m[1] !== 'learner' && allowed(m[1], x.role)) { if (ui.view !== m[1]) go(m[1]); return true; }
+  return false;
+}
+window.addEventListener('popstate', () => { if (!deepLink()) render(); });
+function kcRows(cid) {
+  const c = Cc(cid), out = [];
+  if (!c) return out;
+  const es = enrs().filter((e) => e.cid === cid && U(e.uid) && U(e.uid).active);
+  for (const l of allLessons(c)) for (const ck of kcList(l)) for (const e of es) { const r = kcRec(e, l, ck); if (r) out.push({ e, l, ck, r }); }
+  return out;
+}
+function vChecks() {
+  const cs = S.cat.courses.filter((c) => c.status !== 'archived' && allLessons(c).some((l) => kcList(l).length));
+  if (!cs.length) return '<h1>Knowledge checks</h1><div class="empty">No course has knowledge checks yet. They appear here once a course with checks inside its lessons is published.</div>';
+  if (!cs.some((c) => c.id === ui.kcC)) ui.kcC = cs[0].id;
+  const c = Cc(ui.kcC), rows = kcRows(c.id);
+  const qs = allLessons(c).flatMap((l) => kcList(l).map((ck) => ({ l, ck })));
+  const hasObj = qs.some((x) => x.ck.obj);
+  const right = rows.filter((x) => x.r.ok).length, learners = new Set(rows.map((x) => x.e.uid));
+  const pc = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  let o = '<div class="spread"><div><h1>Knowledge checks</h1><p class="meta">Each learner\'s first answer to every question inside the lessons.</p></div><div class="row"><div class="field" style="margin:0"><label for="kc-c" class="sr">Course</label><select id="kc-c">' + cs.map((x) => '<option value="' + h(x.id) + '"' + (x.id === c.id ? ' selected' : '') + '>' + h(x.title) + '</option>').join('') + '</select></div><button data-a="kcCsv">Export CSV</button></div></div>';
+  o += '<div class="kpis"><div class="kpi"><b>' + rows.length + '</b><span>answers recorded</span></div><div class="kpi"><b>' + pc(right, rows.length) + '%</b><span>answered correctly</span></div><div class="kpi"><b>' + learners.size + '</b><span>learners answering</span></div><div class="kpi"><b>' + qs.length + '</b><span>questions in this course</span></div></div>';
+  o += '<h2>By question</h2><div class="scroll"><table class="stk"><thead><tr><th>Lesson</th>' + (hasObj ? '<th>Objective</th>' : '') + '<th>Question</th><th class="num">Answered</th><th class="num">Correct</th><th>Most common wrong answer</th></tr></thead><tbody>' + qs.map(({ l, ck }) => {
+    const rs = rows.filter((x) => x.ck.id === ck.id && x.l.id === l.id), ok = rs.filter((x) => x.r.ok).length;
+    const wrong = {}; rs.filter((x) => !x.r.ok).forEach((x) => (wrong[x.r.pick] = (wrong[x.r.pick] || 0) + 1));
+    const top = Object.entries(wrong).sort((a, b) => b[1] - a[1])[0];
+    const p = pc(ok, rs.length);
+    return '<tr><td>' + h(l.title) + '</td>' + (hasObj ? '<td>' + h(ck.obj || '') + '</td>' : '') + '<td>' + h(ck.q) + '</td><td class="num">' + rs.length + '</td><td class="num' + (rs.length && p < 60 ? ' bad' : '') + '">' + (rs.length ? p + '%' : '') + '</td><td>' + (top ? h(ck.options[+top[0]] || '') + ' <span class="meta">(' + top[1] + ')</span>' : '') + '</td></tr>';
+  }).join('') + '</tbody></table></div><p class="meta">Questions under 60% correct are shown in red. They usually point to a slide that needs a clearer explanation.</p>';
+  if (hasObj) {
+    const objs = [...new Set(qs.map((x) => x.ck.obj).filter(Boolean))];
+    o += '<h2>By objective</h2><div class="scroll"><table class="stk"><thead><tr><th>Objective</th><th class="num">Questions</th><th class="num">Answered</th><th class="num">Correct</th></tr></thead><tbody>' + objs.map((ob) => { const rs = rows.filter((x) => x.ck.obj === ob), ok = rs.filter((x) => x.r.ok).length, p = pc(ok, rs.length); return '<tr><td><b>' + h(ob) + '</b></td><td class="num">' + qs.filter((x) => x.ck.obj === ob).length + '</td><td class="num">' + rs.length + '</td><td class="num' + (rs.length && p < 60 ? ' bad' : '') + '">' + (rs.length ? p + '%' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  o += '<div class="spread" style="margin-top:20px"><h2 style="margin:0">Leaderboard</h2><div class="field" style="margin:0"><label for="kc-g" class="sr">Cohort</label><select id="kc-g"><option value="">Whole course</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (g.id === ui.kcG ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div></div>';
+  o += '<div class="panel soft" style="margin-top:8px">' + lbTable(lbLocal(c.id, ui.kcG || ''), 10) + '<p class="meta" style="margin:8px 0 0">10 points for each knowledge check right the first time, plus the best score on each quiz. ' + (lbOn() ? 'Learners see the top 5 for their cohort on My learning.' : 'Hidden from learners (Settings).') + '</p></div>';
+  const ppl = [...learners].map((id) => { const mine = rows.filter((x) => x.e.uid === id); return { u: U(id), n: mine.length, ok: mine.filter((x) => x.r.ok).length, last: mine.map((x) => x.r.at).sort().pop() }; }).sort((a, b) => (a.u.name < b.u.name ? -1 : 1));
+  o += '<h2>By learner</h2><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Cohort</th><th class="num">Answered</th><th class="num">Correct</th><th class="num">Score</th><th>Last answer</th></tr></thead><tbody>' + ppl.map((x) => '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(x.u.id) + '"><td><b>' + h(x.u.name) + '</b></td><td>' + h(cohortName(x.u.cohort)) + '</td><td class="num">' + x.n + ' of ' + qs.length + '</td><td class="num">' + x.ok + '</td><td class="num">' + pc(x.ok, x.n) + '%</td><td>' + fmtT(x.last) + '</td></tr>').join('') + '</tbody></table></div>' + (ppl.length ? '' : '<div class="empty">No answers yet for this course.</div>');
+  return o;
 }
 let endObs = null;
 function mountLesson() {
@@ -763,7 +1280,7 @@ function quizView(e, l) {
     o += '<div class="result ' + (r.passed ? 'pass' : 'fail') + '" role="status"><h3>' + (r.passed ? 'Passed' : 'Not passed yet') + ': ' + r.score + '%</h3><p style="margin:0">' + (r.passed ? 'This lesson is complete.' : 'You need ' + qz.pass + '% to pass.' + (left > 0 ? ' Review the lessons and try again.' : ' You have no attempts left; contact your admin.')) + '</p></div>';
     if (fb !== 'score') {
       const reveal = fb === 'full' || r.passed;
-      o += r.qids.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; const ok = r.res[q.id]; return '<div class="q"><b>' + (i + 1) + '. ' + h(q.prompt) + '</b><p class="' + (ok ? 'ok' : 'bad') + '" style="margin:.3em 0">' + (ok ? 'Correct' : 'Incorrect') + '</p>' + (reveal && (!ok || q.explain) ? '<p class="meta" style="margin:0">' + (!ok ? 'Answer: ' + h(q.correct.map((k) => q.options[k]).join('; ')) + '. ' : '') + h(q.explain || '') + '</p>' : '') + '</div>'; }).join('');
+      o += r.qids.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; const ok = r.res[q.id], kq = (r.key && r.key[q.id]) || q, corr = Array.isArray(kq.correct) ? kq.correct : null, expl = kq.explain || ''; return '<div class="q"><b>' + (i + 1) + '. ' + h(qText(q.prompt)) + '</b><p class="' + (ok ? 'ok' : 'bad') + '" style="margin:.3em 0">' + (ok ? 'Correct' : 'Incorrect') + '</p>' + (reveal && ((!ok && corr) || expl) ? '<p class="meta" style="margin:0">' + (!ok && corr ? 'Answer: ' + h(corr.map((k) => q.options[k]).join('; ')) + '. ' : '') + h(expl) + '</p>' : '') + '</div>'; }).join('');
     }
     if (!r.passed && left > 0) o += '<button data-a="retry">Try again</button>';
     return o;
@@ -772,7 +1289,7 @@ function quizView(e, l) {
   if (left <= 0) return o + '<div class="empty">No attempts left. Contact your onboarding admin.</div>';
   if (!ui.qd || ui.qd.lid !== l.id || ui.qd.eid !== e.id) { ui.qd = drawQuiz(l); ui.qd.start = Date.now(); }
   const d = ui.qd;
-  o += '<form id="quiz" novalidate>' + (+qz.time ? '<p class="timer" id="qtimer">Time limit: ' + qz.time + ' minutes</p>' : '') + d.qs.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; return '<fieldset class="q"><legend>' + (i + 1) + '. ' + h(q.prompt) + (q.type === 'multi' ? ' <span class="meta">(select all that apply)</span>' : '') + '</legend>' + (d.opts[q.id] || q.options.map((_, k) => k)).filter((k) => k < q.options.length).map((k) => '<label class="opt"><input type="' + (q.type === 'multi' ? 'checkbox' : 'radio') + '" name="q-' + h(q.id) + '" value="' + k + '"> ' + h(q.options[k]) + '</label>').join('') + '</fieldset>'; }).join('') + '<button type="submit">Submit answers</button></form>';
+  o += '<form id="quiz" novalidate>' + (+qz.time ? '<p class="timer" id="qtimer">Time limit: ' + qz.time + ' minutes</p>' : '') + d.qs.map((id, i) => { const q = qz.qs.find((x) => x.id === id); if (!q) return ''; return '<fieldset class="q"><legend>' + (i + 1) + '. ' + h(qText(q.prompt)) + (q.type === 'multi' ? ' <span class="meta">(select all that apply)</span>' : '') + '</legend>' + (d.opts[q.id] || q.options.map((_, k) => k)).filter((k) => k < q.options.length).map((k) => '<label class="opt"><input type="' + (q.type === 'multi' ? 'checkbox' : 'radio') + '" name="q-' + h(q.id) + '" value="' + k + '"> ' + h(q.options[k]) + '</label>').join('') + '</fieldset>'; }).join('') + '<button type="submit">Submit answers</button></form>';
   return o;
 }
 function ackView(e, l, u) {
@@ -787,13 +1304,14 @@ function vCerts(u) {
 }
 /* ----- sign in and create account (Supabase accounts) ----- */
 const linkedUser = () => users().find((u) => u.acct && u.acct === acct);
-async function endSession() { ui.authed = false; ui.preview = ''; ui.view = ''; try { await sb.auth.signOut(); } catch (e) {} location.reload(); }
+function clearLocal() { try { for (const k of Object.keys(localStorage)) if (/^wtp-(cat-cache|onb-draft)-/.test(k)) localStorage.removeItem(k); } catch (e) {} }
+async function endSession() { clearLocal(); ui.authed = false; ui.preview = ''; ui.view = ''; try { await sb.auth.signOut(); } catch (e) {} location.reload(); }
 function autoAssignNew(x) {
   const due = (c) => addDays(today(), +c.autoDueDays || 14);
   for (const c of S.cat.courses.filter((c) => c.status === 'published' && c.autoAssign)) if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], due(c));
 }
 function selfAssign() {
-  const x = signed(); if (!x || !x.selfSignup || x.autoDone || ui.selfAssigned) return;
+  const x = signed(); if (!x || !x.selfSignup || x.autoDone || ui.selfAssigned || !ui.enrLoaded) return;
   ui.selfAssigned = true;
   if (!enrOf(x.id).length) autoAssignNew(x);
 }
@@ -806,9 +1324,9 @@ function vAuth() {
   const tab = ui.authTab || 'signin';
   const tabs = '<div class="tabs" role="tablist">' + [['signin', 'Sign in'], ['create', 'Create account']].map(([k, t]) => '<button type="button" role="tab" aria-selected="' + (tab === k) + '" data-a="authTab" data-t="' + k + '">' + t + '</button>').join('') + '</div>';
   const err = '<p id="auth-err" class="bad" role="alert"></p>';
-  if (tab === 'reset') return authBox('<h1>Reset your password</h1><form id="reset"><p>Ask your onboarding admin for a reset code, then choose a new password.</p><div class="field"><label for="rs-email">Work email</label><input id="rs-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="rs-code">Reset code</label><input id="rs-code" autocomplete="one-time-code" class="code"></div><div class="field"><label for="rs-pw">New password (at least 8 characters)</label><input id="rs-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="rs-pw2">Confirm new password</label><input id="rs-pw2" type="password" autocomplete="new-password"></div><button type="submit">Change password</button>' + err + '<button type="button" class="linkbtn" data-a="authTab" data-t="signin">Back to sign in</button></form>');
-  if (tab === 'create') return authBox(tabs + '<h1>Create your account</h1><form id="create"><div class="field"><label for="ca-name">Full name</label><input id="ca-name" autocomplete="name"></div><div class="field"><label for="ca-email">Work email</label><input id="ca-email" type="email" autocomplete="email"></div><div class="field"><label for="ca-pw">Password (at least 8 characters)</label><input id="ca-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-pw2">Confirm password</label><input id="ca-pw2" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-code">Invite code (if you have one)</label><input id="ca-code" class="code" autocomplete="one-time-code"></div><button type="submit">Create account</button>' + err + '<p class="meta">After you create your account, you\'ll sign in with your email and password.</p></form>');
-  return authBox(tabs + '<h1>Sign in</h1><form id="signin"><div class="field"><label for="si-email">Work email</label><input id="si-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password"></div><button type="submit">Sign in</button>' + err + '<p class="row" style="gap:16px"><button type="button" class="linkbtn" data-a="authTab" data-t="create">New here? Create an account</button><button type="button" class="linkbtn" data-a="authTab" data-t="reset">Forgot password?</button></p></form>');
+  if (tab === 'reset') return authBox('<h1>Reset your password</h1><form id="reset"><p>Ask your onboarding admin for a reset code, then choose a new password.</p><div class="field"><label for="rs-email">Email</label><input id="rs-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="rs-code">Reset code</label><input id="rs-code" autocomplete="one-time-code" class="code"></div><div class="field"><label for="rs-pw">New password (at least 8 characters)</label><input id="rs-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="rs-pw2">Confirm new password</label><input id="rs-pw2" type="password" autocomplete="new-password"></div><button type="submit">Change password</button>' + err + '<button type="button" class="linkbtn" data-a="authTab" data-t="signin">Back to sign in</button></form>');
+  if (tab === 'create') return authBox(tabs + '<h1>Start your <em>mission</em></h1><form id="create"><div class="field"><label for="ca-name">Full name</label><input id="ca-name" autocomplete="name"></div><div class="field"><label for="ca-email">Email</label><input id="ca-email" type="email" autocomplete="email"></div><div class="field"><label for="ca-pw">Password (at least 8 characters)</label><input id="ca-pw" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-pw2">Confirm password</label><input id="ca-pw2" type="password" autocomplete="new-password"></div><div class="field"><label for="ca-code">Invite code (if you have one)</label><input id="ca-code" class="code" autocomplete="one-time-code"></div><button type="submit">Create account</button>' + err + '<p class="meta">After you create your account, you\'ll sign in with your email and password.</p></form>');
+  return authBox(tabs + '<h1>Welcome <em>back</em></h1><form id="signin"><div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="username" value="' + h(ui.authEmail || '') + '"></div><div class="field"><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password"></div><button type="submit">Sign in</button>' + err + '<p class="row" style="gap:16px"><button type="button" class="linkbtn" data-a="authTab" data-t="create">New here? Create an account</button><button type="button" class="linkbtn" data-a="authTab" data-t="reset">Forgot password?</button></p></form>');
 }
 async function callAccount(body) {
   const r = await fetch(SB_URL + '/functions/v1/account', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify(body) });
@@ -818,7 +1336,8 @@ async function callAccount(body) {
 }
 async function authSubmit(f) {
   const err = (m) => { const el = $('#auth-err'); if (el) el.textContent = m; return false; };
-  const btn = f.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
+  const btn = f.querySelector('button[type=submit]'), label = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = 'Please wait…'; }
+  err('');
   try {
     if (!sb) return err('The training site can\'t be reached. Check your connection and reload.');
     if (f.id === 'signin') {
@@ -842,13 +1361,14 @@ async function authSubmit(f) {
       if (pw.length < 8) return err('Use at least 8 characters for your password.');
       if (pw !== $('#ca-pw2').value) return err('The two passwords don\'t match.');
       let r; try { r = await callAccount({ action: 'signup', name, email, password: pw, code }); } catch (e) { return err(e.message); }
+      if (!r.pending) { const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (!error) { location.reload(); return true; } }
       ui.authTab = 'signin'; ui.authEmail = email; render();
       toast(r.pending ? 'Account created. An admin will approve it soon.' : 'Account created. Now sign in with your email and password.');
       return true;
     }
-  } finally { if (btn && document.body.contains(btn)) btn.disabled = false; }
+  } finally { if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = label; } }
 }
-const flagBig = '<svg class="flag" width="114" height="60" viewBox="0 0 57 30" aria-hidden="true"><use href="#flagart"/></svg>';
+const flagBig = '<svg class="flag" width="150" height="55" viewBox="181 137 2865 1045" role="img" aria-label="We The People monogram"><use href="#wtpmark"/></svg><div class="eyebrow">Continue the mission</div>';
 function denied() { return '<div class="empty"><h2>You don\'t have access to this</h2><p>Learners can only see their own records, and team leads can only see their own team.</p></div>'; }
 function matrix(people) {
   const cs = (S.cat.courses).filter((c) => c.status !== 'archived' && enrs().some((e) => e.cid === c.id && people.some((p) => p.id === e.uid)));
@@ -874,22 +1394,23 @@ function vDash() {
   let o = '<div class="spread"><div><h1>' + s.rate + '% of assignments complete</h1><p class="meta">' + finding + ' · ' + all.length + ' assignments across ' + people.length + ' people</p></div><div class="row"><button class="ghost" data-a="go" data-v="reports">Reports and exports</button><button data-a="assignOpen">Assign a course</button></div></div>';
   if (ui.assignOpen) o += assignPanel('');
   o += kpis(s) + '<div class="two"><section><h2>Completion by course</h2>' + legend + bars(byC) + '</section><section><h2>Completion by cohort</h2>' + legend + bars(byG) + '</section></div>';
+  o += pathsDash();
   o += '<h2>By learner</h2><div class="scroll"><table class="stk"><thead><tr><th>Name</th><th>Role</th><th>Cohort</th><th class="num">Assigned</th><th class="num">Completed</th><th class="num">Overdue</th><th class="num">Overall</th></tr></thead><tbody>' + people.map((p) => { const l = all.filter((e) => e.uid === p.id); const ps = stats(l); const ov = l.length ? Math.round(l.reduce((a, e) => a + pct(e), 0) / l.length) : 0; return '<tr class="click" tabindex="0" data-a="learner" data-u="' + h(p.id) + '"><td><b>' + h(p.name) + '</b></td><td>' + ROLE[p.role] + '</td><td>' + h(cohortName(p.cohort)) + '</td><td class="num">' + ps.n + '</td><td class="num">' + ps.by.Completed + '</td><td class="num' + (ps.by.Overdue ? ' bad' : '') + '">' + ps.by.Overdue + '</td><td class="num">' + ov + '%</td></tr>'; }).join('') + '</tbody></table></div><p class="meta">Select a row to see every lesson, quiz attempt and signature with timestamps.</p>';
   return o;
 }
-function assignPanel(cid) {
+function assignPanel(cid, uid0) {
   const pub = S.cat.courses.filter((c) => c.status === 'published');
-  return '<form id="assign" class="panel soft" style="margin:16px 0"><h3>Assign a course</h3><div class="fields"><div class="field"><label for="as-c">Course</label><select id="as-c">' + pub.map((c) => '<option value="' + h(c.id) + '"' + (c.id === cid ? ' selected' : '') + '>' + h(c.title) + '</option>').join('') + '</select></div><div class="field"><label for="as-t">Assign to</label><select id="as-t"><optgroup label="Cohorts">' + S.cat.cohorts.map((g) => '<option value="g:' + h(g.id) + '">' + h(g.name) + ' (' + users().filter((u) => u.cohort === g.id && u.active).length + ')</option>').join('') + '</optgroup><optgroup label="People">' + users().filter((u) => u.active).map((u) => '<option value="u:' + h(u.id) + '">' + h(u.name) + '</option>').join('') + '</optgroup></select></div><div class="field"><label for="as-d">Due date</label><input type="date" id="as-d" value="' + addDays(today(), 14) + '"></div></div><div class="row"><button type="submit">Assign and email</button><button type="button" class="plain" data-a="assignClose">Cancel</button></div><p class="meta" style="margin:8px 0 0">Assigning someone who already has the course updates the due date instead. Only published courses can be assigned.</p></form>';
+  return '<form id="assign" class="panel soft" style="margin:16px 0"><h3>Assign a course</h3><div class="fields"><div class="field"><label for="as-c">Course</label><select id="as-c">' + pub.map((c) => '<option value="' + h(c.id) + '"' + (c.id === cid ? ' selected' : '') + '>' + h(c.title) + '</option>').join('') + '</select></div><div class="field"><label for="as-t">Assign to</label><select id="as-t"><optgroup label="Cohorts">' + S.cat.cohorts.map((g) => '<option value="g:' + h(g.id) + '">' + h(g.name) + ' (' + users().filter((u) => u.cohort === g.id && u.active).length + ')</option>').join('') + '</optgroup><optgroup label="People">' + users().filter((u) => u.active).map((u) => '<option value="u:' + h(u.id) + '"' + (u.id === uid0 ? ' selected' : '') + '>' + h(u.name) + '</option>').join('') + '</optgroup></select></div><div class="field"><label for="as-d">Due date</label><input type="date" id="as-d" value="' + addDays(today(), 14) + '"></div></div><div class="row"><button type="submit">Assign and email</button><button type="button" class="plain" data-a="assignClose">Cancel</button></div><p class="meta" style="margin:8px 0 0">Assigning someone who already has the course updates the due date instead. Only published courses can be assigned.</p></form>';
 }
 function vLearner(v) {
   const p = U(ui.learner);
   if (!p || !canSee(v, p.id)) return denied();
   const list = enrOf(p.id);
-  let o = '<p><button class="plain sm" data-a="go" data-v="' + (v.role === 'admin' ? 'dash' : 'team') + '">Back</button></p><h1>' + h(p.name) + '</h1><p class="meta">' + ROLE[p.role] + ' · ' + h(cohortName(p.cohort)) + (v.role === 'admin' ? ' · ' + h(p.email) : '') + '</p>' + kpis(stats(list));
+  let o = '<p><button class="plain sm" data-a="go" data-v="' + (v.role === 'admin' ? 'dash' : 'team') + '">Back</button></p><h1>' + h(p.name) + '</h1><p class="meta">' + ROLE[p.role] + ' · ' + h(cohortName(p.cohort)) + (v.role === 'admin' ? ' · ' + h(p.email) : '') + '</p>' + (v.role === 'admin' ? (ui.assignOpen ? assignPanel('', p.id) : '<p><button data-a="assignOpen">Assign a course to ' + h(first(p)) + '</button></p>') : '') + (v.role === 'admin' && p.role === 'learner' ? profilePanel(p) + pathAdminPanel(p) : '') + kpis(stats(list));
   for (const e of list) {
     const c = Cc(e.cid);
     o += '<section class="panel" style="margin-top:16px"><div class="spread"><h2 style="margin:0">' + h(c.title) + '</h2>' + chip(status(e)) + '</div>' + ribbon(e) + '<p class="meta">' + pct(e) + '% · assigned ' + fmtD(e.at) + (e.due ? ' · due ' + fmtD(e.due) : '') + (e.completedAt ? ' · completed ' + fmtT(e.completedAt) + ' (version ' + e.completedVer + ') · certificate ' + h(e.cert.code) : '') + '</p>';
-    o += '<div class="scroll"><table class="stk"><thead><tr><th>Lesson</th><th>Type</th><th>Status</th><th>When</th><th>Detail</th></tr></thead><tbody>' + allLessons(c).map((l) => { const lp = e.lp[l.id]; const at = e.attempts.filter((a) => a.lid === l.id); const ak = e.acks.find((a) => a.lid === l.id); return '<tr><td>' + h(l.title) + '</td><td>' + TYPE[l.type] + '</td><td>' + (lp?.done ? '<span class="ok">Done</span>' : lp ? 'Started' : '<span class="meta">Not started</span>') + '</td><td>' + (lp?.done ? fmtT(lp.at) : lp?.started ? fmtT(lp.started) : '') + '</td><td>' + (at.length ? at.map((a) => a.score + '% ' + (a.passed ? 'pass' : 'fail') + ' (' + fmtT(a.at) + ')').join('<br>') : '') + (ak ? 'Signed "' + h(ak.name) + '" ' + fmtT(ak.at) : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    o += '<div class="scroll"><table class="stk"><thead><tr><th>Lesson</th><th>Type</th><th>Status</th><th>When</th><th>Detail</th></tr></thead><tbody>' + allLessons(c).map((l) => { const lp = e.lp[l.id]; const at = e.attempts.filter((a) => a.lid === l.id); const ak = e.acks.find((a) => a.lid === l.id); return '<tr><td>' + h(l.title) + '</td><td>' + TYPE[l.type] + '</td><td>' + (lp?.done ? '<span class="ok">Done</span>' : lp ? 'Started' : '<span class="meta">Not started</span>') + '</td><td>' + (lp?.done ? fmtT(lp.at) : lp?.started ? fmtT(lp.started) : '') + '</td><td>' + (at.length ? at.map((a) => a.score + '% ' + (a.passed ? 'pass' : 'fail') + ' (' + fmtT(a.at) + ')').join('<br>') : '') + (ak ? 'Signed "' + h(ak.name) + '" ' + fmtT(ak.at) : '') + (kcList(l).length ? (() => { const rs = kcList(l).map((ck) => kcRec(e, l, ck)).filter(Boolean); return rs.length ? 'Checks: ' + rs.filter((r) => r.ok).length + ' of ' + kcList(l).length + ' correct' : ''; })() : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
     o += '<details style="margin-top:10px"><summary>Activity log (' + e.ev.length + ' events)</summary><ul class="timeline">' + e.ev.slice().sort((a, b) => (a.t < b.t ? 1 : -1)).map((x) => '<li><span class="meta">' + fmtT(x.t) + '</span><span>' + h(x.type.replace(/_/g, ' ')) + (x.lid ? ': ' + h(findLesson(c, x.lid)?.title || x.lid) : '') + (x.meta ? ' · ' + h(x.meta) : '') + '</span></li>').join('') + '</ul></details></section>';
   }
   if (!list.length) o += '<div class="empty">No courses assigned.</div>';
@@ -908,8 +1429,11 @@ function vReports() {
 }
 function vCourses() {
   let o = '<div class="spread"><h1>Courses</h1><div class="row"><button data-a="newCourse">New course</button></div></div><div class="scroll"><table class="stk"><thead><tr><th>Course</th><th>Status</th><th class="num">Version</th><th class="num">Lessons</th><th class="num">Assigned</th><th class="num">Completed</th><th></th></tr></thead><tbody>';
-  o += S.cat.courses.map((c) => { const l = enrs().filter((e) => e.cid === c.id); return '<tr><td><b>' + h(c.title) + '</b>' + sampleChip(c) + (c.modules.some((m) => m.aiDraft) ? ' <span class="chip ai">AI draft to review</span>' : '') + '</td><td>' + chip(c.status[0].toUpperCase() + c.status.slice(1)) + '</td><td class="num">' + c.version + '</td><td class="num">' + allLessons(c).length + '</td><td class="num">' + l.length + '</td><td class="num">' + l.filter((e) => e.completedAt).length + '</td><td><button class="sm plain" data-a="edit" data-c="' + h(c.id) + '">Edit<span class="sr"> ' + h(c.title) + '</span></button></td></tr>'; }).join('');
-  return o + '</tbody></table></div>';
+  const row = (c) => { const l = enrs().filter((e) => e.cid === c.id); return '<tr><td><b>' + h(c.title) + '</b>' + sampleChip(c) + (c.modules.some((m) => m.aiDraft) ? ' <span class="chip ai">AI draft to review</span>' : '') + '</td><td>' + chip(c.status[0].toUpperCase() + c.status.slice(1)) + '</td><td class="num">' + c.version + '</td><td class="num">' + allLessons(c).length + '</td><td class="num">' + l.length + '</td><td class="num">' + l.filter((e) => e.completedAt).length + '</td><td><button class="sm plain" data-a="edit" data-c="' + h(c.id) + '">Edit<span class="sr"> ' + h(c.title) + '</span></button></td></tr>'; };
+  const arch = S.cat.courses.filter((c) => c.status === 'archived');
+  o += S.cat.courses.filter((c) => c.status !== 'archived').map(row).join('') + '</tbody></table></div>';
+  if (arch.length) o += '<details style="margin-top:16px"><summary>Archived courses (' + arch.length + ')</summary><p class="meta">Hidden from learners. Open one and change its status to bring it back.</p><div class="scroll"><table class="stk"><tbody>' + arch.map(row).join('') + '</tbody></table></div></details>';
+  return o;
 }
 function vEditor() {
   const c = ui.edit; if (!c) { ui.view = 'courses'; return vCourses(); }
@@ -972,9 +1496,9 @@ function expPanel(c) {
 }
 function vPeople() {
   const cs = S.cat.cohorts;
-  let o = '<h1>People</h1><p class="meta">People create an account (name, email, password) and then sign in. Anyone you add here gets an invite code so their account joins the record you set up. Approve self sign-ups here when Settings requires it. Only names, work email, role and cohort are stored. Never record SSNs, DoD ID numbers, medical or VA disability information here.</p><div class="scroll"><table class="stk ppl"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Cohort</th><th>Team (team leads)</th><th>Status</th><th>Sign-in</th><th></th></tr></thead><tbody>';
-  o += users().map((u) => { const k = 'data-u="' + h(u.id) + '"'; return '<tr><td><input aria-label="Name" ' + k + ' data-uk="name" value="' + h(u.name) + '"></td><td><input aria-label="Email" type="email" ' + k + ' data-uk="email" value="' + h(u.email) + '"></td><td><select aria-label="Role" ' + k + ' data-uk="role">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '"' + (v === u.role ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td><td><select aria-label="Cohort" ' + k + ' data-uk="cohort"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '"' + (g.id === u.cohort ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></td><td>' + (u.role === 'manager' ? cs.map((g) => '<label class="check"><input type="checkbox" ' + k + ' data-team="' + h(g.id) + '"' + ((u.team || []).includes(g.id) ? ' checked' : '') + '> ' + h(g.name) + '</label>').join('') : '<span class="meta">n/a</span>') + '</td><td><label class="check"><input type="checkbox" ' + k + ' data-uk="active"' + (u.active ? ' checked' : '') + '> Active</label></td><td>' + (u.pending ? '<b>Waiting for approval</b><br><button class="sm" data-a="approveU" ' + k + '>Approve</button>' : u.acct ? '<span class="ok">Account set up</span>' + (u.pwSet ? '' : '<br><span class="meta">no password yet</span>') + (u.resetCode ? '<br><span class="meta">reset code ' + h(u.resetCode) + '</span>' : '') + '<br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="resetPw" ' + k + '>Reset password</button><button class="sm plain" data-a="unlink" ' + k + (u.id === actor() ? ' disabled' : '') + '>Disconnect</button></span>' : 'Invite code <b style="letter-spacing:.08em">' + h(u.invite || 'none') + '</b><br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="invite" ' + k + '>Email invite</button><button class="sm plain" data-a="newCode" ' + k + '>New code</button></span>') + '</td><td>' + (ui.confirm === u.id ? '<button class="sm danger" data-a="delU" ' + k + '>Confirm delete</button>' : '<button class="sm plain" data-a="askDel" ' + k + (u.id === actor() ? ' disabled' : '') + '>Delete</button>') + '</td></tr>'; }).join('');
-  o += '</tbody></table></div><form id="addU" class="panel soft" style="margin-top:16px"><h3>Add a person</h3><div class="fields"><div class="field"><label for="nu-n">Full name</label><input id="nu-n" required></div><div class="field"><label for="nu-e">Work email</label><input id="nu-e" type="email" required></div><div class="field"><label for="nu-r">Role</label><select id="nu-r">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select></div><div class="field"><label for="nu-c">Cohort</label><select id="nu-c"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '">' + h(g.name) + '</option>').join('') + '</select></div></div><button type="submit">Add person</button></form>';
+  let o = '<div class="spread"><h1>People</h1><button data-a="assignOpen">Assign a course</button></div>' + (ui.assignOpen ? assignPanel('') : '') + '<p class="meta">People create an account (name, email, password) and then sign in. Anyone you add here gets an invite code so their account joins the record you set up. Approve self sign-ups here when Settings requires it. Only names, work email, role and cohort are stored. Never record SSNs, DoD ID numbers, medical or VA disability information here.</p><div class="scroll"><table class="stk ppl"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Cohort</th><th>Team (team leads)</th><th>Status</th><th>Sign-in</th><th></th></tr></thead><tbody>';
+  o += users().map((u) => { const k = 'data-u="' + h(u.id) + '"'; return '<tr><td><input aria-label="Name" ' + k + ' data-uk="name" value="' + h(u.name) + '"></td><td><input aria-label="Email" type="email" ' + k + ' data-uk="email" value="' + h(u.email) + '"></td><td><select aria-label="Role" ' + k + ' data-uk="role">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '"' + (v === u.role ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td><td><select aria-label="Cohort" ' + k + ' data-uk="cohort"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '"' + (g.id === u.cohort ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></td><td>' + (u.role === 'manager' ? cs.map((g) => '<label class="check"><input type="checkbox" ' + k + ' data-team="' + h(g.id) + '"' + ((u.team || []).includes(g.id) ? ' checked' : '') + '> ' + h(g.name) + '</label>').join('') : '<span class="meta">n/a</span>') + '</td><td><label class="check"><input type="checkbox" ' + k + ' data-uk="active"' + (u.active ? ' checked' : '') + '> Active</label></td><td>' + (u.pending ? '<b>Waiting for approval</b><br><button class="sm" data-a="approveU" ' + k + '>Approve</button>' : u.acct ? '<span class="ok">Account set up</span>' + (u.pwSet ? '' : '<br><span class="meta">no password yet</span>') + (u.resetCode ? '<br><span class="meta">reset code ' + h(u.resetCode) + '</span>' : '') + '<br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="resetPw" ' + k + '>Reset password</button><button class="sm plain" data-a="unlink" ' + k + (u.id === actor() ? ' disabled' : '') + '>Disconnect</button></span>' : 'Invite code <b style="letter-spacing:.08em">' + h(u.invite || 'none') + '</b><br><span class="row" style="gap:6px;margin-top:4px"><button class="sm plain" data-a="invite" ' + k + '>Email invite</button><button class="sm plain" data-a="newCode" ' + k + '>New code</button></span>') + '</td><td>' + (ui.confirm === u.id ? '<button class="sm danger" data-a="delU" ' + k + '>Confirm delete</button>' : '<span class="row" style="gap:6px"><button class="sm" data-a="assignTo" ' + k + (u.active && !u.pending ? '' : ' disabled') + '>Assign courses</button><button class="sm plain" data-a="learner" ' + k + '>Progress</button><button class="sm plain" data-a="askDel" ' + k + (u.id === actor() ? ' disabled' : '') + '>Delete</button></span>') + '</td></tr>'; }).join('');
+  o += '</tbody></table></div><form id="addU" class="panel soft" style="margin-top:16px"><h3>Add a person</h3><div class="fields"><div class="field"><label for="nu-n">Full name</label><input id="nu-n" required></div><div class="field"><label for="nu-e">Email</label><input id="nu-e" type="email" required></div><div class="field"><label for="nu-r">Role</label><select id="nu-r">' + Object.entries(ROLE).map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select></div><div class="field"><label for="nu-c">Cohort</label><select id="nu-c"><option value="">None</option>' + cs.map((g) => '<option value="' + h(g.id) + '">' + h(g.name) + '</option>').join('') + '</select></div></div><button type="submit">Add person</button></form>';
   o += '<h2>Cohorts and groups</h2><ul class="lessons">' + cs.map((g) => '<li style="padding:6px 0"><b>' + h(g.name) + '</b> <span class="meta">' + h(g.desc) + ' · ' + users().filter((u) => u.cohort === g.id).length + ' people</span></li>').join('') + '</ul><form id="addG" class="row" style="margin-top:8px"><input id="ng-n" placeholder="New cohort name" aria-label="New cohort name" style="flex:1;max-width:360px"><button type="submit">Add cohort</button></form>';
   return o;
 }
@@ -998,7 +1522,8 @@ function vGuide() {
 function vSettings() {
   const st = S.cat.settings;
   const tzs = ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'Pacific/Honolulu'];
-  let o = '<h1>Settings</h1><form id="settings" class="panel"><div class="fields"><div class="field"><label for="s-org">Organization name</label><input id="s-org" data-s="org" value="' + h(st.org) + '"></div><div class="field"><label for="s-su">New account sign-up</label><select id="s-su" data-s="signup">' + [['open', 'Anyone with access can create an account'], ['approval', 'Anyone can sign up; an admin approves'], ['invite', 'Invite code required']].map(([v, t]) => '<option value="' + v + '"' + ((st.signup || 'open') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-sc">Cohort for new sign-ups</label><select id="s-sc" data-s="signupCohort"><option value="">None</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (st.signupCohort === g.id ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div><div class="field"><label for="s-url">Site link used in invite emails</label><input id="s-url" type="url" data-s="siteUrl" value="' + h(st.siteUrl || '') + '" placeholder="https://..."></div><div class="field"><label for="s-pass">Default passing score % for new quizzes</label><input id="s-pass" type="number" min="0" max="100" data-s="pass" value="' + st.pass + '"></div><div class="field"><label for="s-max">Default attempts for new quizzes (0 = unlimited)</label><input id="s-max" type="number" min="0" data-s="maxAttempts" value="' + st.maxAttempts + '"></div></div><h3>Weekly summary email</h3><div class="fields"><div class="field"><label for="s-day">Day</label><select id="s-day" data-s="digestDay">' + DAYS.map((d, i) => '<option value="' + i + '"' + (i === st.digestDay ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></div><div class="field"><label for="s-time">Time</label><input id="s-time" type="time" data-s="digestTime" value="' + h(st.digestTime) + '"></div><div class="field"><label for="s-tz">Time zone</label><select id="s-tz" data-s="tz">' + tzs.map((t) => '<option' + (t === st.tz ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div></div><h3>Who gets completion notices and the weekly summary</h3>' + admins().map((a) => '<label class="check"><input type="checkbox" data-notify="' + h(a.id) + '"' + ((st.notify || []).includes(a.id) ? ' checked' : '') + '> ' + h(a.name) + ' <span class="meta">' + h(a.email) + '</span></label>').join('') + '</form>';
+  let o = '<h1>Settings</h1><form id="settings" class="panel"><div class="fields"><div class="field"><label for="s-org">Organization name</label><input id="s-org" data-s="org" value="' + h(st.org) + '"></div><div class="field"><label for="s-su">New account sign-up</label><select id="s-su" data-s="signup">' + [['open', 'Anyone with access can create an account'], ['approval', 'Anyone can sign up; an admin approves'], ['invite', 'Invite code required']].map(([v, t]) => '<option value="' + v + '"' + ((st.signup || 'open') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-se">Learners can start courses themselves</label><select id="s-se" data-s="selfEnroll">' + [['yes', 'Yes, from Browse courses'], ['no', 'No, admins assign every course']].map(([v, t]) => '<option value="' + v + '"' + ((st.selfEnroll || 'yes') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-lb">Leaderboards for learners</label><select id="s-lb" data-s="leaderboard">' + [['true', 'Show top scorers (first name and last initial)'], ['false', 'Hide from learners']].map(([v, t]) => '<option value="' + v + '"' + (String(st.leaderboard ?? 'true') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div><div class="field"><label for="s-sc">Cohort for new sign-ups</label><select id="s-sc" data-s="signupCohort"><option value="">None</option>' + S.cat.cohorts.map((g) => '<option value="' + h(g.id) + '"' + (st.signupCohort === g.id ? ' selected' : '') + '>' + h(g.name) + '</option>').join('') + '</select></div><div class="field"><label for="s-url">Site link used in invite emails</label><input id="s-url" type="url" data-s="siteUrl" value="' + h(st.siteUrl || '') + '" placeholder="https://..."></div><div class="field"><label for="s-pass">Default passing score % for new quizzes</label><input id="s-pass" type="number" min="0" max="100" data-s="pass" value="' + st.pass + '"></div><div class="field"><label for="s-max">Default attempts for new quizzes (0 = unlimited)</label><input id="s-max" type="number" min="0" data-s="maxAttempts" value="' + st.maxAttempts + '"></div></div><h3>Weekly summary email</h3><div class="fields"><div class="field"><label for="s-day">Day</label><select id="s-day" data-s="digestDay">' + DAYS.map((d, i) => '<option value="' + i + '"' + (i === st.digestDay ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></div><div class="field"><label for="s-time">Time</label><input id="s-time" type="time" data-s="digestTime" value="' + h(st.digestTime) + '"></div><div class="field"><label for="s-tz">Time zone</label><select id="s-tz" data-s="tz">' + tzs.map((t) => '<option' + (t === st.tz ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div></div><h3>Who gets completion notices and the weekly summary</h3>' + admins().map((a) => '<label class="check"><input type="checkbox" data-notify="' + h(a.id) + '"' + ((st.notify || []).includes(a.id) ? ' checked' : '') + '> ' + h(a.name) + ' <span class="meta">' + h(a.email) + '</span></label>').join('') + '</form>';
+  o += pathsEditor();
   o += '<h2>Assumptions to confirm with the team</h2><div class="scroll"><table class="stk"><thead><tr><th>Item</th><th>Current setting</th></tr></thead><tbody>' + [['Course catalog', 'Seven sample courses stand in for the real onboarding documents'], ['Quiz pass mark', st.pass + '% by default, set per quiz'], ['Quiz retakes', st.maxAttempts ? st.maxAttempts + ' attempts' : 'Unlimited by default, set per quiz'], ['Team lead role', 'Read-only view of the cohorts they lead'], ['Weekly summary', DAYS[st.digestDay] + ' ' + st.digestTime + ', ' + st.tz], ['Sign-in', 'Create account, then sign in with email and password. No other login is needed. Sign-up mode: ' + ({ open: 'open', approval: 'admin approval', invite: 'invite code only' }[st.signup || 'open'])]].map((r) => '<tr><td><b>' + r[0] + '</b></td><td>' + h(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
   o += '<h2>Admin activity log</h2><ul class="timeline">' + S.log.slice(0, 40).map((x) => '<li><span class="meta">' + fmtT(x.t) + '</span><span>' + h(U(x.by)?.name || 'Admin') + ': ' + h(x.what) + '</span></li>').join('') + '</ul>';
   o += '<h2>Sample data</h2><p>Put the starter courses and sample people back the way they started. This replaces everything saved here.</p>' + (ui.confirm === 'reset' ? '<div class="row"><button class="danger" data-a="seed">Yes, reset everything</button><button class="plain" data-a="noConfirm">Cancel</button></div>' : '<button class="plain" data-a="askReset">Reset to sample data</button>');
@@ -1026,6 +1551,8 @@ document.addEventListener('click', async (ev) => {
   const u = me();
   switch (a) {
     case 'go': return go(t.dataset.v);
+    case 'pdfFs': { const v = $('#viewer'); if (!v) return; if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen().then(() => { try { screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {} }).catch(() => toast('Full screen is not available in this browser.')); return; }
+    case 'onbCancel': { const u = me(); try { localStorage.removeItem(onbKey(u.id)); } catch {} ui.onbRedraw = true; render(); toast('Changes discarded.'); return; }
     case 'endPreview': ui.preview = ''; ui.view = ''; return render();
     case 'invite': { const x = U(t.dataset.u); if (!x.invite) x.invite = code6(); saveCat(); inviteMail(x); adminLog('Sent invite to ' + x.name); render(); return toast('Invite for ' + x.name + ' is in the Email outbox.'); }
     case 'newCode': { const x = U(t.dataset.u); x.invite = code6(); saveCat(); adminLog('New invite code for ' + x.name); return render(); }
@@ -1033,6 +1560,18 @@ document.addEventListener('click', async (ev) => {
     case 'seed': return seedNow();
     case 'askReset': ui.confirm = 'reset'; return render();
     case 'noConfirm': ui.confirm = ''; return render();
+    case 'onbSkip': ui.onbSkip = true; return render();
+    case 'clAdd': case 'clDel': { const uid0 = t.dataset.u, pr = PR(uid0); if (!pr) return; const x = me(); if (!x || (uid0 !== x.id && signed()?.role !== 'admin')) return; pr.lists = (pr.lists || []).filter((l) => l !== t.dataset.l); if (a === 'clAdd') pr.lists.push(t.dataset.l); savePath(pr); toast(a === 'clAdd' ? 'Checklist added.' : 'Checklist removed.'); return render(); }
+    case 'pickPath': { const x = me(); if (!x) return; choosePath(x.id, t.dataset.p, false); toast('Path saved.'); return render(); }
+    case 'pathCourse': { const c = Cc(t.dataset.c), x = me(); if (!c || !x) return; if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
+    case 'tkSet': case 'tkClr': { const pr = PR(t.dataset.u); if (!pr) return; setTask(t.dataset.u, t.dataset.s, a === 'tkSet', true); const st = pathItems(pr.uid).find((x) => x.id === t.dataset.s); adminLog((a === 'tkSet' ? 'Marked done' : 'Reopened') + ' "' + (st?.title || t.dataset.s) + '" for ' + U(pr.uid)?.name); return render(); }
+    case 'tkVer': case 'tkUnver': { const pr = PR(t.dataset.u); if (!pr) return; pr.ms = pr.ms || {}; const old = pr.ms[t.dataset.s] || {}; pr.ms[t.dataset.s] = a === 'tkVer' ? { ...old, state: 'done', at: old.at || nowTs(), verified: true, vAt: nowTs(), vBy: actor() } : { ...old, verified: false, vAt: '', vBy: '' }; savePath(pr); const st = pathItems(pr.uid).find((x) => x.id === t.dataset.s); adminLog((a === 'tkVer' ? 'Verified' : 'Removed verification of') + ' "' + (st?.title || t.dataset.s) + '" for ' + U(pr.uid)?.name); return render(); }
+    case 'ppAddK': { const ps = editPaths(); ps[+t.dataset.p].steps.push({ id: 'ci-' + uid('k'), kind: 'checkin', title: 'Check-in with your WTP representative', hint: 'Book a short meeting to make sure you are on track.', due: { from: 'start', days: 30 } }); saveCat(); return render(); }
+    case 'sesAdd': { S.cat.settings.sessions = S.cat.settings.sessions || []; S.cat.settings.sessions.push({ id: uid('s'), employer: '', at: today() + 'T10:00', where: '', phase: 'Phase A: Find your employer', paths: [] }); saveCat(); return render(); }
+    case 'sesDel': { (S.cat.settings.sessions || []).splice(+t.dataset.i, 1); saveCat(); return render(); }
+    case 'ppDel': { const ps = editPaths(); ps[+t.dataset.p].steps.splice(+t.dataset.s, 1); saveCat(); return render(); }
+    case 'ppAdd': case 'ppAddC': { const ps = editPaths(); ps[+t.dataset.p].steps.push(a === 'ppAdd' ? { id: uid('m'), kind: 'task', title: 'New milestone', hint: '' } : { id: uid('m'), kind: 'course', title: 'Complete the course', cids: [] }); saveCat(); return render(); }
+    case 'ppNew': { const ps = editPaths(); ps.push({ id: uid('p'), title: 'New path', desc: '', steps: [{ id: 'course', kind: 'course', title: 'Complete the course', cids: [] }] }); saveCat(); return render(); }
     case 'openC': { const e = S.enr[t.dataset.e]; ui.eid = e.id; ui.lid = (e.completedAt ? allLessons(Cc(e.cid))[0] : nextLesson(e))?.id || ''; ui.justDone = ''; return go('lesson'); }
     case 'openL': ui.eid = t.dataset.e; ui.lid = t.dataset.l; ui.justDone = ''; return go('lesson');
     case 'done': {
@@ -1043,7 +1582,10 @@ document.addEventListener('click', async (ev) => {
       if (nx) { ui.lid = nx.id; toast('Lesson complete. On to the next one.'); }
       render(); window.scrollTo(0, 0); return;
     }
-    case 'pg': { if (!PDF.doc) return; const n = PDF.doc.numPages; PDF.page = Math.min(n, Math.max(1, PDF.page + +t.dataset.d)); drawPage(); return; }
+    case 'kcPick': return kcPick(t.dataset.k, +t.dataset.o);
+    case 'kcRetry': return kcRetry(t.dataset.k);
+    case 'kcCsv': { const c = Cc(ui.kcC); if (!c) return; const rows = kcRows(c.id); const txt = csvOf([['Learner', 'Email', 'Cohort', 'Course', 'Lesson', 'Objective', 'Page', 'Question', 'Answer chosen', 'Correct answer', 'First try', 'Tries', 'Solved', 'Answered at'], ...rows.map((x) => { const u = U(x.e.uid); return [u.name, u.email, cohortName(u.cohort), c.title, x.l.title, x.ck.obj || '', x.ck.page, x.ck.q, x.ck.options[x.r.pick], x.ck.options[+x.ck.answer], x.r.ok ? 'Correct' : 'Incorrect', x.r.tries || 1, kcSolved(x.r) ? 'Yes' : 'Not yet', x.r.at]; })]); await save('knowledge-checks-' + c.id + '-' + today() + '.csv', txt, txt); return; }
+    case 'pg': { if (!PDF.doc) return; const n = PDF.doc.numPages, d = +t.dataset.d; const e = getE(), l = e && findLesson(Cc(e.cid), ui.lid); let p = Math.min(n, Math.max(1, PDF.page + d)); while (l && kcAnsPage(l, p) && p + d >= 1 && p + d <= n) p += d; if (l && kcAnsPage(l, p)) p = PDF.page; PDF.page = p; drawPage(); return; }
     case 'lnk': { const r = rv(ui.lid); if (!r.opened) { r.opened = true; persistRv(); refreshGate(); } return; }
     case 'signout': endSession(); return;
     case 'authTab': ui.authTab = t.dataset.t; render(); return;
@@ -1059,6 +1601,8 @@ document.addEventListener('click', async (ev) => {
     case 'certView': ui.certView = ui.certView === t.dataset.e ? '' : t.dataset.e; return render();
     case 'learner': ui.learner = t.dataset.u; return go('learner');
     case 'assignOpen': ui.assignOpen = true; render(); $('#as-c')?.focus(); return;
+    case 'assignTo': { ui.learner = t.dataset.u; go('learner'); ui.assignOpen = true; render(); $('#as-c')?.focus(); return; }
+    case 'enroll': { const c = Cc(t.dataset.c), x = me(); if (!c || !x || !selfOk()) return; if (!sbFits(x, c.id)) return toast('That SkillBridge course does not match the day limit in your profile.'); if (!enrs().some((e) => e.uid === x.id && e.cid === c.id)) assign(c.id, [x.id], addDays(today(), +c.autoDueDays || +S.cat.settings.selfDueDays || 30)); const e = enrs().find((y) => y.uid === x.id && y.cid === c.id); if (!e) return render(); ui.eid = e.id; ui.lid = nextLesson(e)?.id || ''; ui.justDone = ''; return go('lesson'); }
     case 'assignClose': ui.assignOpen = false; return render();
     case 'clearF': ui.f = { course: '', cohort: '', role: '', status: '', dateOn: 'assigned', from: '', to: '' }; return render();
     case 'csv': case 'copyCsv': { const rows = reportRows(); const txt = csvOf([RCOLS, ...rows.map(rowVals)]); if (a === 'copyCsv') { try { await navigator.clipboard.writeText(txt); toast('Copied ' + rows.length + ' rows.'); } catch (e) { toast('Copy was blocked by the browser.'); } return; } await save('onboarding-report-' + today() + '.csv', txt, txt); return; }
@@ -1118,7 +1662,7 @@ function addDoc(name, text, size, asset) {
 async function aiDraft(d) {
   if (!ai || !d?.text) return;
   ui.aiBusy = true; render();
-  const prompt = 'You turn onboarding documents for We The People, a nonprofit that runs DoD SkillBridge programs and veterans support services, into a DRAFT course outline. Use only facts stated in the document; do not invent policies, names or numbers. Write in plain language for transitioning service members, veterans and volunteers.\n\nReturn JSON only, in this shape:\n{"modules":[{"title":"string","lessons":[{"title":"string","body":"2 to 5 short paragraphs or bullet lines starting with - "}],"quiz":[{"type":"single|multi|tf","prompt":"string","options":["string"],"correct":[0],"explain":"string"}]}]}\nGive 2 to 5 modules, 1 to 4 lessons each, and 3 to 5 quiz questions per module. For tf questions use options ["True","False"]. correct holds zero-based option indexes.\n\nDocument "' + d.name + '":\n<<<\n' + d.text.slice(0, 40000) + '\n>>>';
+  const prompt = 'You turn onboarding documents for We The People, a nonprofit that runs Department of War (DoW) SkillBridge programs and veterans support services, into a DRAFT course outline. Use only facts stated in the document; do not invent policies, names or numbers. Write in plain language for transitioning service members, veterans and volunteers.\n\nReturn JSON only, in this shape:\n{"modules":[{"title":"string","lessons":[{"title":"string","body":"2 to 5 short paragraphs or bullet lines starting with - "}],"quiz":[{"type":"single|multi|tf","prompt":"string","options":["string"],"correct":[0],"explain":"string"}]}]}\nGive 2 to 5 modules, 1 to 4 lessons each, and 3 to 5 quiz questions per module. For tf questions use options ["True","False"]. correct holds zero-based option indexes.\n\nDocument "' + d.name + '":\n<<<\n' + d.text.slice(0, 40000) + '\n>>>';
   try {
     const r = await ai.json(prompt, { modelTier: 'default' });
     const ms = Array.isArray(r?.modules) ? r.modules : [];
@@ -1135,25 +1679,40 @@ async function aiDraft(d) {
   }
   ui.aiBusy = false; render();
 }
+async function submitQuiz(f) {
+  const e = getE(); const l = findLesson(Cc(e.cid), ui.lid); const qz = l.quiz;
+  const dq = ui.qd && ui.qd.lid === l.id ? ui.qd : drawQuiz(l); const qs = dq.qs.map((id) => qz.qs.find((q) => q.id === id)).filter(Boolean);
+  const answers = {}; for (const q of qs) answers[q.id] = [...f.querySelectorAll('input[name="q-' + CSS.escape(q.id) + '"]:checked')].map((x) => +x.value).sort();
+  const unanswered = qs.filter((q) => !answers[q.id].length).length;
+  if (unanswered && !dq.expired) { toast('Answer every question first (' + unanswered + ' left).'); return; }
+  let score, passed, res = {}, key = null;
+  const btn = f.querySelector('button[type=submit]');
+  if (qs.some((q) => !Array.isArray(q.correct)) && mode === 'live' && sb) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+    const { data, error } = await sb.rpc('lms_quiz', { p_eid: e.id, p_lid: l.id, p_answers: answers, p_qids: qs.map((q) => q.id), p_at: nowTs(), p_expired: !!dq.expired, p_record: !ui.practice });
+    if (error || !data) { if (btn) { btn.disabled = false; btn.textContent = 'Submit'; } toast('Could not submit your quiz. Check your connection and try again.'); return; }
+    score = data.score; passed = data.passed; res = data.res || {}; key = data.key || {};
+    if (!ui.practice && data.attempt) e.attempts.push(data.attempt);
+  } else {
+    let ok = 0; for (const q of qs) { res[q.id] = JSON.stringify(answers[q.id]) === JSON.stringify(q.correct.slice().sort()); if (res[q.id]) ok++; }
+    score = Math.round(100 * ok / qs.length); passed = score >= qz.pass;
+    if (!ui.practice) e.attempts.push({ lid: l.id, score, passed, answers, at: nowTs(), ...(dq.expired ? { timedOut: true } : {}) });
+  }
+  if (!ui.practice) {
+    logEv(e, 'quiz_attempt', l.id, 'Scored ' + score + '%, ' + (passed ? 'passed' : 'not passed') + (dq.expired ? ', time ran out' : ''));
+    if (passed) markDone(e, l); else saveEnr(e);
+  }
+  ui.quiz = { eid: e.id, lid: l.id, score, passed, res, key, qids: dq.qs }; ui.qd = null; ui.practice = false;
+  render(); window.scrollTo(0, 0);
+}
+document.addEventListener('fullscreenchange', () => { if ($('#pdfc')) drawPage(); });
 document.addEventListener('submit', (ev) => {
   ev.preventDefault();
   const f = ev.target; const u = me();
   if (['signin', 'create', 'reset'].includes(f.id)) { authSubmit(f); return; }
-  if (f.id === 'quiz') {
-    const e = getE(); const l = findLesson(Cc(e.cid), ui.lid); const qz = l.quiz;
-    const dq = ui.qd && ui.qd.lid === l.id ? ui.qd : drawQuiz(l); const qs = dq.qs.map((id) => qz.qs.find((q) => q.id === id)).filter(Boolean);
-    const answers = {}; const res = {}; let ok = 0;
-    for (const q of qs) { const picked = [...f.querySelectorAll('input[name="q-' + CSS.escape(q.id) + '"]:checked')].map((x) => +x.value).sort(); answers[q.id] = picked; res[q.id] = JSON.stringify(picked) === JSON.stringify(q.correct.slice().sort()); if (res[q.id]) ok++; }
-    const unanswered = qs.filter((q) => !answers[q.id].length).length;
-    if (unanswered && !dq.expired) { toast('Answer every question first (' + unanswered + ' left).'); return; }
-    const score = Math.round(100 * ok / qs.length), passed = score >= qz.pass;
-    if (!ui.practice) {
-      e.attempts.push({ lid: l.id, score, passed, answers, at: nowTs(), ...(dq.expired ? { timedOut: true } : {}) });
-      logEv(e, 'quiz_attempt', l.id, 'Scored ' + score + '%, ' + (passed ? 'passed' : 'not passed') + (dq.expired ? ', time ran out' : ''));
-      if (passed) markDone(e, l); else saveEnr(e);
-    }
-    ui.quiz = { eid: e.id, lid: l.id, score, passed, res, qids: dq.qs }; ui.qd = null; ui.practice = false;
-    render(); window.scrollTo(0, 0);
+  if (f.id === 'onb') { saveOnboarding(f, u); return; }
+  if (f.classList.contains('ms')) { const x = me(); const pr = x && PR(x.id); if (!pr) return; const sid = f.dataset.s; const note = (f.querySelector('textarea')?.value || '').trim().slice(0, 1000); pr.ms = pr.ms || {}; pr.ms[sid] = { state: 'submitted', at: nowTs(), note }; savePath(pr); const st = pathById(pr.path)?.steps.find((y) => y.id === sid); for (const a of notifyList()) mail('Milestone submitted', a.email, x.name + ' marked a milestone done', x.name + ' marked "' + (st?.title || sid) + '" as done and is waiting for your review.' + (note ? '\n\nNote: ' + note : '')); toast('Sent to your admin for review.'); render(); return; }
+  if (f.id === 'quiz') { submitQuiz(f); return;
   } else if (f.id === 'ack') {
     const e = getE(); const l = findLesson(Cc(e.cid), ui.lid);
     const name = $('#ack-name').value.trim().replace(/\s+/g, ' ');
@@ -1186,10 +1745,26 @@ document.addEventListener('submit', (ev) => {
     link(x, 'invite code'); ui.view = ''; render(); toast('Welcome, ' + first(x) + '. Your account is connected.');
   }
 });
+function onbDirty(ev) { onbSaveDraft(); const el = ev && ev.target && (ev.target.closest('fieldset') || ev.target); if (el && el.classList.contains('miss')) { el.classList.remove('miss'); el.removeAttribute('aria-invalid'); } const b = $('#ob-save'); if (b && !b.classList.contains('on')) { b.classList.add('on'); $('#ob-save-msg').innerHTML = '<b>You have unsaved changes.</b> Save your profile to keep them.'; } }
+document.addEventListener('input', (ev) => { if (ev.target.closest && ev.target.closest('#onb')) onbDirty(ev); });
 document.addEventListener('change', async (ev) => {
+  if (ev.target.closest && ev.target.closest('#onb')) onbDirty(ev);
   const t = ev.target; const d = t.dataset;
   if (t.id === 'persona') { if (mode === 'practice') { ui.me = t.value; try { localStorage.setItem('wtp-me', t.value); } catch (e) {} } else ui.preview = t.value; ui.view = ''; ui.quiz = null; ui.edit = null; ui.jobsRan = false; autoJobs(); render(); return; }
   if (d.f !== undefined) { ui.f[d.f] = t.value; ui.focus = t.id; render(); return; }
+  if (t.id === 'kc-g') { ui.kcG = t.value; return render(); }
+  if (t.id === 'kc-c') { ui.kcC = t.value; return render(); }
+  if (t.id === 'lp-path') { if (t.value) choosePath(d.u, t.value, true); else { const pr = PR(d.u); if (pr) { delete S.paths[d.u]; put('paths/' + d.u, { ...pr, path: '' }); } } return render(); }
+  if (d.pp !== undefined) { const ps = editPaths(); const k = d.pp.split('.'); if (k.length === 2) ps[+k[0]][k[1]] = t.value.trim(); else ps[+k[0]].steps[+k[1]][k[2]] = t.value.trim(); saveCat(); return; }
+  if (['ob-service', 'ob-grade', 'ob-start', 'ob-sep', 'ob-leave', 'ob-approved'].includes(t.id) || t.name === 'startUnsure') { onbLimUpdate(); return; }
+  if (d.tk !== undefined) { const x = me(); if (!x || !PR(x.id)) return; setTask(x.id, d.tk, t.checked, false); return render(); }
+  if (d.pd !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr) return; pr.dates = { ...(pr.dates || {}), [d.pd]: t.value }; savePath(pr); return render(); }
+  if (d.tn !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr || !pr.ms?.[d.tn]) return; pr.ms[d.tn] = { ...pr.ms[d.tn], note: t.value.trim().slice(0, 500) }; savePath(pr); toast('Note saved.'); return; }
+  if (d.bk !== undefined) { const x = me(); const pr = x && PR(x.id); if (!pr) return; pr.ms = pr.ms || {}; const old = pr.ms[d.bk] || {}; if (old.state === 'done') return; pr.ms[d.bk] = { ...old, state: t.value ? 'booked' : '', bookedFor: t.value, at: nowTs() }; savePath(pr); return render(); }
+  if (d.rn !== undefined) { const [u0, sid] = d.rn.split('|'); const pr = PR(u0); if (!pr) return; pr.ms = pr.ms || {}; pr.ms[sid] = { ...(pr.ms[sid] || {}), repNote: t.value.trim().slice(0, 500) }; savePath(pr); toast('Note saved.'); return; }
+  if (d.ppx !== undefined) { const ps = editPaths(); const [pi, si, f] = d.ppx.split('.'); const st = ps[+pi].steps[+si]; if (f === 'verify') st.verify = t.checked; else { st.due = st.due || { from: 'start' }; if (f === 'days') { if (t.value === '') delete st.due; else st.due.days = +t.value; } else st.due.from = t.value; } saveCat(); return render(); }
+  if (d.ses !== undefined) { const [i, f] = d.ses.split('.'); const x = (S.cat.settings.sessions || [])[+i]; if (!x) return; if (f === 'paths') x.paths = t.value ? [t.value] : []; else x[f] = t.value.trim(); saveCat(); return; }
+  if (d.ppc !== undefined) { const ps = editPaths(); const [pi, si] = d.ppc.split('.').map(Number); const st = ps[pi].steps[si]; st.cids = st.cids || []; if (t.checked) { if (!st.cids.includes(t.value)) st.cids.push(t.value); } else st.cids = st.cids.filter((c) => c !== t.value); saveCat(); return; }
   if (t.id === 'doc-file' && t.files[0]) {
     const file = t.files[0]; toast('Reading ' + file.name + '…');
     let text = ''; try { text = (await extractText(file) || '').replace(/[ \t]+\n/g, '\n').trim(); } catch (e) {}
@@ -1241,36 +1816,61 @@ document.addEventListener('change', async (ev) => {
 
 /* ---------- boot ---------- */
 let remoteEnr = {};
-function practice() { const s = buildSeed(today()); S = { cat: s.cat, docs: {}, enr: s.enr, outbox: s.outbox, log: s.log }; mode = 'practice'; autoJobs(); render(); }
-function makeDb(sb) {
-  const listeners = []; let tmr = null;
-  const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => listeners.forEach((f) => f()), 250); };
+function practice() { const s = buildSeed(today()); S = { cat: s.cat, docs: {}, enr: s.enr, outbox: s.outbox, log: s.log, paths: {} }; mode = 'practice'; autoJobs(); if (!deepLink()) render(); }
+function makeDb(sb, isAdmin) {
+  const byPath = {}, byColl = {}, all = []; let tmr = null; const due = new Set();
+  const flush = () => { const fs = [...due]; due.clear(); fs.forEach((f) => f()); };
+  const queue = (fs) => { fs.forEach((f) => due.add(f)); clearTimeout(tmr); tmr = setTimeout(flush, 300); };
   const snap = (id, row) => ({ id, exists: !!row, data: () => row ? row.data : undefined, metadata: { fromCache: false } });
+  const catPath = isAdmin ? 'lms/catalog' : 'lms/public', CK = 'wtp-cat-cache-' + catPath;
+  async function getCatalog() {
+    let cached = null; try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+    const { data: meta, error: e1 } = await sb.from('kv').select('updated_at').eq('path', catPath).maybeSingle();
+    if (e1) throw e1;
+    if (!meta) return snap('catalog', null);
+    if (cached && cached.at === meta.updated_at && cached.data) return snap('catalog', { data: cached.data });
+    const { data, error } = await sb.from('kv').select('data,updated_at').eq('path', catPath).maybeSingle();
+    if (error) throw error;
+    try { if (catPath === 'lms/public') localStorage.setItem(CK, JSON.stringify({ at: data.updated_at, data: data.data })); else localStorage.removeItem(CK); } catch (e) { try { localStorage.removeItem(CK); } catch (x) {} }
+    return snap('catalog', data);
+  }
   async function getDoc(path) {
-    if (path === 'lms/catalog') {
-      const { data, error } = await sb.from('kv').select('path,data').in('path', ['lms/catalog', 'lms/public']);
-      if (error) throw error;
-      return snap('catalog', data.find((r) => r.path === 'lms/catalog') || data.find((r) => r.path === 'lms/public'));
-    }
+    if (path === 'lms/catalog') return getCatalog();
     const { data, error } = await sb.from('kv').select('data').eq('path', path).maybeSingle();
     if (error) throw error; return snap(path.split('/').pop(), data);
   }
-  sb.channel('kv-all').on('postgres_changes', { event: '*', schema: 'public', table: 'kv' }, fire).subscribe();
-  setInterval(fire, 60000);
+  const onChange = (pl) => {
+    const path = (pl && (pl.new && pl.new.path || pl.old && pl.old.path)) || '';
+    if (!path) return queue(all);
+    if (path === 'lms/catalog' || path === 'lms/public') { if (path === catPath && byPath['lms/catalog']) queue(byPath['lms/catalog']); return; }
+    if (byPath[path]) return queue(byPath[path]);
+    const coll = path.split('/')[0];
+    if (byColl[coll]) queue(byColl[coll].map((c) => () => c.one(path, pl.eventType === 'DELETE')));
+  };
+  sb.channel('kv-all').on('postgres_changes', { event: '*', schema: 'public', table: 'kv' }, onChange).subscribe();
+  setInterval(() => queue(all), 300000);
   return {
     doc(path) {
       return {
         get: () => getDoc(path),
         async set(body) { const { error } = await sb.from('kv').upsert({ path, data: body, updated_at: new Date().toISOString() }); if (error) throw error; },
         async delete() { const { error } = await sb.from('kv').delete().eq('path', path); if (error) throw error; },
-        onSnapshot(cb, onErr) { const run = () => getDoc(path).then(cb, onErr || (() => {})); run(); listeners.push(run); }
+        onSnapshot(cb, onErr) { const run = () => getDoc(path).then(cb, onErr || (() => {})); run(); (byPath[path] = byPath[path] || []).push(run); all.push(run); }
       };
     },
     collection(name) {
       return {
         onSnapshot(cb, onErr) {
-          const run = async () => { const { data, error } = await sb.from('kv').select('path,data').eq('coll', name); if (error) return onErr && onErr(error); cb({ docs: data.map((r) => ({ id: r.path.slice(name.length + 1), data: () => r.data })) }); };
-          run(); listeners.push(run);
+          let rows = {};
+          const emit = () => cb({ docs: Object.entries(rows).map(([id, d]) => ({ id, data: () => d })) });
+          const run = async () => { const { data, error } = await sb.from('kv').select('path,data').eq('coll', name); if (error) return onErr && onErr(error); rows = {}; data.forEach((r) => { rows[r.path.slice(name.length + 1)] = r.data; }); emit(); };
+          const one = async (path, gone) => {
+            const id = path.slice(name.length + 1);
+            if (gone) { delete rows[id]; return emit(); }
+            const { data, error } = await sb.from('kv').select('data').eq('path', path).maybeSingle(); if (error) return;
+            if (data) rows[id] = data.data; else delete rows[id]; emit();
+          };
+          run(); all.push(run); (byColl[name] = byColl[name] || []).push({ one });
         }
       };
     }
@@ -1288,7 +1888,7 @@ const makeAssets = (sb) => ({
 });
 async function boot() {
   let lib = null;
-  try { lib = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'); } catch (e) {}
+  try { lib = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm'); } catch (e) {}
   if (!lib) return practice();
   sb = lib.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
   let session = null;
@@ -1296,19 +1896,26 @@ async function boot() {
   acct = session?.user?.id || null; myEmail = session?.user?.email || null;
   try { const { data } = await sb.rpc('lms_status'); status0 = data || null; } catch (e) {}
   if (!acct || !status0?.me || status0.me.pending || !status0.me.active) { mode = 'live'; S.cat = null; renderAuthOnly(); return; }
-  db = makeDb(sb); assets = makeAssets(sb); ui.authed = true;
+  db = makeDb(sb, status0.me.role === 'admin'); assets = makeAssets(sb); ui.authed = true;
   let got = false;
   const timer = setTimeout(() => { if (!got) { mode = 'offline'; render(); } }, 10000);
   db.doc('lms/catalog').onSnapshot((snap) => {
     got = true; clearTimeout(timer);
     if (!snap.exists) { mode = 'empty'; render(); return; }
-    S.cat = clone(snap.data()); if (mode !== 'live') { mode = 'live'; autoJobs(); render(); } else { if (signed() && !ui.jobsRan) autoJobs(); softRender(); }
+    S.cat = clone(snap.data()); mergeMe(); if (mode !== 'live') { mode = 'live'; autoJobs(); render(); } else { if (signed() && !ui.jobsRan) autoJobs(); softRender(); }
     selfAssign();
   }, () => { clearTimeout(timer); mode = 'offline'; render(); });
-  db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { softRender(); selfAssign(); } }, () => {});
+  db.collection('enrollments').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); remoteEnr = m; S.enr = { ...m }; ui.enrLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('enrollments/')) S.enr[k.slice(12)] = pend[k]; if (mode === 'live') { if (!deepLink()) softRender(); selfAssign(); } }, () => {});
+  db.collection('paths').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { const v = clone(x.data()); if (v && (v.path || v.profile)) m[x.id] = v; }); ui.pathsLoaded = true; for (const k of Object.keys(pend)) if (k.startsWith('paths/')) m[k.slice(6)] = pend[k]; S.paths = m; if (mode === 'live') softRender(); }, () => {});
   db.collection('docs').onSnapshot((q) => { const m = {}; q.docs.forEach((x) => { m[x.id] = clone(x.data()); }); S.docs = m; if (mode === 'live') softRender(); }, () => {});
+  if (status0.me.role === 'learner') return;
   db.doc('lms/outbox').onSnapshot((snap) => { if (snap.exists) { S.outbox = clone(snap.data()).items || []; markFeedSeen('lms/outbox', S.outbox); if (mode === 'live') softRender(); } }, () => {});
   db.doc('lms/adminlog').onSnapshot((snap) => { if (snap.exists) { S.log = clone(snap.data()).items || []; markFeedSeen('lms/adminlog', S.log); if (mode === 'live') softRender(); } }, () => {});
+}
+function mergeMe() {
+  if (!S.cat || !status0 || !status0.me) return; const m = status0.me; S.cat.users = S.cat.users || [];
+  const i = S.cat.users.findIndex((u) => u.id === m.id);
+  if (i >= 0) { if (!S.cat.users[i].acct) S.cat.users[i] = { ...S.cat.users[i], ...m }; } else S.cat.users.push(m);
 }
 function renderAuthOnly() { $('#nav').innerHTML = ''; $('#who').innerHTML = ''; const m = $('#main'); m.innerHTML = vAuth(); const f = m.querySelector('input'); if (f && !f.value) f.focus(); }
 boot();
