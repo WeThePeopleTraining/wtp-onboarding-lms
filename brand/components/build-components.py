@@ -72,7 +72,7 @@ text(s,0.8,0.5,10,0.5,[('COMPONENT · QUOTE CARD',GOLD,{'bold':True})],12,spacin
 qc=box(s,0.8,1.3,11.7,5.4,fill=NAVY)
 qm=text(s,1.5,1.5,2,1.6,[('\u201c',GOLD,{'font':'Georgia'})],120)
 qt=text(s,1.5,3.0,10.3,2.0,[('The uniform changes. The mission ',WHITE,{'font':'Georgia'}),('continues.',GOLD,{'font':'Georgia','italic':True})],38)
-qr=box(s,1.5,5.55,0.6,0.025,fill=GOLD); qa=text(s,2.25,5.4,8,0.35,[('WE THE PEOPLE ADVISOR GROUP',MIST,{'bold':True})],12,spacing=300)
+qr=box(s,1.5,5.55,0.6,0.025,fill=GOLD); qa=text(s,2.25,5.4,8,0.35,[('WE THE PEOPLE, VETERAN ADVISOR GROUP',MIST,{'bold':True})],12,spacing=300)
 group(s,[qc,qm,qt,qr,qa])
 # 5 CTA banner
 s=page(WHITE)
@@ -90,6 +90,6 @@ av=box(s,2.05,1.8,1.5,1.5,fill=NAVY,shape=MSO_SHAPE.OVAL); ai=text(s,2.05,1.8,1.
 tn=text(s,1.1,3.6,3.4,0.6,[('Full Name',NAVY,{'font':'Georgia'})],24,align=PP_ALIGN.CENTER)
 tb=text(s,1.1,4.25,3.4,0.4,[('U.S. BRANCH VETERAN',DGOLD,{'bold':True})],11,align=PP_ALIGN.CENTER,spacing=250)
 tr=box(s,2.45,4.85,0.7,0.025,fill=GOLD)
-tx=text(s,1.2,5.1,3.2,1.2,[('Role at We The People Advisor Group and a one-line focus.',SLATE)],12,align=PP_ALIGN.CENTER)
+tx=text(s,1.2,5.1,3.2,1.2,[('Role at We The People, Veteran Advisor Group and a one-line focus.',SLATE)],12,align=PP_ALIGN.CENTER)
 group(s,[tc,av,ai,tn,tb,tr,tx])
 prs.save('/mnt/project-files/brand-kit/components/wtp-brand-components.pptx')
