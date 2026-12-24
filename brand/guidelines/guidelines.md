@@ -1,10 +1,10 @@
-# We The People Advisor Group: Brand Guidelines
+# We The People, Veteran Advisor Group: Brand Guidelines
 
 *Version 1.0, December 2026. Continue the mission.*
 
 ## Who we are
 
-We The People Advisor Group (short form: We The People, or WTP) is veterans helping veterans. We help transitioning service members plan their separation, find a SkillBridge host employer, set up their benefits and life insurance, and step into civilian life with a plan.
+We The People, Veteran Advisor Group (short form: We The People, or WTP) is veterans helping veterans. We help transitioning service members plan their separation, find a SkillBridge host employer, set up their benefits and life insurance, and step into civilian life with a plan.
 
 **Mission:** help every member we serve separate ready, with purpose, opportunity and independence.
 
@@ -20,7 +20,7 @@ Our logo is the WtP script monogram. It is the only logo mark. The US flag is a 
 
 - **Primary:** gold monogram on navy or ink.
 - **On light backgrounds:** navy monogram on cream or white.
-- **Stacked lockup:** monogram above "We The People" in Georgia, with "ADVISOR GROUP" in spaced Inter capitals below.
+- **Stacked lockup:** monogram above "We The People" in Georgia, with "VETERAN ADVISOR GROUP" in spaced Inter capitals below.
 - **App and social icon:** the monogram on a navy or cream square.
 **Clear space:** keep space equal to one quarter of the monogram's height on every side. **Minimum size:** 32 px wide on screen, 0.5 in in print.
 
@@ -79,5 +79,5 @@ Chart colors in order: navy, gold, slate, burgundy, mist, dark gold. One message
 
 ## Required disclaimer
 
-Where we mention SkillBridge or the DoW, include: "We The People Advisor Group is not a government agency and is not affiliated with or endorsed by the Department of War. We are not an official SkillBridge provider; we help members find authorized host employers."
+Where we mention SkillBridge or the DoW, include: "We The People, Veteran Advisor Group is not a government agency and is not affiliated with or endorsed by the Department of War. We are not an official SkillBridge provider; we help members find authorized host employers."
 
